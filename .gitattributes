@@ -10,4 +10,7 @@ data/runs/**/comparison.json text eol=lf
 spacing_nwd/*_results.csv text eol=lf
 spacing_nwd/comparison.json text eol=lf
 docs/reports/post09/caries/summary.json text eol=lf
+docs/reports/post09/caries/prediction_events.csv text eol=crlf
+docs/reports/post09/caries/per_image_errors.csv text eol=crlf
+docs/reports/post09/caries/size_recall.csv text eol=crlf
 docs/reports/android/INT8_QDQ_SCREEN_2026-11-25.md text eol=lf

@@ -2,6 +2,8 @@
 
 ## GitHub project handoff — 13 December 2026
 
+A fresh GitHub checkout fetched all 281 LFS paths and passed `git lfs fsck`. It contains 161 notebooks, 114 epoch-history CSVs, 131 log files and 121 metric summary files across `data/runs/` and `spacing_nwd/`. Both release APKs downloaded and passed SHA-256 and Android signature verification. The clone built the Android debug APK and clinic portal, and passed six web and four clinic API tests. The handoff fixes make the build use installed Android tools and allow the clinic demo and tests to run without local demo photos. Next action for metric reproduction is to retrieve the pinned input datasets listed in `docs/FINAL_METRIC_SELECTION_2026-11-24.md`.
+
 The handoff includes the Android and clinic sources, Vietnamese thesis, reproducible metrics and training histories, and archived checkpoints. The five FP32 ONNX files used by the app are under `clinic-system/android-app/app/src/main/assets/`. The [Android debug release](https://github.com/Cheesenoice/oral-disease/releases/tag/dentalselfie-android-v0.2) is the distribution point for the APK. To reproduce a reported result, start with `docs/FINAL_METRIC_SELECTION_2026-11-24.md` and fetch the matching checkpoint with Git LFS. Keep local-only notebooks, private captures, and live clinic storage outside the public archive.
 
 ## Vietnamese report layout under Decision 449
