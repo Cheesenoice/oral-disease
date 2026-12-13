@@ -88,12 +88,15 @@ def seed_demo() -> None:
         for case_id, alias, concern, image, status in samples:
             if not (DEMO_IMAGES / image).is_file():
                 image = "05_gap_or_spacing.jpg"
-            findings = [{"label": "Gợi ý xem ảnh", "model": "DentalSelfie demo", "score": None,
-                         "note": "Dữ liệu minh họa; nha sĩ cần tự đánh giá ảnh gốc."}]
+            photos, findings = [], []
+            if (DEMO_IMAGES / image).is_file():
+                photos.append({"id": "photo-1", "view": "Ảnh tham khảo", "path": f"demo/{image}"})
+                findings.append({"label": "Gợi ý xem ảnh", "model": "DentalSelfie demo", "score": None,
+                                 "note": "Dữ liệu minh họa; nha sĩ cần tự đánh giá ảnh gốc."})
             db.execute(
                 "INSERT INTO cases VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (case_id, f"seed:{case_id}", alias, concern, "Chăm sóc ca demo", stamp,
-                 status, stamp, stamp, json.dumps([{"id": "photo-1", "view": "Ảnh tham khảo", "path": f"demo/{image}"}], ensure_ascii=False),
+                 status, stamp, stamp, json.dumps(photos, ensure_ascii=False),
                  json.dumps(findings, ensure_ascii=False), "BS. Minh Anh" if status == "Đã phản hồi" else None,
                  "Ảnh đủ sáng. Nên đặt lịch khám để kiểm tra trực tiếp." if status == "Đã phản hồi" else None,
                  "Đã gửi hướng dẫn" if status == "Đã phản hồi" else None),

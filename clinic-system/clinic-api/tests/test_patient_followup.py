@@ -18,8 +18,10 @@ def load_isolated_app(tmp_path, monkeypatch):
 
 def test_patient_followup_returns_reply_and_latest_appointment(tmp_path, monkeypatch):
     module = load_isolated_app(tmp_path, monkeypatch)
+    monkeypatch.setattr(module, "DEMO_IMAGES", tmp_path / "no-demo-images")
     with TestClient(module.app) as client:
         case = client.get("/api/cases/DEMO-2603").json()
+        assert case["photos"] == []
         followup = client.get(f"/api/cases/{case['id']}/follow-up")
 
         assert followup.status_code == 200
