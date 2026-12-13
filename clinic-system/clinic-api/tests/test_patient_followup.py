@@ -1,9 +1,11 @@
 import importlib
 import base64
 import sys
+from io import BytesIO
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from PIL import Image
 
 
 def load_isolated_app(tmp_path, monkeypatch):
@@ -47,12 +49,13 @@ def test_patient_cannot_set_arbitrary_appointment_state(tmp_path, monkeypatch):
 
 def test_patient_clinic_round_trip_from_consent_to_appointment_confirmation(tmp_path, monkeypatch):
     module = load_isolated_app(tmp_path, monkeypatch)
-    sample = (Path(__file__).resolve().parents[2] / "data" / "demo_images" / "images" / "01_visible_caries.jpg").read_bytes()
+    sample = BytesIO()
+    Image.new("RGB", (96, 64), "white").save(sample, format="JPEG")
     with TestClient(module.app) as client:
         submitted = client.post("/api/cases", json={
             "idempotency_key": "test-round-trip-0001", "patient_alias": "Demo kiểm thử", "concern": "Kiểm tra luồng",
             "consent": True, "consent_scope": "Kiểm thử dữ liệu demo", "consent_at": "2026-11-25T00:00:00Z",
-            "photos": [{"filename": "sample.jpg", "view": "Bệnh răng", "image_base64": base64.b64encode(sample).decode(),
+            "photos": [{"filename": "sample.jpg", "view": "Bệnh răng", "image_base64": base64.b64encode(sample.getvalue()).decode(),
                         "findings": [{"model": "caries", "label": "Sâu răng", "score": 0.8, "x1": 0.1, "y1": 0.2, "x2": 0.3, "y2": 0.4}]}],
         })
         assert submitted.status_code == 200

@@ -1,3 +1,13 @@
 data/runs/**/*.pt filter=lfs diff=lfs merge=lfs -text
 spacing_nwd/**/*.pt filter=lfs diff=lfs merge=lfs -text
 clinic-system/android-app/models/source/*.pt filter=lfs diff=lfs merge=lfs -text
+
+# Match the original LF byte streams cited in the thesis chart receipts.
+data/runs/**/results.csv text eol=lf
+data/runs/**/history.csv text eol=lf
+data/runs/**/metrics.json text eol=lf
+data/runs/**/comparison.json text eol=lf
+spacing_nwd/*_results.csv text eol=lf
+spacing_nwd/comparison.json text eol=lf
+docs/reports/post09/caries/summary.json text eol=lf
+docs/reports/android/INT8_QDQ_SCREEN_2026-11-25.md text eol=lf

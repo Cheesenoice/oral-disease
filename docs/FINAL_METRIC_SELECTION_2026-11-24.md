@@ -156,7 +156,7 @@ Get-ChildItem .venv/work/kaggle/spacing-nwd-v2 -Recurse -File
 Get-Content .venv/work/kaggle/spacing-nwd-v2/comparison.json
 
 # Verify a local checkpoint against its recorded SHA-256
-(Get-FileHash .venv/work/kaggle/spacing-nwd-v2/spacing_nwd/project_best.pt -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .venv/work/kaggle/spacing-nwd-v2/spacing_nwd/ciou_nwd_best.pt -Algorithm SHA256).Hash.ToLower()
 ```
 
 For a Kaggle dataset-published weight package, inspect the dataset version and file inventory using the Kaggle API/CLI before downloading, then compare the checkpoint SHA-256 to the notebook's `summary.json`/receipt. Never use a `latest` pointer to claim an old experiment was reproduced. Keep the downloaded original immutable and copy a selected checkpoint into a new local run folder only after its checksum matches.

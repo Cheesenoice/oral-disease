@@ -17,16 +17,17 @@ The launcher opens the English patient and clinic interface from `../web-demo` i
 
 The current debug APK is `app/build/outputs/apk/debug/app-debug.apk`. It bundles five FP32 ONNX graphs; the latest build is about 148 MB. No quantized graph is included yet. Do not describe this build as a release-signed or quantized app.
 
-From the repository root in PowerShell:
+For a fresh clone, install JDK 17, Gradle 8.9 and Android SDK Platform 35. Set `JAVA_HOME` and `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) and add Gradle's `bin` directory to `PATH`. The script also recognizes the project's optional local tool installation under `.venv/work/android-tools/`. From the repository root in PowerShell:
 
 ```powershell
+npm ci --prefix web-demo
 ./clinic-system/android-app/build-local.ps1
-./.venv/work/android-tools/sdk/platform-tools/adb.exe install -r clinic-system/android-app/app/build/outputs/apk/debug/app-debug.apk
+adb install -r clinic-system/android-app/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 The default build targets arm64 Android phones and tablets. For a local x86_64 emulator smoke build only, pass `-PdentalselfieTestAbi=x86_64` to Gradle. That creates an emulator-only APK and leaves the default phone ABI unchanged. Emulator checks do not establish phone performance. The Android-to-clinic emulator results and camera limitation are documented in [the E2E report](../../docs/reports/android/ANDROID_EMULATOR_E2E_2026-11-25.md).
 
-The local build uses the Android SDK, JDK and Gradle installed under `.venv/work/android-tools/`. To recreate the model assets, run [`export_models.py`](export_models.py); source checkpoint hashes are pinned in [`models/manifest.json`](models/manifest.json), and each ONNX parity/export receipt is in [`models/exports.json`](models/exports.json). The current receipt compares each model on five approved demo photos (25 model-photo pairs total); this checks runtime output equivalence, not model accuracy. The exported graphs are fixed-size batch-one deployment copies with embedded NMS; they do not replace the research checkpoints.
+The five ONNX assets are tracked in Git and can be used for the Android build immediately after cloning. Re-exporting with [`export_models.py`](export_models.py) is a separate workflow. It requires the LFS source checkpoints and the approved source-validation parity images documented in [`data/demo_images/README.md`](../../data/demo_images/README.md). Source checkpoint hashes are pinned in [`models/manifest.json`](models/manifest.json), and the 25 saved model/photo parity checks are in [`models/exports.json`](models/exports.json). The exported graphs use fixed-size, batch-one input and embedded NMS.
 
 An INT8 QDQ screen was completed on 25 November. The graphs became 68.8-73.1% smaller, but desktop CPU latency did not improve consistently and the calculus, crowding and spacing candidates changed detection counts on the five-photo smoke set. None was promoted; the APK still bundles FP32. See the [full quantization report](../../docs/reports/android/INT8_QDQ_SCREEN_2026-11-25.md). Do not claim Android speed or accuracy gains from this workstation-only screen.
 
