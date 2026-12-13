@@ -1,0 +1,58 @@
+{
+  "source_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "source_test_used": false,
+  "validation_reused_for_selection": true,
+  "specialist_train_overlap_pairs_removed_before_training": 0,
+  "independent_test": false,
+  "patient_independence_verified": false,
+  "known_overlap_pairs_in_training": 4,
+  "known_overlap_excluded_valid_ids": [
+    "1a279792c0f591cf6dabe546",
+    "5b52ca77ecd22069f79c356d",
+    "ebb582d897abd9e1f55f4618",
+    "f8c55f96a0c5d7e0fe735d32"
+  ],
+  "remaining_undetected_overlap_possible": true,
+  "results": [
+    {
+      "model": "yolo11s_baseline",
+      "cohort": "all_477_cleaned_train",
+      "images": 477,
+      "metrics/precision(B)": 0.6547630801450876,
+      "metrics/recall(B)": 0.5348837209302325,
+      "metrics/mAP50(B)": 0.5509746555027104,
+      "metrics/mAP50-95(B)": 0.22622276792763843,
+      "fitness": 0.22622276792763843
+    },
+    {
+      "model": "yolo11s_baseline",
+      "cohort": "473_overlap_sensitivity",
+      "images": 473,
+      "metrics/precision(B)": 0.6525042880824281,
+      "metrics/recall(B)": 0.5352112676056338,
+      "metrics/mAP50(B)": 0.5469769948451553,
+      "metrics/mAP50-95(B)": 0.225035007290275,
+      "fitness": 0.225035007290275
+    },
+    {
+      "model": "yolo26s_specialist",
+      "cohort": "all_477_cleaned_train",
+      "images": 477,
+      "metrics/precision(B)": 0.6916832400106101,
+      "metrics/recall(B)": 0.5426002281199679,
+      "metrics/mAP50(B)": 0.5996282036045145,
+      "metrics/mAP50-95(B)": 0.24032079575069062,
+      "fitness": 0.24032079575069062
+    },
+    {
+      "model": "yolo26s_specialist",
+      "cohort": "473_overlap_sensitivity",
+      "images": 473,
+      "metrics/precision(B)": 0.6898442597084845,
+      "metrics/recall(B)": 0.5430002302619394,
+      "metrics/mAP50(B)": 0.5971843562258152,
+      "metrics/mAP50-95(B)": 0.23887289523433203,
+      "fitness": 0.23887289523433203
+    }
+  ]
+}

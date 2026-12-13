@@ -1,0 +1,52 @@
+{
+  "base_archive_sha256": "5ba4fc0888d5ef007e3ae826ca7bbd12c254e77ddf7cf66babe48d1d4597e2b6",
+  "occ_archive_sha256": "f318b7336bab8a73dcda93ad99bb7f13d70f79a30f71eca03f87f9200d17fec4",
+  "base_train_valid_images_read": 15511,
+  "base_test_images_opened": false,
+  "occls_train_images": 834,
+  "occls_valid_images": 42,
+  "occls_test_images_opened": false,
+  "occls_target_boxes": {
+    "train": 1419,
+    "valid": 70
+  },
+  "occls_positive_images": {
+    "train": 414,
+    "valid": 20
+  },
+  "candidate_pairs_phash_le_6": 0,
+  "candidate_images_occls": 0,
+  "candidate_counts_by_occls_split": {},
+  "candidate_counts_by_review_tier": {},
+  "occls_metadata": {
+    "licenses": [
+      {
+        "id": 1,
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "name": "CC BY 4.0"
+      }
+    ],
+    "info": {
+      "year": "2024",
+      "version": "3",
+      "description": "Exported from roboflow.com",
+      "contributor": "",
+      "url": "https://public.roboflow.com/object-detection/undefined",
+      "date_created": "2024-11-22T13:59:57+00:00"
+    },
+    "categories": {
+      "0": "ortho",
+      "1": "Crowding",
+      "2": "Midline Shift",
+      "3": "Midline diastema",
+      "4": "Proclination",
+      "5": "Rotation",
+      "6": "Spacing"
+    }
+  },
+  "target_label_mapping": {
+    "Spacing": 0,
+    "Midline diastema": 0
+  },
+  "note": "pHash/SIFT matches are candidates, not patient-identity adjudications; target source annotations are not clinically verified."
+}

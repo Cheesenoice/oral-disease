@@ -1,0 +1,41 @@
+{
+  "model": "yolo11s",
+  "source": "faizan729/dental-cancer-and-abnormality-dataset/1",
+  "upstream": {
+    "workspace": "gilang-pappa-tanto-pambua-zplqr",
+    "project": "oral-diseases-rmzuw",
+    "version": 1,
+    "license": "CC BY 4.0",
+    "url": "https://universe.roboflow.com/gilang-pappa-tanto-pambua-zplqr/oral-diseases-rmzuw/dataset/1"
+  },
+  "source_test_opened": false,
+  "source_subset": "calculus filename prefix and up to 600 preselected families",
+  "eligible_families": 542,
+  "selected_families": 542,
+  "positive_only": true,
+  "patient_independence_verified": false,
+  "grouping": "family + sha256 + pHash flip <=4",
+  "manifest_sha256": "3a380a0c3a5518c08593caffa1b19a302e6a5c218d0d96240aba6df8335ce09e",
+  "best_sha256": "cfeb7c7f7f0da07ef7fc4e77e38bf8c72e01ecd0e7bb67b3f384063e48c8fa1a",
+  "counts": {
+    "train": {
+      "images": 796,
+      "groups": 176,
+      "boxes": 3848
+    },
+    "valid": {
+      "images": 194,
+      "groups": 44,
+      "boxes": 990
+    }
+  },
+  "completed_epochs": 60,
+  "metrics": {
+    "metrics/precision(B)": 0.6185196961701965,
+    "metrics/recall(B)": 0.5636363636363636,
+    "metrics/mAP50(B)": 0.5742141130559968,
+    "metrics/mAP50-95(B)": 0.23928697285893125,
+    "fitness": 0.23928697285893125
+  },
+  "quarantined_annotations": 0
+}

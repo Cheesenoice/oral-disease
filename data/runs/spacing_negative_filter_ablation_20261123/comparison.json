@@ -1,0 +1,55 @@
+{
+  "experiment": "train_only_malposition_negative_filter_ablation",
+  "spacing_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "common_initialization_sha256": "7d3b16ca19c261f3b590f4996d7a037323f32c029f9d1b3226c591e6bbbc2a5e",
+  "project_train_images": 15030,
+  "project_train_boxes": 8223,
+  "filter_rule": "exclude train rows with gap_or_spacing_boxes==0 and malposition_boxes>0",
+  "excluded_train_images": 2265,
+  "excluded_ids_sha256": "c22a5560a9edc4bea1f63eebe8f06cf3322f9b3833d3bcefa6768c8a09807071",
+  "filtered_train_images": 12765,
+  "filtered_train_boxes": 8223,
+  "primary_validation_images": 477,
+  "sensitivity_validation_images": 473,
+  "validation_membership_unchanged": true,
+  "source_test_opened": false,
+  "patient_independence_verified": false,
+  "arms": {
+    "project_control": {
+      "epochs": 59,
+      "checkpoint_sha256": "247bd781429c779e4a6aa8f037261c5d249b4fd5fc87c02a72f63398476e1a6b",
+      "primary_477": {
+        "metrics/precision(B)": 0.6634135528630999,
+        "metrics/recall(B)": 0.5953488372093023,
+        "metrics/mAP50(B)": 0.6067576111228782,
+        "metrics/mAP50-95(B)": 0.24289480491364338,
+        "fitness": 0.24289480491364338
+      },
+      "sensitivity_473": {
+        "metrics/precision(B)": 0.6585440962849205,
+        "metrics/recall(B)": 0.596244131455399,
+        "metrics/mAP50(B)": 0.6033358839880703,
+        "metrics/mAP50-95(B)": 0.2410351546433261,
+        "fitness": 0.2410351546433261
+      }
+    },
+    "malposition_negative_filtered": {
+      "epochs": 52,
+      "checkpoint_sha256": "0c9cba25ace7f9efccb722caf18b4a87858e9aa366c8cffb7e1b8a07bba8b37b",
+      "primary_477": {
+        "metrics/precision(B)": 0.6929785765656633,
+        "metrics/recall(B)": 0.5669026837400887,
+        "metrics/mAP50(B)": 0.6003942957266953,
+        "metrics/mAP50-95(B)": 0.23952147134430785,
+        "fitness": 0.23952147134430785
+      },
+      "sensitivity_473": {
+        "metrics/precision(B)": 0.68944721806599,
+        "metrics/recall(B)": 0.5628360422728595,
+        "metrics/mAP50(B)": 0.5954589233409622,
+        "metrics/mAP50-95(B)": 0.24046015399140583,
+        "fitness": 0.24046015399140583
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "label": "caries",
+    "archive": "data/runs/E1_full_v4/experiments/E1_caries_seed42/weights/best.pt",
+    "file": "models/source/caries.pt",
+    "sha256": "f9430665d7aae18b7d112beaf55921686784e804464e13aa10b6391c96c5e345",
+    "bytes": 5448645,
+    "proposed_export_size": 640
+  },
+  {
+    "label": "gingiva",
+    "archive": "data/runs/gum_weak_balanced_v1/runs/gum_weak_balanced/weights/best.pt",
+    "file": "models/source/gingiva.pt",
+    "sha256": "abca7e9d28aebc9f95de3b006ac5f5be1f36a8f931086ed3899e74baa7d461df",
+    "bytes": 6232746,
+    "proposed_export_size": 640
+  },
+  {
+    "label": "calculus",
+    "archive": "data/runs/calculus_extra-coco-26_v1/runs/calculus_dual_yolo26s/weights/best.pt",
+    "file": "models/source/calculus.pt",
+    "sha256": "fe444c5929aa9b03f2076c043bebfcf4c61aae87af434a08695e04a6295e7387",
+    "bytes": 20316101,
+    "proposed_export_size": 640
+  },
+  {
+    "label": "crowding",
+    "archive": "data/runs/crowding_multiscale_v1/crowding_multiscale/multi_scale/weights/best.pt",
+    "file": "models/source/crowding.pt",
+    "sha256": "25cc982833dadb7550ffa43199eec77e2315ab846ab59460a2dc77337a65fe51",
+    "bytes": 20310405,
+    "proposed_export_size": 576
+  },
+  {
+    "label": "spacing",
+    "archive": "data/runs/spacing_context_crop_ablation_20261123/project_control_best.pt",
+    "file": "models/source/spacing.pt",
+    "sha256": "f1c98cd4163099ed05c91d7a6a4e77746a07beb82a7523c0e4d71081cec7c930",
+    "bytes": 20314117,
+    "proposed_export_size": 640
+  }
+]

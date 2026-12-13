@@ -1,0 +1,20 @@
+{
+  "purpose": "blind train-only visual triage for possible missing spacing labels",
+  "seed": 20261124,
+  "source_archive_sha256": "5ba4fc0888d5ef007e3ae826ca7bbd12c254e77ddf7cf66babe48d1d4597e2b6",
+  "source_archive_note": "The archive-container SHA differs from an older workspace note; the frozen manifest's 15034 train image bytes are individually matched against this archive, and selected source label counts are checked against the frozen manifest.",
+  "frozen_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "selected_images": 48,
+  "selected_distinct_groups": 48,
+  "source_train_exact_duplicate_groups": 5,
+  "selection": {
+    "spacing_empty_malposition_present": 24,
+    "all_project_targets_empty": 24
+  },
+  "split_guard": "all selected rows are from train; validation and test were not opened",
+  "annotations_changed": false,
+  "clinical_adjudication": false,
+  "review_sheet_count": 4,
+  "selection_manifest_sha256": "6e490b1d9fbf40fe54bb2567b2a10585939f6b7f63c34167e67a013389231a9a",
+  "caveat": "empty source labels are unverified; this sample is a triage aid, not an error-rate estimate"
+}

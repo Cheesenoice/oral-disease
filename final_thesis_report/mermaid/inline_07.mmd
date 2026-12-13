@@ -1,0 +1,9 @@
+flowchart TD
+    A[Choose one task] --> B[Choose the matching input view]
+    B --> C[Name model and exact dataset split]
+    C --> D[Report metric plus cohort size]
+    D --> E{Overlap, reused validation, or post-hoc subset?}
+    E -- Yes --> F[Label as secondary or development result]
+    E -- No --> G[Still state source-domain limitations]
+    F --> H[Do not call it independent test performance]
+    G --> H

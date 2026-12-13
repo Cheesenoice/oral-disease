@@ -1,0 +1,107 @@
+{
+  "source_zip": "data/processed/alignment_visible_v2/alignment_visible_v2_train_valid.zip",
+  "source_zip_sha256": "32c344cf993b9d4c48d452d78de63359325a2cccfeba6f04bb565c1052ff5f25",
+  "candidates": [
+    {
+      "candidate": 1,
+      "train_id": "d7f3e2f640c5c219cf0486d4",
+      "valid_id": "ebb582d897abd9e1f55f4618",
+      "train_sha256": "620d3236537cdfec8818e30d6e9d296d3fbc410d8dfe91b738f7ca29c3f8c2b9",
+      "valid_sha256": "ae94f8e00f187882f30dee7f9d6f5dec13d32921d8f6ac8c767ea3908bd9a6bc",
+      "dimensions_train": [
+        512,
+        512
+      ],
+      "dimensions_valid": [
+        512,
+        512
+      ],
+      "decoded_pixels_equal": false,
+      "mean_abs_pixel_difference_if_same_shape": 10.062689463297525,
+      "train_box_count": 0,
+      "valid_box_count": 0,
+      "train_label": [],
+      "valid_label": [],
+      "visual_adjudication": "Same photographic frame/scene; compression or screenshot overlay differs; treat as cross-split near-duplicate."
+    },
+    {
+      "candidate": 2,
+      "train_id": "cdd4842bb15ff4a10286b1d2",
+      "valid_id": "1a279792c0f591cf6dabe546",
+      "train_sha256": "e174b250e674149e18d3505e85901d344d7f4c455b6b438d9a1637f44f18e08a",
+      "valid_sha256": "6822b5ee8a3ed92f7c2b8150c1388e6c5d4e37765ec630cd9994a941598e5530",
+      "dimensions_train": [
+        512,
+        512
+      ],
+      "dimensions_valid": [
+        512,
+        512
+      ],
+      "decoded_pixels_equal": false,
+      "mean_abs_pixel_difference_if_same_shape": 8.625748952229818,
+      "train_box_count": 0,
+      "valid_box_count": 0,
+      "train_label": [],
+      "valid_label": [],
+      "visual_adjudication": "Same photographic frame/scene; compression or screenshot overlay differs; treat as cross-split near-duplicate."
+    },
+    {
+      "candidate": 3,
+      "train_id": "2d317bf73290741503a7b773",
+      "valid_id": "f8c55f96a0c5d7e0fe735d32",
+      "train_sha256": "64bd212034367a85f3ff75a2e340ef2d35d81471bcad29f5ff36215334a2b4a0",
+      "valid_sha256": "0547cc94bfc644aeffa8a34af53a04cab73ebbddce16ff157c87bbeac19d8e31",
+      "dimensions_train": [
+        512,
+        512
+      ],
+      "dimensions_valid": [
+        512,
+        512
+      ],
+      "decoded_pixels_equal": false,
+      "mean_abs_pixel_difference_if_same_shape": 6.212229410807292,
+      "train_box_count": 2,
+      "valid_box_count": 2,
+      "train_label": [
+        "1 0.4208984375 0.7021484375 0.021484375 0.01953125",
+        "1 0.4697265625 0.701171875 0.025390625 0.029296875"
+      ],
+      "valid_label": [
+        "1 0.423828125 0.701171875 0.0224609375 0.01953125",
+        "1 0.4697265625 0.7001953125 0.0263671875 0.0263671875"
+      ],
+      "visual_adjudication": "Same photographic frame/scene; compression or screenshot overlay differs; treat as cross-split near-duplicate."
+    },
+    {
+      "candidate": 4,
+      "train_id": "84558726296547622c33c6cf",
+      "valid_id": "5b52ca77ecd22069f79c356d",
+      "train_sha256": "3d5f85b4294ac5692120fe0452c35ad40c31afefe3594b998f0c5e7176e15cc2",
+      "valid_sha256": "feea6ee1c477d087cb23cb11ec0229ddbeea58b37d3bb61e76f08ef6331d2c24",
+      "dimensions_train": [
+        512,
+        512
+      ],
+      "dimensions_valid": [
+        512,
+        512
+      ],
+      "decoded_pixels_equal": false,
+      "mean_abs_pixel_difference_if_same_shape": 5.825756072998047,
+      "train_box_count": 2,
+      "valid_box_count": 2,
+      "train_label": [
+        "0 0.6640625 0.705078125 0.0205078125 0.01171875",
+        "0 0.5888671875 0.705078125 0.025390625 0.0126953125"
+      ],
+      "valid_label": [
+        "0 0.587890625 0.705078125 0.0244140625 0.0126953125",
+        "0 0.666015625 0.7041015625 0.0234375 0.01171875"
+      ],
+      "visual_adjudication": "Same photographic frame/scene; compression or screenshot overlay differs; treat as cross-split near-duplicate."
+    }
+  ],
+  "conclusion": "All four flip-aware pHash candidates are confirmed by side-by-side visual review as the same source frame/scene across train and validation. Do not present the unfiltered 477-image score as leakage-free. Exclude the four validation copies for a known-overlap-clean 473-image re-evaluation, and state that this removes only detected pairs, not all possible leakage. Alternatively fix the source split and retrain."
+}

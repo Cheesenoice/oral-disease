@@ -1,0 +1,12 @@
+flowchart TD
+    A[Previously pretrained DINOv3 weights] --> B[224 x 224 normalized crop]
+    B --> C[196 patch tokens plus special tokens]
+    C --> D[12 Transformer blocks]
+    D --> E[CLS vector: 384 values]
+    D --> F[Spatial patch tokens: 196 x 384]
+    F --> G[Mean across 196 patches: 384 values]
+    E --> H[CLS-only readout]
+    E --> I[Concatenate: 768 values]
+    G --> I
+    H --> J[Train a supervised classifier]
+    I --> J

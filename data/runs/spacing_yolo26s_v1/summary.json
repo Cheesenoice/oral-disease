@@ -1,0 +1,17 @@
+{
+  "model": "yolo26s",
+  "manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "completed_epochs": 64,
+  "best_sha256": "265382b74c6f0c095190f35c7e469d59557b98c64fd9907dd57beb81cc8bb956",
+  "metrics": {
+    "metrics/precision(B)": 0.694477374749006,
+    "metrics/recall(B)": 0.6496231649570007,
+    "metrics/mAP50(B)": 0.5193544367254488,
+    "metrics/mAP50-95(B)": 0.1835474055627468,
+    "fitness": 0.1835474055627468
+  },
+  "positive_only": true,
+  "validation_images": 22,
+  "validation_boxes": 35,
+  "validation_groups": 14
+}

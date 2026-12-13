@@ -1,0 +1,13 @@
+{
+  "model": "wise_iou_v1",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "ee5a9d83243b999eae669f38616f1a76331a45dc03aafd674a5f2ff112a192ac",
+  "metrics": {
+    "metrics/precision(B)": 0.5535026526306926,
+    "metrics/recall(B)": 0.5271431032517473,
+    "metrics/mAP50(B)": 0.5085530929172746,
+    "metrics/mAP50-95(B)": 0.21787279328154813,
+    "fitness": 0.21787279328154813
+  }
+}

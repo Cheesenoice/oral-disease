@@ -1,0 +1,17 @@
+{
+  "source": "GigiKita Roboflow version 1, declared CC BY 4.0",
+  "task": "source-defined crowded object detection",
+  "seed": 51324,
+  "manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "source_test_opened": false,
+  "train_images": 5516,
+  "validation_images": 1357,
+  "metrics": {
+    "precision": 0.6156107375722772,
+    "recall": 0.6148215919487648,
+    "mAP50": 0.6282459437619647,
+    "mAP50_95": 0.27444321531550026,
+    "best_checkpoint": "/kaggle/working/runs/crowding_yolo11s_seed51324/train/weights/best.pt",
+    "training_hours": 0.888
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "yolo11s-mosaic-none",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "96c2eb29294beb707c114e00eb502db19f69d8b6221526e20d39ada8667a9be3",
+  "metrics": {
+    "metrics/precision(B)": 0.5512145958559923,
+    "metrics/recall(B)": 0.5153538050734312,
+    "metrics/mAP50(B)": 0.4929414376910576,
+    "metrics/mAP50-95(B)": 0.21385701347854505,
+    "fitness": 0.21385701347854505
+  }
+}

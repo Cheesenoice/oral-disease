@@ -1,0 +1,50 @@
+{
+  "manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "selection_sha256": "1f40e3ee003ade7e80abd0d3c6edc75f7de404e49aef637af7ac16975341c5f9",
+  "checkpoint_sha256": {
+    "yolo11s_seed42": "7588d25e77503b281e78a8ff468745f98e06618a1ee20ec7a5d62d875357e48c",
+    "yolo26s_seed42": "296059d6710fce00674fc93813506a9c29600a8c51e6be2faf84a1c782454893"
+  },
+  "source_test_used": false,
+  "validation_reused": true,
+  "patient_independence_verified": false,
+  "source_negatives_clinically_verified": false,
+  "results": [
+    {
+      "model": "yolo11s_seed42",
+      "cohort": "full_1357",
+      "metrics/precision(B)": 0.6547779839731431,
+      "metrics/recall(B)": 0.6614821591948765,
+      "metrics/mAP50(B)": 0.6715607217611085,
+      "metrics/mAP50-95(B)": 0.30858597401734106,
+      "fitness": 0.30858597401734106
+    },
+    {
+      "model": "yolo11s_seed42",
+      "cohort": "quality_765",
+      "metrics/precision(B)": 0.6203088089473046,
+      "metrics/recall(B)": 0.6650275268732035,
+      "metrics/mAP50(B)": 0.6301323266842476,
+      "metrics/mAP50-95(B)": 0.29716989067201316,
+      "fitness": 0.29716989067201316
+    },
+    {
+      "model": "yolo26s_seed42",
+      "cohort": "full_1357",
+      "metrics/precision(B)": 0.7103671336775768,
+      "metrics/recall(B)": 0.6552360644440973,
+      "metrics/mAP50(B)": 0.6874864407151637,
+      "metrics/mAP50-95(B)": 0.31328324757062387,
+      "fitness": 0.31328324757062387
+    },
+    {
+      "model": "yolo26s_seed42",
+      "cohort": "quality_765",
+      "metrics/precision(B)": 0.6717665277776946,
+      "metrics/recall(B)": 0.6394052044609665,
+      "metrics/mAP50(B)": 0.6628691181655217,
+      "metrics/mAP50-95(B)": 0.31176961326246727,
+      "fitness": 0.31176961326246727
+    }
+  ]
+}

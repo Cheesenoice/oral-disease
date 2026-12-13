@@ -1,0 +1,13 @@
+{
+  "model": "yolo11s-threequarter",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "29c2aabd7b6dd599e16963c5bb1f5399140d2d36e4d6cc0f3777921cf493acfc",
+  "metrics": {
+    "metrics/precision(B)": 0.5347272291288276,
+    "metrics/recall(B)": 0.526304465439284,
+    "metrics/mAP50(B)": 0.503787699424138,
+    "metrics/mAP50-95(B)": 0.22533275985744075,
+    "fitness": 0.22533275985744075
+  }
+}

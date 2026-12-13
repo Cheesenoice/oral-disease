@@ -1,0 +1,13 @@
+{
+  "model": "yolov8s-960",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "b6a1f54d22eb3525cb2556718cd096eb457aec9b59219fe8a749a117d0f4f4f4",
+  "metrics": {
+    "metrics/precision(B)": 0.5544173975358507,
+    "metrics/recall(B)": 0.49265687583444595,
+    "metrics/mAP50(B)": 0.4796410391194219,
+    "metrics/mAP50-95(B)": 0.20864470167892532,
+    "fitness": 0.20864470167892532
+  }
+}

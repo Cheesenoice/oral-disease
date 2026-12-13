@@ -1,0 +1,51 @@
+{
+  "purpose": "Matched 640 px resolution control against 960 px candidate",
+  "kernel": "trihuynhviprovcl/ds-crowding-yolo11s-640-matched-control-20261119",
+  "kernel_version": 1,
+  "kernel_url": "https://www.kaggle.com/code/trihuynhviprovcl/ds-crowding-yolo11s-640-matched-control-20261119/versions/1",
+  "data_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "source_test_opened": false,
+  "runs": {
+    "640": {
+      "imgsz": 640,
+      "epochs": 37,
+      "training_hours": 0.761,
+      "metrics": {
+        "precision": 0.6417654162376523,
+        "recall": 0.6506976478233882,
+        "mAP50": 0.6662866937995477,
+        "mAP50_95": 0.3070401886463051
+      },
+      "checkpoint_sha256": "b6dd62a8b3593488323272c8abc9117ad9ad99e05cf0bb6e3c3ac7fcc6aa3834"
+    },
+    "960": {
+      "imgsz": 960,
+      "epochs": 37,
+      "training_hours": 1.536,
+      "metrics": {
+        "precision": 0.6555527983374174,
+        "recall": 0.6349496797804208,
+        "mAP50": 0.6594559106737844,
+        "mAP50_95": 0.3069283715724879
+      },
+      "checkpoint_sha256": null
+    }
+  },
+  "metric_delta_640_minus_960_percentage_points": {
+    "precision": -1.3787382099765155,
+    "recall": 1.5747968042967408,
+    "mAP50": 0.6830783125763351,
+    "mAP50_95": 0.011181707381718864
+  },
+  "epoch_rows": {
+    "640": 37,
+    "960": 37
+  },
+  "learning_rate_columns": [
+    "lr/pg0",
+    "lr/pg1",
+    "lr/pg2"
+  ],
+  "learning_rate_schedule_identical_all_epochs": true,
+  "interpretation": "Controlled single-seed validation comparison; input resolution was the only model-training setting changed. Save/checkpoint-retention and output paths differ but do not alter optimization."
+}

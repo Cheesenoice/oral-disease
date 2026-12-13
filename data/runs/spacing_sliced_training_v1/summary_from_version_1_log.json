@@ -1,0 +1,142 @@
+{
+  "experiment": "matched_full_frame_vs_sliced_training_spacing",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "pretrained_checkpoint_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+  "train_overlap_ids_removed": [
+    "2d317bf73290741503a7b773",
+    "84558726296547622c33c6cf",
+    "cdd4842bb15ff4a10286b1d2",
+    "d7f3e2f640c5c219cf0486d4"
+  ],
+  "train_images_per_arm": 15030,
+  "train_target_boxes_per_arm": 8223,
+  "tile_train_images": 15030,
+  "tile_train_positive_images": 5898,
+  "tile_size": 320,
+  "tile_origins": [
+    [
+      0,
+      0
+    ],
+    [
+      192,
+      0
+    ],
+    [
+      0,
+      192
+    ],
+    [
+      192,
+      192
+    ]
+  ],
+  "validation_primary": {
+    "images": 477,
+    "boxes": 215
+  },
+  "validation_sensitivity": {
+    "images": 473,
+    "boxes": 213
+  },
+  "source_test_opened": false,
+  "patient_independence_verified": false,
+  "source_negative_labels_clinically_verified": false,
+  "training_workers": {
+    "full_frame": {
+      "arm": "full_frame",
+      "gpu": "Tesla T4",
+      "epochs_completed": 26,
+      "best_sha256": "88983e5c615e84bad7f3070a6c4ed996462ba15bd8004fd6bc0b623105af013b",
+      "elapsed_seconds": 6437.620050267
+    },
+    "sliced_train": {
+      "arm": "sliced_train",
+      "gpu": "Tesla T4",
+      "epochs_completed": 42,
+      "best_sha256": "5a4e1e5c9c4f8a9a65eccd85723fd42ca69b34f3da5e903d0ba47f83de999b54",
+      "elapsed_seconds": 10668.403704406
+    }
+  },
+  "checkpoint_sha256": {
+    "full_frame": "88983e5c615e84bad7f3070a6c4ed996462ba15bd8004fd6bc0b623105af013b",
+    "sliced_train": "5a4e1e5c9c4f8a9a65eccd85723fd42ca69b34f3da5e903d0ba47f83de999b54"
+  },
+  "results": {
+    "baseline_full": {
+      "primary_477": {
+        "mAP50": 0.5282108610691544,
+        "mAP50_95": 0.2233099887544322,
+        "AP75": 0.1301410655235172
+      },
+      "known_pair_sensitivity_473": {
+        "mAP50": 0.5273515748559098,
+        "mAP50_95": 0.22303653511712196,
+        "AP75": 0.13181644479771992
+      },
+      "total_inference_seconds": 10.209565211984227,
+      "seconds_per_primary_image": 0.021403700654054985,
+      "prediction_count": 7333
+    },
+    "baseline_tiles": {
+      "primary_477": {
+        "mAP50": 0.4633503244977923,
+        "mAP50_95": 0.18551254722708738,
+        "AP75": 0.09498401932151332
+      },
+      "known_pair_sensitivity_473": {
+        "mAP50": 0.4624924990345149,
+        "mAP50_95": 0.18493857911623207,
+        "AP75": 0.09671861236079075
+      },
+      "total_inference_seconds": 27.244308094044754,
+      "seconds_per_primary_image": 0.057115949882693404,
+      "prediction_count": 8393
+    },
+    "tile_model_full": {
+      "primary_477": {
+        "mAP50": 0.5324101975593515,
+        "mAP50_95": 0.2160749948642028,
+        "AP75": 0.14858817615886566
+      },
+      "known_pair_sensitivity_473": {
+        "mAP50": 0.5305057885115143,
+        "mAP50_95": 0.21513180404367166,
+        "AP75": 0.14692169970054045
+      },
+      "total_inference_seconds": 8.367567370010875,
+      "seconds_per_primary_image": 0.017542069958094077,
+      "prediction_count": 5508
+    },
+    "tile_model_tiles": {
+      "primary_477": {
+        "mAP50": 0.539711006585743,
+        "mAP50_95": 0.23001437969920163,
+        "AP75": 0.15934421329121712
+      },
+      "known_pair_sensitivity_473": {
+        "mAP50": 0.536514367277152,
+        "mAP50_95": 0.2281470034574248,
+        "AP75": 0.1555479599767879
+      },
+      "total_inference_seconds": 27.064187477037194,
+      "seconds_per_primary_image": 0.056738338526283426,
+      "prediction_count": 4750
+    },
+    "tile_model_hybrid": {
+      "primary_477": {
+        "mAP50": 0.5417878658628275,
+        "mAP50_95": 0.2297140071400034,
+        "AP75": 0.15842891643274715
+      },
+      "known_pair_sensitivity_473": {
+        "mAP50": 0.5390684139962705,
+        "mAP50_95": 0.2279904752960354,
+        "AP75": 0.15519799969143094
+      },
+      "total_inference_seconds": 35.43175484704807,
+      "seconds_per_primary_image": 0.0742804084843775,
+      "prediction_count": 6581
+    }
+  }
+}

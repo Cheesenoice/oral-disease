@@ -33,6 +33,12 @@ kaggle/runs/**
 *.zip
 *.part
 !**/.gitkeep
+node_modules/
+.kotlin/
+dist/
+~$*
+/spacing_locked/
+.ipynb_checkpoints/
 
 # Public GitHub handoff: keep source datasets, prepared training data and
 # personal phone captures out of Git. Training outputs are selectively
@@ -56,11 +62,16 @@ data/runs/**
 !data/runs/**/*.jpeg
 !data/runs/**/*.svg
 !data/runs/**/*.ipynb
+!data/runs/**/*.joblib
+!data/runs/**/*.py
 data/runs/*pilot*/**
 
 # These notebooks and reports contain local phone/pilot material.
 notebooks/12_2_phone_photo_feasibility.ipynb
 notebooks/alignment/16_15_local_phone_alignment_probe.ipynb
+notebooks/alignment/16_68_dentalmate_v3_train_valid_audit.ipynb
+notebooks/alignment/16_69_ghqwdo_v2_spacing_audit.ipynb
+notebooks/gingivitis/15_6_mio_healthy_split.ipynb
 docs/PHONE_PHOTO_FEASIBILITY.md
 docs/reports/alignment/agent_visual_pilot/**
 docs/reports/alignment/omni_pilot*/**

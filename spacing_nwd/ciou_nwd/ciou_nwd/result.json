@@ -1,0 +1,16 @@
+{
+  "arm": "ciou_nwd",
+  "device": "Tesla T4",
+  "epochs_completed": 59,
+  "best_sha256": "1acdcde12363e3e36a3f9cdb601923e1c0b01c59d04fa47db24095162f419197",
+  "common_init_sha256": "79cd1f987d0dc53a68bbd7ea68dca69d2f71fe51fb5abd86c657b552a85723be",
+  "validation_reused": true,
+  "source_test_used": false,
+  "metrics": {
+    "metrics/precision(B)": 0.6634135528630999,
+    "metrics/recall(B)": 0.5953488372093023,
+    "metrics/mAP50(B)": 0.6067576111228782,
+    "metrics/mAP50-95(B)": 0.24289480491364338,
+    "fitness": 0.24289480491364338
+  }
+}

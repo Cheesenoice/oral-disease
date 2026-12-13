@@ -1,0 +1,8 @@
+{
+  "arm": "standard",
+  "epochs_completed": 41,
+  "checkpoint": "/kaggle/working/spacing_p2_runs/standard_full/weights/best.pt",
+  "checkpoint_sha256": "1d459139d1ab88e8f1d98004a3da323ebe4fbbb871a8f1484b46765e72fc0cd2",
+  "gpu": "Tesla T4",
+  "ultralytics": "8.4.183"
+}

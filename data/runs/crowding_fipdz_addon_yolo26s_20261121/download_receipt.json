@@ -1,0 +1,30 @@
+{
+  "kernel": "trihuynhviprovcl/ds-crowding-fipdz-add-on-yolo26s-20261121",
+  "kernel_status": "COMPLETE",
+  "checkpoint_sha256": "dadb715fa337c87093814733c5dd324e75306aeb52428c9536eec24460552753",
+  "source_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "addon_manifest_sha256": "31612fb7b14d44bfb5c423b103a10c0e9ab304bf810c09eeecb6f9e2923c3782",
+  "source_test_used": false,
+  "artifact_files": {
+    "args.yaml": {
+      "bytes": 1744,
+      "sha256": "e7e34d6c797a2944d8f31d022e34edcf1494dc49a944f3c5db7bdee93612739a"
+    },
+    "best.pt": {
+      "bytes": 20310469,
+      "sha256": "dadb715fa337c87093814733c5dd324e75306aeb52428c9536eec24460552753"
+    },
+    "kernel.log": {
+      "bytes": 2615904,
+      "sha256": "f664834b0d44a3b506ea72f27ed81ebc250d372f6caec7893495659ab8e78979"
+    },
+    "results.csv": {
+      "bytes": 4572,
+      "sha256": "505cc07bbcecaaa17f8e3d533a199e577c8f5972a26a34e578665db4d09c155a"
+    },
+    "summary.json": {
+      "bytes": 1245,
+      "sha256": "0a874a5baed0a4804ae6cf9aac7bfa7877967ceffb609010adba1c1c6686731a"
+    }
+  }
+}

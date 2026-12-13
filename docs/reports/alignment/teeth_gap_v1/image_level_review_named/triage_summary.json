@@ -1,0 +1,16 @@
+{
+  "manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "images_reviewed": 119,
+  "boxes": 216,
+  "visual_triage_counts": {
+    "manual_review": 84,
+    "exclude_candidate": 26,
+    "retain_candidate": 9
+  },
+  "exclude_candidate_images": 26,
+  "manual_review_images": 84,
+  "retain_candidate_images": 9,
+  "current_run_changed": false,
+  "source_test_opened": false,
+  "caveat": "Visual technical triage only; no clinical adjudication, relabeling, validation selection or current-run data change."
+}

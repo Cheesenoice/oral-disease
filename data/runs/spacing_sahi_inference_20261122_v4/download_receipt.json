@@ -1,0 +1,79 @@
+{
+  "kernel": "trihuynhviprovcl/ds-spacing-sahi-inference-20261122",
+  "version": 4,
+  "status": "COMPLETE",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "checkpoint_sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+  "source_test_opened": false,
+  "retrieved_files": {
+    "metrics.csv": {
+      "bytes": 570,
+      "sha256": "42d49d54109d4d613f0b63c754c5830fb3f7a3a7ee2bd7063687d2fe8b3635e3"
+    },
+    "sahi_hybrid_full_plus_tiles_predictions.json": {
+      "bytes": 1442513,
+      "sha256": "8f245ddfe8c212668eb97ceed7c2612ab80e3f2670e80a0bb023c30c70bccbda"
+    },
+    "sahi_tile_only_predictions.json": {
+      "bytes": 1213996,
+      "sha256": "7e9163aeb1cadb93e637f0cfc830390a51b8e488d0bc3d1a93e4b7d7e3dd29d9"
+    },
+    "standard_full_frame_predictions.json": {
+      "bytes": 1285081,
+      "sha256": "9379dc739c67af5043b220ea3a5bbc580f18a71dd69f6e8affdad6b3cb033ef2"
+    },
+    "summary.json": {
+      "bytes": 2730,
+      "sha256": "83e72a58ba6a1ee253a11b86037ff96bb9bfc0d9a7083e4af7476ecd6f3432f9"
+    },
+    "validation_previews/002079b2cae1227ca4fa2bc1_hybrid.png": {
+      "bytes": 434298,
+      "sha256": "07da3cf72d6f430b89b94a2bcefcc59190dcbecc990b2697dffc11d37e9bf644"
+    },
+    "validation_previews/0086515806b9f53358d54141_hybrid.png": {
+      "bytes": 396735,
+      "sha256": "a6d6e3bb46c4aeef941df506bc00fdd3e7f3619cdcadf3efa9a4980313936414"
+    },
+    "validation_previews/008d9050f710e1de569fd631_hybrid.png": {
+      "bytes": 315246,
+      "sha256": "e00b530abeadca718d21241b776ed321685b53d59668cb5c0e54746593aa947a"
+    },
+    "validation_previews/00bc408d06f9d68dc606cc88_hybrid.png": {
+      "bytes": 175446,
+      "sha256": "d1795ae927e0a5dea250ed1a991656049f2395e4b42096d4ede991c1f316f08c"
+    },
+    "validation_previews/00df91404f6915d29bfaf3be_hybrid.png": {
+      "bytes": 385890,
+      "sha256": "fffcc9334debb9d29b588013a95c408e10473dddd74cc0cd88e2ca9057418016"
+    },
+    "validation_previews/014f32af8dbf76d144d03239_hybrid.png": {
+      "bytes": 337159,
+      "sha256": "3b70e6468dd94012915a296d8ca827e7b1f84d46435fd78f38b12d7895a194a8"
+    },
+    "validation_previews/016cc9f5dfe18a7a8e15581c_hybrid.png": {
+      "bytes": 360203,
+      "sha256": "c5f13645d42095f0f4cad02f28b62b31dcbfa5ce0c5dcb6dc9badc0afbe5269e"
+    },
+    "validation_previews/017481f81f06ab59cd284e55_hybrid.png": {
+      "bytes": 457317,
+      "sha256": "793cdddedc7fa54818c04b14671f9b6293ba6c7afce09990cb9670f111045b5e"
+    },
+    "validation_previews/0322fef49e749714a9a0bb6e_hybrid.png": {
+      "bytes": 377662,
+      "sha256": "576526b90e04db7775b4381a05751ec21de69b8597c2e9cd7443289424e4e6c2"
+    },
+    "validation_previews/0380af0c6056cce39806e367_hybrid.png": {
+      "bytes": 255302,
+      "sha256": "f30d870a50b1e8b31e992c0d4d9a88315dbfc9aee5b5378038fe0459c3fb3de8"
+    },
+    "validation_previews/05647de945386fc1ed12091e_hybrid.png": {
+      "bytes": 401074,
+      "sha256": "fa7d09b3ac90abe46f9d641a7f7e0a60455305b68a54ed0666f2c398437a3f94"
+    },
+    "validation_previews/07ef644491c83982d303486f_hybrid.png": {
+      "bytes": 346359,
+      "sha256": "8a927f8c6ae8b3eca29e361de65c3b4dfa0e8dd1633d75a09c238874e5bca514"
+    }
+  },
+  "metric_caveat": "AP75 is -1 due exact-float IoU threshold mismatch from numpy.arange; do not interpret or report AP75. AP50 and AP50:95 are valid with standard COCO maxDets 100."
+}

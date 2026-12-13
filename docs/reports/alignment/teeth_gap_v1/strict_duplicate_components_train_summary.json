@@ -1,0 +1,22 @@
+{
+  "manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "scope": "source train only; source validation/test images unopened",
+  "union_reasons": [
+    "phash_flip_candidate",
+    "sha256",
+    "source_name"
+  ],
+  "sift_only_edges_not_unioned": 25,
+  "images": 119,
+  "strict_components": 72,
+  "component_size_histogram": {
+    "1": 29,
+    "2": 41,
+    "4": 2
+  },
+  "largest_component_size": 4,
+  "candidate_images_if_one_per_component": 72,
+  "candidate_box_total_before_rep_selection": 216,
+  "note": "Components indicate possible duplicate/variant imagery, not patient identity. One-per-component is only a future ablation candidate; no training data changed.",
+  "detail_csv": "strict_duplicate_components_train.csv"
+}

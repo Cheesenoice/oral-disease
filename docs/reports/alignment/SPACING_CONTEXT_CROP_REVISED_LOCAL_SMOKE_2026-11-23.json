@@ -1,6 +1,6 @@
 {
   "notebook": "notebooks\\alignment\\16_70_spacing_context_crop_ablation.ipynb",
-  "notebook_sha256": "090c89462cff7bea285f2da4dfb58e3d9c7b8b0a15a32c5f1d6d4757814a2171",
+  "notebook_sha256": "284763b38d06b15ace6863f026577a83ef8605925a60f0da9e5a230a350e5811",
   "code_cells_syntax_valid": true,
   "phash_le2_pairs": 7,
   "phash_3_to_8_candidates": 31,
@@ -21,6 +21,9 @@
   "train_only_package_sha256": "becfefe26a9fd7080d86048430897aee38eac30f3740272110c3bf7836f4a299",
   "imagehash_version": "4.3.2",
   "crop_manifest_sha256": "c9cd0666a69778ac5beeeb59ed99e7a47e7075d51dfa99d7b1a9ac8d1f452138",
-  "staged_notebook_sha256": "090c89462cff7bea285f2da4dfb58e3d9c7b8b0a15a32c5f1d6d4757814a2171",
-  "reviewed_manifest_sha256": "e9c3620568704cd9f21a6138088d4d3dbdc8acd607c325499aab7dfff742e289"
+  "staged_notebook_sha256": "284763b38d06b15ace6863f026577a83ef8605925a60f0da9e5a230a350e5811",
+  "reviewed_manifest_sha256": "e9c3620568704cd9f21a6138088d4d3dbdc8acd607c325499aab7dfff742e289",
+  "kaggle_input_manifest_sha256": "e26e774ed356d22c8a7b11d9d2425d6e2ed132cd7377643dce9cc1453899f229",
+  "kaggle_input_manifest_verified": true,
+  "kaggle_input_layout": "flattened train-only dataset files; each of 572 image and label hashes verified; no ZIP attached"
 }

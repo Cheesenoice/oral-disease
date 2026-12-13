@@ -1,0 +1,17 @@
+{
+  "model": "yolov8s-p2",
+  "manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "completed_epochs": 57,
+  "best_sha256": "56d60986abf69f612aa94c78467ca6c07dfce521a09c2905d26f36be8f20f3dd",
+  "metrics": {
+    "metrics/precision(B)": 0.7274171305101662,
+    "metrics/recall(B)": 0.6285714285714286,
+    "metrics/mAP50(B)": 0.5978507903997049,
+    "metrics/mAP50-95(B)": 0.17714011199850252,
+    "fitness": 0.17714011199850252
+  },
+  "positive_only": true,
+  "validation_images": 22,
+  "validation_boxes": 35,
+  "validation_groups": 14
+}

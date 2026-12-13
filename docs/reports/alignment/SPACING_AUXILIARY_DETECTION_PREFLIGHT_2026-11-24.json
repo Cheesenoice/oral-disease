@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-11-24T04:28:00Z",
+  "kaggle_kernel": "hngphc73/ds-spacing-auxiliary-detection",
+  "version": 1,
+  "state_at_receipt": "QUEUED",
+  "run_mode": "smoke",
+  "gpu_quota_hours_remaining_at_submission": 1.19,
+  "gpu_quota_refresh_utc": "2026-11-28T00:00:00Z",
+  "code_cells": 10,
+  "all_notebook_text_ascii": true,
+  "hashes_sha256": {
+    "notebooks/alignment/16_74_spacing_auxiliary_detection.ipynb": "6dc987a9adf803a9d4a4f1ebd7aa9062048cfd44aa8304edc49572b44a7f3d41",
+    "src/scripts/create_spacing_auxiliary_detection_notebook.py": "9ba85d8e3b5f9939f31519348362c49bf3d82a1ec6e24e2f46f17d750147ede1",
+    ".venv/work/kaggle/spacing_auxiliary_detection/kernel-metadata.json": "9d1d42adfcbaccbb42be94104ef31149cfbfefc9f4388bce372ae14eda4626d1"
+  }
+}

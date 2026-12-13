@@ -1,0 +1,52 @@
+{
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "archive_sha256": "5ba4fc0888d5ef007e3ae826ca7bbd12c254e77ddf7cf66babe48d1d4597e2b6",
+  "validation_images": 477,
+  "image_hash_matches": 477,
+  "all_annotation_class_counts": {
+    "0": 33,
+    "1": 266,
+    "2": 111,
+    "3": 274,
+    "4": 76,
+    "5": 28,
+    "6": 215,
+    "7": 156,
+    "8": 149,
+    "9": 246,
+    "10": 258
+  },
+  "target_class": 6,
+  "target_positive_images": 150,
+  "target_empty_images": 327,
+  "target_boxes": 215,
+  "box_counts_per_image": {
+    "0": 327,
+    "1": 110,
+    "2": 25,
+    "3": 8,
+    "4": 4,
+    "5": 3
+  },
+  "target_box_width_pixels": {
+    "min": 2.5,
+    "median": 12.5,
+    "p90": 24.5,
+    "max": 55.0
+  },
+  "target_box_height_pixels": {
+    "min": 2.0,
+    "median": 13.5,
+    "p90": 34.0,
+    "max": 71.0
+  },
+  "dimensions": [
+    [
+      512,
+      512
+    ]
+  ],
+  "geometry_or_parse_issues": [],
+  "source_test_opened": false,
+  "conclusion": "Image bytes and YOLO geometry pass; this does not verify visual correctness or annotation completeness."
+}

@@ -1,0 +1,7 @@
+{
+  "arm": "full_frame",
+  "gpu": "Tesla T4",
+  "epochs_completed": 26,
+  "best_sha256": "88983e5c615e84bad7f3070a6c4ed996462ba15bd8004fd6bc0b623105af013b",
+  "elapsed_seconds": 6437.620050267
+}

@@ -1,0 +1,59 @@
+{
+  "archive_sha256": "3cfa9499e0fe563b487a4db6a357668da75068ea3726e1f384fc6dedf74049d3",
+  "manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "split_audited": "train only, exactly the frozen 5,516 manifest rows",
+  "validation_and_test_source_entries_read": false,
+  "train_images_and_label_files_hash_verified": 5516,
+  "class_names_by_source_id": {
+    "0": "calculus",
+    "1": "caries",
+    "2": "crowded",
+    "3": "discoloration",
+    "4": "gingivitis",
+    "5": "hypodontia",
+    "6": "openbite"
+  },
+  "class_image_counts": {
+    "calculus": 193,
+    "caries": 895,
+    "crowded": 2224,
+    "discoloration": 302,
+    "gingivitis": 692,
+    "hypodontia": 771,
+    "openbite": 442
+  },
+  "class_annotation_counts": {
+    "calculus": 739,
+    "caries": 2296,
+    "crowded": 4165,
+    "discoloration": 701,
+    "gingivitis": 3216,
+    "hypodontia": 1540,
+    "openbite": 463
+  },
+  "source_annotation_geometry_counts": {
+    "bbox": 13114,
+    "polygon_aabb": 6
+  },
+  "source_annotation_geometry_by_class": {
+    "gingivitis:bbox": 3214,
+    "hypodontia:bbox": 1540,
+    "calculus:bbox": 735,
+    "caries:bbox": 2296,
+    "gingivitis:polygon_aabb": 2,
+    "calculus:polygon_aabb": 4,
+    "crowded:bbox": 4165,
+    "discoloration:bbox": 701,
+    "openbite:bbox": 463
+  },
+  "crowding_positive_images": 2224,
+  "target_negative_images_with_other_source_annotations": 3292,
+  "target_negative_images_with_empty_source_labels": 0,
+  "crowding_image_cooccurrence_with_other_classes": {
+    "calculus": 1,
+    "caries": 2
+  },
+  "crowding_non_target_pairs_with_overlapping_aabb_iou_candidates": {},
+  "crowding_non_target_pairs_with_aabb_intersection_over_smaller_at_least_0_5": {},
+  "interpretation": "Only three crowded-positive training images co-occur with other annotated classes. The conservative AABB screen is used because this source mixes bbox and polygon rows. No crowding/non-target AABB candidates overlap. This weakens the hypothesis that filtering other classes creates material overlapping-background supervision in the frozen train set. It does not establish annotation completeness or clinical correctness."
+}

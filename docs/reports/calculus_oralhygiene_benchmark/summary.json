@@ -1,0 +1,19 @@
+{
+  "source_sha256": "c5a70f07bcced8901335cd0940b4f07bc4a92c6025b376f45f07aef25bd33eae",
+  "source_test_used": false,
+  "source_test_bytes_read_during_integrity_check": true,
+  "positive_only": true,
+  "grouping": "source names, flip-aware phash and SIFT; patient independence unverified",
+  "counts": {
+    "train": {
+      "images": 280,
+      "boxes": 280,
+      "groups": 26
+    },
+    "valid": {
+      "images": 127,
+      "boxes": 127,
+      "groups": 12
+    }
+  }
+}

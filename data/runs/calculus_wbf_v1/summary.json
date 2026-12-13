@@ -1,0 +1,68 @@
+{
+  "task": "calculus",
+  "validation_images": 239,
+  "validation_boxes": 1498,
+  "positive_only": true,
+  "conf_floor": 0.01,
+  "iou_wbf": 0.55,
+  "weights": {
+    "calculus_y11_a": "cb6bfc182835e011250a5aed8052b0b2abdd5fb2996037e2c5410ff43dcc62c5",
+    "calculus_y11_b": "e13f3798b999faeb50ae37ca74391f9351f2990054ba8daa78d0fd589059a98b",
+    "calculus_y26": "f17fb02e9e8aad3497c3e87ef7515162a523fe9597b7962929210ea3f06a5def"
+  },
+  "results": {
+    "single_a": {
+      "map50": 0.5070583596774096,
+      "map50_95": 0.22073369023044986,
+      "model_inference_seconds": 11.795461559000046,
+      "fusion_seconds": 0.02686505600001965,
+      "predictions": 6459,
+      "members": [
+        "calculus_y11_a"
+      ]
+    },
+    "single_b": {
+      "map50": 0.5134242901937975,
+      "map50_95": 0.22198296786827537,
+      "model_inference_seconds": 6.581796028000042,
+      "fusion_seconds": 0.03104291700003614,
+      "predictions": 7226,
+      "members": [
+        "calculus_y11_b"
+      ]
+    },
+    "single_c": {
+      "map50": 0.42396851014369263,
+      "map50_95": 0.189067126401199,
+      "model_inference_seconds": 10.152997771999992,
+      "fusion_seconds": 0.06027915499998926,
+      "predictions": 15395,
+      "members": [
+        "calculus_y26"
+      ]
+    },
+    "wbf_two_seeds": {
+      "map50": 0.5397020829888735,
+      "map50_95": 0.2391531844251103,
+      "model_inference_seconds": 18.377257587000088,
+      "fusion_seconds": 0.6774979649999864,
+      "predictions": 6471,
+      "members": [
+        "calculus_y11_a",
+        "calculus_y11_b"
+      ]
+    },
+    "wbf_diverse_three": {
+      "map50": 0.5485480507827954,
+      "map50_95": 0.2418250553047694,
+      "model_inference_seconds": 28.53025535900008,
+      "fusion_seconds": 1.4928763579999895,
+      "predictions": 12002,
+      "members": [
+        "calculus_y11_a",
+        "calculus_y11_b",
+        "calculus_y26"
+      ]
+    }
+  }
+}

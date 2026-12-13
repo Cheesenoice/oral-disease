@@ -1,0 +1,8 @@
+flowchart TD
+ A["Evaluate each alignment task on its fixed source cohort"] --> B["Crowding<br/>1,357 GigiKita images"]
+ A --> C["Spacing<br/>477 source images"]
+ B --> D["YOLO26s with screened FIPDZ training images"]
+ D --> E["Selected single model<br/>69.76% mAP50"]
+ C --> F["Compare CIoU-NWD reference with context crops"]
+ F --> G["Context crops raise AP50<br/>Recall falls by 1.86 points"]
+ G --> H["Retain reference at the preset recall gate<br/>60.68% mAP50"]

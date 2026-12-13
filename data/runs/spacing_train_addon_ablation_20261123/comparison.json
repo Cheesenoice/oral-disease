@@ -1,0 +1,60 @@
+{
+  "experiment": "fixed_nwd_external_train_addon_4x",
+  "spacing_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "addon_manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "mask_pretrain_checkpoint_sha256": "e70739ddc2d48163d2aab75bc4116294189253c325e77f960dbe02aad4dd5337",
+  "common_initialization_sha256": "f8b3aee19a6f60d0daa177753f686d7e3f97fc5e8bee32c28ae766461f43ae6f",
+  "project_train_images": 15030,
+  "project_train_boxes": 8223,
+  "addon_unique_train_images": 119,
+  "addon_unique_train_boxes": 216,
+  "addon_repeats": 4,
+  "addon_arm_train_images": 15506,
+  "addon_arm_train_boxes": 9087,
+  "NWD_C_input_pixels": 17.787811838447134,
+  "NWD_mix_weight": 0.5,
+  "primary_validation_images": 477,
+  "sensitivity_validation_images": 473,
+  "external_positive_only_validation_used_for_ap": false,
+  "source_test_opened": false,
+  "validation_reused": true,
+  "patient_independence_verified": false,
+  "arms": {
+    "project_control": {
+      "epochs": 59,
+      "checkpoint_sha256": "3bc3e5d15ca6c9a14ada47d73f49580f9a988b1fb7117c9ed503ae68c976ed51",
+      "primary_477": {
+        "metrics/precision(B)": 0.6634135528630999,
+        "metrics/recall(B)": 0.5953488372093023,
+        "metrics/mAP50(B)": 0.6067576111228782,
+        "metrics/mAP50-95(B)": 0.24289480491364338,
+        "fitness": 0.24289480491364338
+      },
+      "sensitivity_473": {
+        "metrics/precision(B)": 0.6585440962849205,
+        "metrics/recall(B)": 0.596244131455399,
+        "metrics/mAP50(B)": 0.6033358839880703,
+        "metrics/mAP50-95(B)": 0.2410351546433261,
+        "fitness": 0.2410351546433261
+      }
+    },
+    "external_train_4x": {
+      "epochs": 44,
+      "checkpoint_sha256": "970855fde529918faefef63a265f2a1435253e6c30e52acdaf2330b6726785f8",
+      "primary_477": {
+        "metrics/precision(B)": 0.6369988330895135,
+        "metrics/recall(B)": 0.5534883720930233,
+        "metrics/mAP50(B)": 0.5729040237823881,
+        "metrics/mAP50-95(B)": 0.23457542808429865,
+        "fitness": 0.23457542808429865
+      },
+      "sensitivity_473": {
+        "metrics/precision(B)": 0.6374897457862051,
+        "metrics/recall(B)": 0.5539906103286385,
+        "metrics/mAP50(B)": 0.5699107639455593,
+        "metrics/mAP50-95(B)": 0.23348205978267728,
+        "fitness": 0.23348205978267728
+      }
+    }
+  }
+}

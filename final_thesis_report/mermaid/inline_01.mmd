@@ -1,0 +1,7 @@
+flowchart TD
+    X[Input x] --> A[3x3 Conv - BN - ReLU]
+    A --> B[3x3 Conv - BN]
+    X --> C[Identity or 1x1 projection]
+    B --> D[Add]
+    C --> D
+    D --> E[ReLU]

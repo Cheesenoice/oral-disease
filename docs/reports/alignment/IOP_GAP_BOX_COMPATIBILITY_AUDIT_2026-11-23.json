@@ -1,0 +1,39 @@
+{
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "base_train_images_sha_joined": 15034,
+  "base_train_images": 15034,
+  "base_gap_boxes": 8225,
+  "base_gap_width_fraction": {
+    "p10": 0.013671875,
+    "p50": 0.02734375,
+    "p90": 0.0625
+  },
+  "base_gap_height_fraction": {
+    "p10": 0.013671875,
+    "p50": 0.02734375,
+    "p90": 0.0703125
+  },
+  "base_gap_height_at_512_px": {
+    "p10": 7.0,
+    "p50": 14.0,
+    "p90": 36.0
+  },
+  "iop_visible_draft_boxes": 15,
+  "iop_gap_width_fraction": {
+    "p10": 0.016460970524305386,
+    "p50": 0.026959767731231855,
+    "p90": 0.04262529755288172
+  },
+  "iop_gap_height_fraction": {
+    "p10": 0.07236920305756711,
+    "p50": 0.12987012987012986,
+    "p90": 0.18140976794417066
+  },
+  "iop_gap_height_at_512_px": {
+    "p10": 37.05303196547436,
+    "p50": 66.49350649350649,
+    "p90": 92.88180118741538
+  },
+  "median_iop_to_base_height_ratio": 4.749536178107606,
+  "warning": "IOP boxes are single-reviewer draft annotations and source split membership is unverified. Geometry distributions alone do not prove clinical label policy."
+}

@@ -1,0 +1,52 @@
+{
+  "kernel": "hngphc73/ds-spacing-train-add-on-ablation",
+  "version": 2,
+  "comparison_sha256": "12ad330e8158296f9547660fdbde88b15409572343dc96844594ac5d0c180c53",
+  "source_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "addon_manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "source_test_used": false,
+  "primary_validation_images": 477,
+  "sensitivity_validation_images": 473,
+  "artifacts": {
+    "comparison.json": {
+      "sha256": "12ad330e8158296f9547660fdbde88b15409572343dc96844594ac5d0c180c53",
+      "bytes": 2387
+    },
+    "external_train_4x.log": {
+      "sha256": "0813c8438d81691c8ada9650e096b70c5f18b4176e097bbbde7222bfb6569c29",
+      "bytes": 6786400
+    },
+    "external_train_4x_best.pt": {
+      "sha256": "970855fde529918faefef63a265f2a1435253e6c30e52acdaf2330b6726785f8",
+      "bytes": 20312197
+    },
+    "external_train_4x_result.json": {
+      "sha256": "14f46e7c1a19a041ea9839267a7550fcc5094b4ad3ef82057dfb685e488d3d45",
+      "bytes": 557
+    },
+    "external_train_4x_results.csv": {
+      "sha256": "4a2f5fd1660c0cfa5d6cd545a822f48c3492ed6e168902ffa6def2c2ac3124a7",
+      "bytes": 5397
+    },
+    "project_control.log": {
+      "sha256": "56eb14abfa802f2bde38c64f9181417c3bdb95e338f2cd3305a9a5fc5673d0fa",
+      "bytes": 8729356
+    },
+    "project_control_best.pt": {
+      "sha256": "3bc3e5d15ca6c9a14ada47d73f49580f9a988b1fb7117c9ed503ae68c976ed51",
+      "bytes": 20314117
+    },
+    "project_control_result.json": {
+      "sha256": "963359f75c6840b00acc3930fee98b6bd5a88609d39d94cc41520f80c8603a10",
+      "bytes": 555
+    },
+    "project_control_results.csv": {
+      "sha256": "dc2e0e11ebd4f16aecab05e7288d20610180b461754240deebe32295a5e71742",
+      "bytes": 7141
+    },
+    "worker.py": {
+      "sha256": "56ec7cf3453f771223203ae186945f2c9a3ac7d672cf975f538471f566fe70e4",
+      "bytes": 2885
+    }
+  }
+}

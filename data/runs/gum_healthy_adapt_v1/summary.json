@@ -1,0 +1,30 @@
+{
+  "model": "gum_healthy_adapt",
+  "manifest_sha256": "2a83809e7d5a0fc2754d77a9fb6732c67737c14ce8f4ba9376c9937105e3f5f6",
+  "completed_epochs": 60,
+  "best_sha256": "7d0708181ee3b2d1efca4c0cdbc394e5b0042fc5f2ffffb3112c92fa41dc1d17",
+  "metrics": {
+    "metrics/precision(B)": 0.94296957943681,
+    "metrics/recall(B)": 0.9652406417112299,
+    "metrics/mAP50(B)": 0.9572673252680205,
+    "metrics/mAP50-95(B)": 0.5621052721504847,
+    "fitness": 0.5621052721504847
+  },
+  "healthy_comparison": {
+    "baseline": {
+      "images": 47,
+      "images_flagged": 47,
+      "groups": 40,
+      "groups_flagged": 40,
+      "total_boxes": 596
+    },
+    "candidate": {
+      "images": 47,
+      "images_flagged": 0,
+      "groups": 40,
+      "groups_flagged": 0,
+      "total_boxes": 0
+    }
+  },
+  "healthy_confidence": 0.25
+}

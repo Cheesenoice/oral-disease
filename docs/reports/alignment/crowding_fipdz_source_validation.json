@@ -1,0 +1,43 @@
+{
+  "purpose": "descriptive source-split metric only; not model selection or independent generalization evidence",
+  "source": "FIPDZ Roboflow dataset v1, declared CC BY 4.0",
+  "source_url": "https://universe.roboflow.com/dental-examination/crowded-teeth-fipdz-o7tqa/dataset/1",
+  "archive_sha256": "81506f74f33086e680cc37b45d9bd726be0de27f569f5ae1aa6bdc5cb23213df",
+  "checkpoint": "data\\runs\\alignment_gigikita_crowding_yolo11m_v1\\best.pt",
+  "checkpoint_sha256": "d1671f811e1b27917b5a08d5c7e3798ef8a8121f25d5ccfa689baab7c325d6f3",
+  "validation_images": 147,
+  "validation_boxes": 231,
+  "image_manifest_sha256": "79690fac1cf09b010f2a9810ee2cf919f53c32008cd2ca3fd01d7b09d5ce40e6",
+  "source_validation_all_positive": true,
+  "source_test_opened": false,
+  "independent_external_validation": false,
+  "fipdz_valid_images_with_dhash_sift_overlap_candidates_against_gigikita_train": 78,
+  "overlap_candidate_pairs": 78,
+  "overlap_audit": "docs/reports/alignment/external_candidates_2026-11-18/dhash_candidate_pair_refinement.csv; equal-dHash/SIFT candidates are review flags, not individually confirmed patient duplicates",
+  "near_duplicate_or_patient_independence_verified": false,
+  "annotation_scope_review": "qualitative sample showed varying box granularity; metrics are not directly comparable to the main benchmark",
+  "full_source_split_metrics_not_independent": {
+    "metrics/precision(B)": 0.6911875876751233,
+    "metrics/recall(B)": 0.6493506493506493,
+    "metrics/mAP50(B)": 0.7257438588780261,
+    "metrics/mAP50-95(B)": 0.39965410305056387,
+    "fitness": 0.39965410305056387
+  },
+  "dhash_sift_candidate_excluded_subset": {
+    "selection_rule": "exclude FIPDZ validation images flagged by the prior equal-dHash/SIFT candidate audit against GigiKita training images",
+    "images": 69,
+    "boxes": 112,
+    "manifest": "docs\\reports\\alignment\\fipdz_overlap_screened_valid_manifest.csv",
+    "manifest_sha256": "77aaec447dea6e502617c36c4b5548a581af2fd6e3ddfec73199ee0dd24415e4",
+    "post_hoc_exploratory_only": true,
+    "patient_independence_verified": false,
+    "all_positive": true,
+    "metrics_not_for_model_selection": {
+      "metrics/precision(B)": 0.6891471274617439,
+      "metrics/recall(B)": 0.6136395627509403,
+      "metrics/mAP50(B)": 0.7192807160330152,
+      "metrics/mAP50-95(B)": 0.40453249226100496,
+      "fitness": 0.40453249226100496
+    }
+  }
+}

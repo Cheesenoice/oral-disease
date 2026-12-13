@@ -1,0 +1,35 @@
+{
+  "kernel": "trihuynhviprovcl/ds-crowding-current-yolo26s-wbf-20261122/2",
+  "status": "COMPLETE",
+  "validation_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "checkpoint_sha256": {
+    "yolo26s_base_seed42": "296059d6710fce00674fc93813506a9c29600a8c51e6be2faf84a1c782454893",
+    "yolo26s_fipdz_addon_seed42": "dadb715fa337c87093814733c5dd324e75306aeb52428c9536eec24460552753"
+  },
+  "validation_images": 1357,
+  "validation_boxes": 1093,
+  "source_test_opened": false,
+  "patient_independence_verified": false,
+  "retrieved_files": {
+    "ds-crowding-current-yolo26s-wbf-20261122.log": {
+      "bytes": 18419,
+      "sha256": "56d5fc7c5b1682e01ef4935c41e59d3b81d4d1e20a6dd36eca5938fb125d25a0"
+    },
+    "summary.json": {
+      "bytes": 1829,
+      "sha256": "4f81d3f0c91140e06c9a43fc34b52be56b82c7e94f5bf4768f4d7f5320de3730"
+    },
+    "wbf_base_plus_addon_predictions.json": {
+      "bytes": 3956637,
+      "sha256": "874b8f6db6f2f278663758f4a348a09efb16582f16f6ba5f77a5d8b4be6ec4f3"
+    },
+    "yolo26s_base_seed42_predictions.json": {
+      "bytes": 4988344,
+      "sha256": "a6f987814e87c56ba1b16110f6fce23c2fdb3e800a2e01de1a14e9ee30576d72"
+    },
+    "yolo26s_fipdz_addon_seed42_predictions.json": {
+      "bytes": 4840272,
+      "sha256": "dc36fca5ed4680415b7302ad35668a7fa55eb67083aca45f62fec936b79f843b"
+    }
+  }
+}

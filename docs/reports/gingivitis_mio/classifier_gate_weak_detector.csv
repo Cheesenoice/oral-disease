@@ -1,0 +1,113 @@
+label,group,source,classifier_prediction,detector_boxes,gated_boxes
+healthy,7,SANO/014 - SI.JPG,healthy,0,0
+healthy,9,SANO/023 - SI.JPG,gingivitis,4,4
+healthy,20,SANO/044 - SI.JPG,healthy,4,0
+healthy,24,SANO/058 - SI.JPG,healthy,2,0
+healthy,25,SANO/060 - SI.JPG,healthy,3,0
+healthy,26,SANO/061 - SI.JPG,gingivitis,5,5
+healthy,37,SANO/088 - SI.JPG,healthy,3,0
+healthy,38,SANO/089 - SI.JPG,healthy,0,0
+healthy,46,SANO/107 - SI.JPG,healthy,5,0
+healthy,50,SANO/115 - SI.JPG,healthy,0,0
+healthy,51,SANO/116 - SI.JPG,gingivitis,3,3
+healthy,56,SANO/132 - SI.JPG,healthy,0,0
+healthy,214,SANO/177 - SI.JPG,healthy,1,0
+healthy,72,SANO/180 - SI.JPG,healthy,3,0
+healthy,77,SANO/193 - SI.JPG,healthy,1,0
+healthy,82,SANO/207 - SI.JPG,gingivitis,4,4
+healthy,96,SANO/248 - SI.JPG,healthy,6,0
+healthy,100,SANO/265 - SI.JPG,healthy,4,0
+healthy,110,SANO/326 - SI.JPG,healthy,6,0
+healthy,111,SANO/331 - SI.JPG,gingivitis,0,0
+healthy,116,SANO/351 - SI.JPG,healthy,4,0
+healthy,118,SANO/364 - SI.JPG,healthy,2,0
+healthy,122,SANO/373 - SI.JPG,healthy,4,0
+healthy,136,SANO/416 - SI.JPG,gingivitis,4,4
+healthy,150,SANO/443 - SI.JPG,healthy,2,0
+healthy,152,SANO/449 - SI.JPG,healthy,4,0
+healthy,155,SANO/454 - SI.JPG,healthy,3,0
+healthy,156,SANO/459 - SI.JPG,healthy,3,0
+healthy,158,SANO/473 - SI.JPG,healthy,5,0
+healthy,160,SANO/499 - SI.JPG,healthy,5,0
+healthy,161,SANO/501 - SI.jpg,healthy,7,0
+healthy,166,SANO/507 - SI.jpg,healthy,1,0
+healthy,173,SANO/514 - SI.png,healthy,6,0
+healthy,174,SANO/515 - SI.png,healthy,2,0
+healthy,221,SANO/526.jpg,healthy,3,0
+healthy,222,SANO/527.jpg,healthy,2,0
+healthy,224,SANO/529.jpg,gingivitis,11,11
+healthy,221,SANO/536.jpg,healthy,3,0
+healthy,222,SANO/537.jpg,healthy,2,0
+healthy,224,SANO/539.jpg,gingivitis,11,11
+healthy,201,SANO/789.JPG,healthy,0,0
+healthy,203,SANO/791.JPG,healthy,0,0
+healthy,206,SANO/794.JPG,healthy,0,0
+healthy,214,SANO/813.JPG,healthy,1,0
+healthy,221,SANO/820.jpg,healthy,3,0
+healthy,222,SANO/821.jpg,healthy,2,0
+healthy,224,SANO/823.jpg,gingivitis,11,11
+gingivitis,225,GINGIVITIS/002 - G.JPG,gingivitis,5,5
+gingivitis,227,GINGIVITIS/005 - G.JPG,gingivitis,5,5
+gingivitis,228,GINGIVITIS/009 - G.JPG,gingivitis,3,3
+gingivitis,237,GINGIVITIS/041 - G.JPG,gingivitis,5,5
+gingivitis,244,GINGIVITIS/053 - G.JPG,healthy,5,0
+gingivitis,249,GINGIVITIS/063 - G.JPG,gingivitis,4,4
+gingivitis,251,GINGIVITIS/068 - G.JPG,gingivitis,5,5
+gingivitis,254,GINGIVITIS/074 - G.JPG,healthy,4,0
+gingivitis,258,GINGIVITIS/081 - G.JPG,healthy,1,0
+gingivitis,263,GINGIVITIS/103 - G.JPG,gingivitis,6,6
+gingivitis,271,GINGIVITIS/125 - G.JPG,gingivitis,8,8
+gingivitis,275,GINGIVITIS/136 - G.JPG,gingivitis,0,0
+gingivitis,276,GINGIVITIS/137 - G.JPG,gingivitis,7,7
+gingivitis,281,GINGIVITIS/150 - G.JPG,healthy,5,0
+gingivitis,286,GINGIVITIS/158 - G.JPG,gingivitis,10,10
+gingivitis,289,GINGIVITIS/164 - G.JPG,gingivitis,12,12
+gingivitis,293,GINGIVITIS/170 - G.JPG,gingivitis,5,5
+gingivitis,300,GINGIVITIS/184 - G.JPG,gingivitis,5,5
+gingivitis,302,GINGIVITIS/186 - G.JPG,gingivitis,2,2
+gingivitis,321,GINGIVITIS/216 - G.JPG,gingivitis,4,4
+gingivitis,323,GINGIVITIS/219 - G.JPG,gingivitis,4,4
+gingivitis,325,GINGIVITIS/221 - G.JPG,healthy,0,0
+gingivitis,329,GINGIVITIS/228 - G.JPG,gingivitis,4,4
+gingivitis,340,GINGIVITIS/253 - G.JPG,gingivitis,4,4
+gingivitis,343,GINGIVITIS/258 - G.JPG,gingivitis,6,6
+gingivitis,351,GINGIVITIS/271 - G.JPG,gingivitis,6,6
+gingivitis,352,GINGIVITIS/272 - G.JPG,healthy,5,0
+gingivitis,357,GINGIVITIS/279 - G.JPG,gingivitis,10,10
+gingivitis,368,GINGIVITIS/302 - G.JPG,gingivitis,5,5
+gingivitis,369,GINGIVITIS/303 - G.JPG,gingivitis,2,2
+gingivitis,377,GINGIVITIS/313 - G.JPG,gingivitis,8,8
+gingivitis,378,GINGIVITIS/315 - G.JPG,gingivitis,4,4
+gingivitis,383,GINGIVITIS/321 - G.JPG,gingivitis,8,8
+gingivitis,384,GINGIVITIS/324 - G.JPG,gingivitis,6,6
+gingivitis,396,GINGIVITIS/349 - G.JPG,gingivitis,5,5
+gingivitis,399,GINGIVITIS/354 - G.JPG,gingivitis,4,4
+gingivitis,404,GINGIVITIS/359 - G.JPG,gingivitis,4,4
+gingivitis,417,GINGIVITIS/377 - G.JPG,gingivitis,0,0
+gingivitis,418,GINGIVITIS/378 - G.JPG,gingivitis,8,8
+gingivitis,423,GINGIVITIS/385 - G.JPG,healthy,6,0
+gingivitis,428,GINGIVITIS/392 - G.JPG,gingivitis,6,6
+gingivitis,434,GINGIVITIS/401 - G.JPG,gingivitis,5,5
+gingivitis,438,GINGIVITIS/408 - G.JPG,gingivitis,6,6
+gingivitis,443,GINGIVITIS/421 - G.JPG,gingivitis,3,3
+gingivitis,452,GINGIVITIS/437 - G.JPG,gingivitis,7,7
+gingivitis,463,GINGIVITIS/461 - G.JPG,healthy,2,0
+gingivitis,469,GINGIVITIS/467 - G.JPG,gingivitis,9,9
+gingivitis,471,GINGIVITIS/470 - G.JPG,gingivitis,4,4
+gingivitis,472,GINGIVITIS/471 - G.JPG,gingivitis,6,6
+gingivitis,478,GINGIVITIS/478 - G.JPG,gingivitis,4,4
+gingivitis,487,GINGIVITIS/487 - G.JPG,gingivitis,4,4
+gingivitis,490,GINGIVITIS/490 - G.JPG,gingivitis,5,5
+gingivitis,496,GINGIVITIS/497 - G.JPG,gingivitis,4,4
+gingivitis,523,GINGIVITIS/542.jpg,gingivitis,8,8
+gingivitis,503,GINGIVITIS/544.jpg,gingivitis,7,7
+gingivitis,504,GINGIVITIS/545.jpg,gingivitis,8,8
+gingivitis,509,GINGIVITIS/550.jpg,gingivitis,6,6
+gingivitis,514,GINGIVITIS/555.jpg,healthy,3,0
+gingivitis,518,GINGIVITIS/559.jpg,gingivitis,2,2
+gingivitis,519,GINGIVITIS/560.jpg,healthy,5,0
+gingivitis,523,GINGIVITIS/564.jpg,gingivitis,8,8
+gingivitis,536,GINGIVITIS/808.jpg,healthy,7,0
+gingivitis,537,GINGIVITIS/809.jpg,gingivitis,2,2
+gingivitis,536,GINGIVITIS/824.jpg,healthy,7,0
+gingivitis,537,GINGIVITIS/825.jpg,gingivitis,2,2

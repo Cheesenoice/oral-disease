@@ -1,0 +1,337 @@
+source,label,group,model,boxes
+SANO/014 - SI.JPG,healthy,7,single_teacher,0
+SANO/014 - SI.JPG,healthy,7,consensus,0
+SANO/014 - SI.JPG,healthy,7,balanced,0
+SANO/023 - SI.JPG,healthy,9,single_teacher,4
+SANO/023 - SI.JPG,healthy,9,consensus,9
+SANO/023 - SI.JPG,healthy,9,balanced,10
+SANO/044 - SI.JPG,healthy,20,single_teacher,4
+SANO/044 - SI.JPG,healthy,20,consensus,3
+SANO/044 - SI.JPG,healthy,20,balanced,4
+SANO/058 - SI.JPG,healthy,24,single_teacher,2
+SANO/058 - SI.JPG,healthy,24,consensus,4
+SANO/058 - SI.JPG,healthy,24,balanced,5
+SANO/060 - SI.JPG,healthy,25,single_teacher,3
+SANO/060 - SI.JPG,healthy,25,consensus,3
+SANO/060 - SI.JPG,healthy,25,balanced,2
+SANO/061 - SI.JPG,healthy,26,single_teacher,5
+SANO/061 - SI.JPG,healthy,26,consensus,4
+SANO/061 - SI.JPG,healthy,26,balanced,7
+SANO/088 - SI.JPG,healthy,37,single_teacher,3
+SANO/088 - SI.JPG,healthy,37,consensus,2
+SANO/088 - SI.JPG,healthy,37,balanced,0
+SANO/089 - SI.JPG,healthy,38,single_teacher,0
+SANO/089 - SI.JPG,healthy,38,consensus,0
+SANO/089 - SI.JPG,healthy,38,balanced,0
+SANO/107 - SI.JPG,healthy,46,single_teacher,5
+SANO/107 - SI.JPG,healthy,46,consensus,1
+SANO/107 - SI.JPG,healthy,46,balanced,0
+SANO/115 - SI.JPG,healthy,50,single_teacher,0
+SANO/115 - SI.JPG,healthy,50,consensus,0
+SANO/115 - SI.JPG,healthy,50,balanced,0
+SANO/116 - SI.JPG,healthy,51,single_teacher,3
+SANO/116 - SI.JPG,healthy,51,consensus,3
+SANO/116 - SI.JPG,healthy,51,balanced,5
+SANO/132 - SI.JPG,healthy,56,single_teacher,0
+SANO/132 - SI.JPG,healthy,56,consensus,0
+SANO/132 - SI.JPG,healthy,56,balanced,0
+SANO/177 - SI.JPG,healthy,214,single_teacher,1
+SANO/177 - SI.JPG,healthy,214,consensus,4
+SANO/177 - SI.JPG,healthy,214,balanced,1
+SANO/180 - SI.JPG,healthy,72,single_teacher,3
+SANO/180 - SI.JPG,healthy,72,consensus,3
+SANO/180 - SI.JPG,healthy,72,balanced,8
+SANO/193 - SI.JPG,healthy,77,single_teacher,1
+SANO/193 - SI.JPG,healthy,77,consensus,1
+SANO/193 - SI.JPG,healthy,77,balanced,2
+SANO/207 - SI.JPG,healthy,82,single_teacher,4
+SANO/207 - SI.JPG,healthy,82,consensus,6
+SANO/207 - SI.JPG,healthy,82,balanced,6
+SANO/248 - SI.JPG,healthy,96,single_teacher,6
+SANO/248 - SI.JPG,healthy,96,consensus,4
+SANO/248 - SI.JPG,healthy,96,balanced,6
+SANO/265 - SI.JPG,healthy,100,single_teacher,4
+SANO/265 - SI.JPG,healthy,100,consensus,4
+SANO/265 - SI.JPG,healthy,100,balanced,7
+SANO/326 - SI.JPG,healthy,110,single_teacher,6
+SANO/326 - SI.JPG,healthy,110,consensus,3
+SANO/326 - SI.JPG,healthy,110,balanced,5
+SANO/331 - SI.JPG,healthy,111,single_teacher,0
+SANO/331 - SI.JPG,healthy,111,consensus,1
+SANO/331 - SI.JPG,healthy,111,balanced,0
+SANO/351 - SI.JPG,healthy,116,single_teacher,4
+SANO/351 - SI.JPG,healthy,116,consensus,2
+SANO/351 - SI.JPG,healthy,116,balanced,0
+SANO/364 - SI.JPG,healthy,118,single_teacher,2
+SANO/364 - SI.JPG,healthy,118,consensus,2
+SANO/364 - SI.JPG,healthy,118,balanced,5
+SANO/373 - SI.JPG,healthy,122,single_teacher,4
+SANO/373 - SI.JPG,healthy,122,consensus,5
+SANO/373 - SI.JPG,healthy,122,balanced,7
+SANO/416 - SI.JPG,healthy,136,single_teacher,4
+SANO/416 - SI.JPG,healthy,136,consensus,4
+SANO/416 - SI.JPG,healthy,136,balanced,6
+SANO/443 - SI.JPG,healthy,150,single_teacher,2
+SANO/443 - SI.JPG,healthy,150,consensus,3
+SANO/443 - SI.JPG,healthy,150,balanced,3
+SANO/449 - SI.JPG,healthy,152,single_teacher,4
+SANO/449 - SI.JPG,healthy,152,consensus,2
+SANO/449 - SI.JPG,healthy,152,balanced,0
+SANO/454 - SI.JPG,healthy,155,single_teacher,3
+SANO/454 - SI.JPG,healthy,155,consensus,2
+SANO/454 - SI.JPG,healthy,155,balanced,5
+SANO/459 - SI.JPG,healthy,156,single_teacher,3
+SANO/459 - SI.JPG,healthy,156,consensus,2
+SANO/459 - SI.JPG,healthy,156,balanced,5
+SANO/473 - SI.JPG,healthy,158,single_teacher,5
+SANO/473 - SI.JPG,healthy,158,consensus,5
+SANO/473 - SI.JPG,healthy,158,balanced,5
+SANO/499 - SI.JPG,healthy,160,single_teacher,5
+SANO/499 - SI.JPG,healthy,160,consensus,6
+SANO/499 - SI.JPG,healthy,160,balanced,6
+SANO/501 - SI.jpg,healthy,161,single_teacher,7
+SANO/501 - SI.jpg,healthy,161,consensus,5
+SANO/501 - SI.jpg,healthy,161,balanced,3
+SANO/507 - SI.jpg,healthy,166,single_teacher,1
+SANO/507 - SI.jpg,healthy,166,consensus,0
+SANO/507 - SI.jpg,healthy,166,balanced,0
+SANO/514 - SI.png,healthy,173,single_teacher,6
+SANO/514 - SI.png,healthy,173,consensus,5
+SANO/514 - SI.png,healthy,173,balanced,6
+SANO/515 - SI.png,healthy,174,single_teacher,2
+SANO/515 - SI.png,healthy,174,consensus,2
+SANO/515 - SI.png,healthy,174,balanced,0
+SANO/526.jpg,healthy,221,single_teacher,3
+SANO/526.jpg,healthy,221,consensus,0
+SANO/526.jpg,healthy,221,balanced,1
+SANO/527.jpg,healthy,222,single_teacher,2
+SANO/527.jpg,healthy,222,consensus,0
+SANO/527.jpg,healthy,222,balanced,0
+SANO/529.jpg,healthy,224,single_teacher,11
+SANO/529.jpg,healthy,224,consensus,4
+SANO/529.jpg,healthy,224,balanced,6
+SANO/536.jpg,healthy,221,single_teacher,3
+SANO/536.jpg,healthy,221,consensus,0
+SANO/536.jpg,healthy,221,balanced,1
+SANO/537.jpg,healthy,222,single_teacher,2
+SANO/537.jpg,healthy,222,consensus,0
+SANO/537.jpg,healthy,222,balanced,0
+SANO/539.jpg,healthy,224,single_teacher,11
+SANO/539.jpg,healthy,224,consensus,4
+SANO/539.jpg,healthy,224,balanced,6
+SANO/789.JPG,healthy,201,single_teacher,0
+SANO/789.JPG,healthy,201,consensus,0
+SANO/789.JPG,healthy,201,balanced,0
+SANO/791.JPG,healthy,203,single_teacher,0
+SANO/791.JPG,healthy,203,consensus,0
+SANO/791.JPG,healthy,203,balanced,0
+SANO/794.JPG,healthy,206,single_teacher,0
+SANO/794.JPG,healthy,206,consensus,0
+SANO/794.JPG,healthy,206,balanced,0
+SANO/813.JPG,healthy,214,single_teacher,1
+SANO/813.JPG,healthy,214,consensus,4
+SANO/813.JPG,healthy,214,balanced,1
+SANO/820.jpg,healthy,221,single_teacher,3
+SANO/820.jpg,healthy,221,consensus,0
+SANO/820.jpg,healthy,221,balanced,1
+SANO/821.jpg,healthy,222,single_teacher,2
+SANO/821.jpg,healthy,222,consensus,0
+SANO/821.jpg,healthy,222,balanced,0
+SANO/823.jpg,healthy,224,single_teacher,11
+SANO/823.jpg,healthy,224,consensus,4
+SANO/823.jpg,healthy,224,balanced,6
+GINGIVITIS/002 - G.JPG,gingivitis,225,single_teacher,5
+GINGIVITIS/002 - G.JPG,gingivitis,225,consensus,8
+GINGIVITIS/002 - G.JPG,gingivitis,225,balanced,9
+GINGIVITIS/005 - G.JPG,gingivitis,227,single_teacher,5
+GINGIVITIS/005 - G.JPG,gingivitis,227,consensus,2
+GINGIVITIS/005 - G.JPG,gingivitis,227,balanced,10
+GINGIVITIS/009 - G.JPG,gingivitis,228,single_teacher,3
+GINGIVITIS/009 - G.JPG,gingivitis,228,consensus,4
+GINGIVITIS/009 - G.JPG,gingivitis,228,balanced,6
+GINGIVITIS/041 - G.JPG,gingivitis,237,single_teacher,5
+GINGIVITIS/041 - G.JPG,gingivitis,237,consensus,5
+GINGIVITIS/041 - G.JPG,gingivitis,237,balanced,6
+GINGIVITIS/053 - G.JPG,gingivitis,244,single_teacher,5
+GINGIVITIS/053 - G.JPG,gingivitis,244,consensus,0
+GINGIVITIS/053 - G.JPG,gingivitis,244,balanced,4
+GINGIVITIS/063 - G.JPG,gingivitis,249,single_teacher,4
+GINGIVITIS/063 - G.JPG,gingivitis,249,consensus,4
+GINGIVITIS/063 - G.JPG,gingivitis,249,balanced,5
+GINGIVITIS/068 - G.JPG,gingivitis,251,single_teacher,5
+GINGIVITIS/068 - G.JPG,gingivitis,251,consensus,5
+GINGIVITIS/068 - G.JPG,gingivitis,251,balanced,5
+GINGIVITIS/074 - G.JPG,gingivitis,254,single_teacher,4
+GINGIVITIS/074 - G.JPG,gingivitis,254,consensus,1
+GINGIVITIS/074 - G.JPG,gingivitis,254,balanced,0
+GINGIVITIS/081 - G.JPG,gingivitis,258,single_teacher,1
+GINGIVITIS/081 - G.JPG,gingivitis,258,consensus,0
+GINGIVITIS/081 - G.JPG,gingivitis,258,balanced,3
+GINGIVITIS/103 - G.JPG,gingivitis,263,single_teacher,6
+GINGIVITIS/103 - G.JPG,gingivitis,263,consensus,5
+GINGIVITIS/103 - G.JPG,gingivitis,263,balanced,6
+GINGIVITIS/125 - G.JPG,gingivitis,271,single_teacher,8
+GINGIVITIS/125 - G.JPG,gingivitis,271,consensus,7
+GINGIVITIS/125 - G.JPG,gingivitis,271,balanced,10
+GINGIVITIS/136 - G.JPG,gingivitis,275,single_teacher,0
+GINGIVITIS/136 - G.JPG,gingivitis,275,consensus,4
+GINGIVITIS/136 - G.JPG,gingivitis,275,balanced,4
+GINGIVITIS/137 - G.JPG,gingivitis,276,single_teacher,7
+GINGIVITIS/137 - G.JPG,gingivitis,276,consensus,4
+GINGIVITIS/137 - G.JPG,gingivitis,276,balanced,12
+GINGIVITIS/150 - G.JPG,gingivitis,281,single_teacher,5
+GINGIVITIS/150 - G.JPG,gingivitis,281,consensus,5
+GINGIVITIS/150 - G.JPG,gingivitis,281,balanced,10
+GINGIVITIS/158 - G.JPG,gingivitis,286,single_teacher,10
+GINGIVITIS/158 - G.JPG,gingivitis,286,consensus,6
+GINGIVITIS/158 - G.JPG,gingivitis,286,balanced,9
+GINGIVITIS/164 - G.JPG,gingivitis,289,single_teacher,12
+GINGIVITIS/164 - G.JPG,gingivitis,289,consensus,3
+GINGIVITIS/164 - G.JPG,gingivitis,289,balanced,8
+GINGIVITIS/170 - G.JPG,gingivitis,293,single_teacher,5
+GINGIVITIS/170 - G.JPG,gingivitis,293,consensus,6
+GINGIVITIS/170 - G.JPG,gingivitis,293,balanced,6
+GINGIVITIS/184 - G.JPG,gingivitis,300,single_teacher,5
+GINGIVITIS/184 - G.JPG,gingivitis,300,consensus,5
+GINGIVITIS/184 - G.JPG,gingivitis,300,balanced,6
+GINGIVITIS/186 - G.JPG,gingivitis,302,single_teacher,2
+GINGIVITIS/186 - G.JPG,gingivitis,302,consensus,7
+GINGIVITIS/186 - G.JPG,gingivitis,302,balanced,6
+GINGIVITIS/216 - G.JPG,gingivitis,321,single_teacher,4
+GINGIVITIS/216 - G.JPG,gingivitis,321,consensus,3
+GINGIVITIS/216 - G.JPG,gingivitis,321,balanced,4
+GINGIVITIS/219 - G.JPG,gingivitis,323,single_teacher,4
+GINGIVITIS/219 - G.JPG,gingivitis,323,consensus,6
+GINGIVITIS/219 - G.JPG,gingivitis,323,balanced,9
+GINGIVITIS/221 - G.JPG,gingivitis,325,single_teacher,0
+GINGIVITIS/221 - G.JPG,gingivitis,325,consensus,3
+GINGIVITIS/221 - G.JPG,gingivitis,325,balanced,2
+GINGIVITIS/228 - G.JPG,gingivitis,329,single_teacher,4
+GINGIVITIS/228 - G.JPG,gingivitis,329,consensus,4
+GINGIVITIS/228 - G.JPG,gingivitis,329,balanced,5
+GINGIVITIS/253 - G.JPG,gingivitis,340,single_teacher,4
+GINGIVITIS/253 - G.JPG,gingivitis,340,consensus,1
+GINGIVITIS/253 - G.JPG,gingivitis,340,balanced,7
+GINGIVITIS/258 - G.JPG,gingivitis,343,single_teacher,6
+GINGIVITIS/258 - G.JPG,gingivitis,343,consensus,10
+GINGIVITIS/258 - G.JPG,gingivitis,343,balanced,7
+GINGIVITIS/271 - G.JPG,gingivitis,351,single_teacher,6
+GINGIVITIS/271 - G.JPG,gingivitis,351,consensus,6
+GINGIVITIS/271 - G.JPG,gingivitis,351,balanced,6
+GINGIVITIS/272 - G.JPG,gingivitis,352,single_teacher,5
+GINGIVITIS/272 - G.JPG,gingivitis,352,consensus,5
+GINGIVITIS/272 - G.JPG,gingivitis,352,balanced,8
+GINGIVITIS/279 - G.JPG,gingivitis,357,single_teacher,10
+GINGIVITIS/279 - G.JPG,gingivitis,357,consensus,5
+GINGIVITIS/279 - G.JPG,gingivitis,357,balanced,10
+GINGIVITIS/302 - G.JPG,gingivitis,368,single_teacher,5
+GINGIVITIS/302 - G.JPG,gingivitis,368,consensus,4
+GINGIVITIS/302 - G.JPG,gingivitis,368,balanced,6
+GINGIVITIS/303 - G.JPG,gingivitis,369,single_teacher,2
+GINGIVITIS/303 - G.JPG,gingivitis,369,consensus,5
+GINGIVITIS/303 - G.JPG,gingivitis,369,balanced,7
+GINGIVITIS/313 - G.JPG,gingivitis,377,single_teacher,8
+GINGIVITIS/313 - G.JPG,gingivitis,377,consensus,4
+GINGIVITIS/313 - G.JPG,gingivitis,377,balanced,8
+GINGIVITIS/315 - G.JPG,gingivitis,378,single_teacher,4
+GINGIVITIS/315 - G.JPG,gingivitis,378,consensus,2
+GINGIVITIS/315 - G.JPG,gingivitis,378,balanced,5
+GINGIVITIS/321 - G.JPG,gingivitis,383,single_teacher,8
+GINGIVITIS/321 - G.JPG,gingivitis,383,consensus,2
+GINGIVITIS/321 - G.JPG,gingivitis,383,balanced,9
+GINGIVITIS/324 - G.JPG,gingivitis,384,single_teacher,6
+GINGIVITIS/324 - G.JPG,gingivitis,384,consensus,7
+GINGIVITIS/324 - G.JPG,gingivitis,384,balanced,8
+GINGIVITIS/349 - G.JPG,gingivitis,396,single_teacher,5
+GINGIVITIS/349 - G.JPG,gingivitis,396,consensus,2
+GINGIVITIS/349 - G.JPG,gingivitis,396,balanced,7
+GINGIVITIS/354 - G.JPG,gingivitis,399,single_teacher,4
+GINGIVITIS/354 - G.JPG,gingivitis,399,consensus,3
+GINGIVITIS/354 - G.JPG,gingivitis,399,balanced,10
+GINGIVITIS/359 - G.JPG,gingivitis,404,single_teacher,4
+GINGIVITIS/359 - G.JPG,gingivitis,404,consensus,3
+GINGIVITIS/359 - G.JPG,gingivitis,404,balanced,4
+GINGIVITIS/377 - G.JPG,gingivitis,417,single_teacher,0
+GINGIVITIS/377 - G.JPG,gingivitis,417,consensus,6
+GINGIVITIS/377 - G.JPG,gingivitis,417,balanced,0
+GINGIVITIS/378 - G.JPG,gingivitis,418,single_teacher,8
+GINGIVITIS/378 - G.JPG,gingivitis,418,consensus,8
+GINGIVITIS/378 - G.JPG,gingivitis,418,balanced,11
+GINGIVITIS/385 - G.JPG,gingivitis,423,single_teacher,6
+GINGIVITIS/385 - G.JPG,gingivitis,423,consensus,0
+GINGIVITIS/385 - G.JPG,gingivitis,423,balanced,0
+GINGIVITIS/392 - G.JPG,gingivitis,428,single_teacher,6
+GINGIVITIS/392 - G.JPG,gingivitis,428,consensus,6
+GINGIVITIS/392 - G.JPG,gingivitis,428,balanced,7
+GINGIVITIS/401 - G.JPG,gingivitis,434,single_teacher,5
+GINGIVITIS/401 - G.JPG,gingivitis,434,consensus,6
+GINGIVITIS/401 - G.JPG,gingivitis,434,balanced,6
+GINGIVITIS/408 - G.JPG,gingivitis,438,single_teacher,6
+GINGIVITIS/408 - G.JPG,gingivitis,438,consensus,7
+GINGIVITIS/408 - G.JPG,gingivitis,438,balanced,6
+GINGIVITIS/421 - G.JPG,gingivitis,443,single_teacher,3
+GINGIVITIS/421 - G.JPG,gingivitis,443,consensus,4
+GINGIVITIS/421 - G.JPG,gingivitis,443,balanced,9
+GINGIVITIS/437 - G.JPG,gingivitis,452,single_teacher,7
+GINGIVITIS/437 - G.JPG,gingivitis,452,consensus,5
+GINGIVITIS/437 - G.JPG,gingivitis,452,balanced,8
+GINGIVITIS/461 - G.JPG,gingivitis,463,single_teacher,2
+GINGIVITIS/461 - G.JPG,gingivitis,463,consensus,6
+GINGIVITIS/461 - G.JPG,gingivitis,463,balanced,6
+GINGIVITIS/467 - G.JPG,gingivitis,469,single_teacher,9
+GINGIVITIS/467 - G.JPG,gingivitis,469,consensus,9
+GINGIVITIS/467 - G.JPG,gingivitis,469,balanced,8
+GINGIVITIS/470 - G.JPG,gingivitis,471,single_teacher,4
+GINGIVITIS/470 - G.JPG,gingivitis,471,consensus,4
+GINGIVITIS/470 - G.JPG,gingivitis,471,balanced,6
+GINGIVITIS/471 - G.JPG,gingivitis,472,single_teacher,6
+GINGIVITIS/471 - G.JPG,gingivitis,472,consensus,6
+GINGIVITIS/471 - G.JPG,gingivitis,472,balanced,6
+GINGIVITIS/478 - G.JPG,gingivitis,478,single_teacher,4
+GINGIVITIS/478 - G.JPG,gingivitis,478,consensus,6
+GINGIVITIS/478 - G.JPG,gingivitis,478,balanced,7
+GINGIVITIS/487 - G.JPG,gingivitis,487,single_teacher,4
+GINGIVITIS/487 - G.JPG,gingivitis,487,consensus,4
+GINGIVITIS/487 - G.JPG,gingivitis,487,balanced,6
+GINGIVITIS/490 - G.JPG,gingivitis,490,single_teacher,5
+GINGIVITIS/490 - G.JPG,gingivitis,490,consensus,4
+GINGIVITIS/490 - G.JPG,gingivitis,490,balanced,6
+GINGIVITIS/497 - G.JPG,gingivitis,496,single_teacher,4
+GINGIVITIS/497 - G.JPG,gingivitis,496,consensus,2
+GINGIVITIS/497 - G.JPG,gingivitis,496,balanced,8
+GINGIVITIS/542.jpg,gingivitis,523,single_teacher,8
+GINGIVITIS/542.jpg,gingivitis,523,consensus,6
+GINGIVITIS/542.jpg,gingivitis,523,balanced,7
+GINGIVITIS/544.jpg,gingivitis,503,single_teacher,7
+GINGIVITIS/544.jpg,gingivitis,503,consensus,6
+GINGIVITIS/544.jpg,gingivitis,503,balanced,7
+GINGIVITIS/545.jpg,gingivitis,504,single_teacher,8
+GINGIVITIS/545.jpg,gingivitis,504,consensus,4
+GINGIVITIS/545.jpg,gingivitis,504,balanced,7
+GINGIVITIS/550.jpg,gingivitis,509,single_teacher,6
+GINGIVITIS/550.jpg,gingivitis,509,consensus,0
+GINGIVITIS/550.jpg,gingivitis,509,balanced,6
+GINGIVITIS/555.jpg,gingivitis,514,single_teacher,3
+GINGIVITIS/555.jpg,gingivitis,514,consensus,0
+GINGIVITIS/555.jpg,gingivitis,514,balanced,3
+GINGIVITIS/559.jpg,gingivitis,518,single_teacher,2
+GINGIVITIS/559.jpg,gingivitis,518,consensus,0
+GINGIVITIS/559.jpg,gingivitis,518,balanced,0
+GINGIVITIS/560.jpg,gingivitis,519,single_teacher,5
+GINGIVITIS/560.jpg,gingivitis,519,consensus,8
+GINGIVITIS/560.jpg,gingivitis,519,balanced,5
+GINGIVITIS/564.jpg,gingivitis,523,single_teacher,8
+GINGIVITIS/564.jpg,gingivitis,523,consensus,6
+GINGIVITIS/564.jpg,gingivitis,523,balanced,7
+GINGIVITIS/808.jpg,gingivitis,536,single_teacher,7
+GINGIVITIS/808.jpg,gingivitis,536,consensus,4
+GINGIVITIS/808.jpg,gingivitis,536,balanced,6
+GINGIVITIS/809.jpg,gingivitis,537,single_teacher,2
+GINGIVITIS/809.jpg,gingivitis,537,consensus,3
+GINGIVITIS/809.jpg,gingivitis,537,balanced,0
+GINGIVITIS/824.jpg,gingivitis,536,single_teacher,7
+GINGIVITIS/824.jpg,gingivitis,536,consensus,4
+GINGIVITIS/824.jpg,gingivitis,536,balanced,6
+GINGIVITIS/825.jpg,gingivitis,537,single_teacher,2
+GINGIVITIS/825.jpg,gingivitis,537,consensus,3
+GINGIVITIS/825.jpg,gingivitis,537,balanced,0

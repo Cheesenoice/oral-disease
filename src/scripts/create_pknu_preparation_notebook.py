@@ -1,0 +1,12 @@
+from pathlib import Path
+import nbformat
+from nbclient import NotebookClient
+root=Path.cwd();s=(root/'src/scripts/prepare_pknu_split.py').read_text(encoding='utf-8');i=s.index('\nparent=list(');j=s.index('\nfor i in range(len(data)):data.loc')
+md=nbformat.v4.new_markdown_cell;code=nbformat.v4.new_code_cell
+n=nbformat.v4.new_notebook();n.cells=[md('''# 14.32 - Prepare a PKNU calculus image-label development set\n\nThe PKNU repository provides 113 calculus and 107 normal image-level source labels without lesion boxes. The provider's paper describes 220 internet-sourced photographs, but the class counts stated in the paper differ from the current archive. Image rights and patient identity are not established by the repository license alone; images remain local or temporary. Cross-source SIFT screening against the fixed project validation was run with four local workers, producing the `pknu_screen_part*.csv` evidence files. The threshold is a conservative heuristic, not proof of overlap or patient independence.'''),
+md('## 1. Load source hashes and compute perceptual features\nInspect image bytes from the two frozen archives, verify SHA-256, and compute flip-aware perceptual hashes plus local features.'),code(s[:i]),
+md('## 2. Connect similar source images into groups\nConnect exact hashes, near-matching perceptual hashes and strong SIFT/RANSAC matches. These are image-similarity groups, not verified people.'),code(s[i:j]),
+md('## 3. Lock the development split\nRemove entire source groups with a candidate overlap against the existing 239-image validation; quarantine cross-label groups, then split remaining class groups with a fixed seed. Source-level positive and normal are image labels only.'),code(s[j:]),
+md('## 4. Visualize retained data and split counts\nThe new holdout is small and already explored with existing models; it supports method development only.'),code('''import matplotlib.pyplot as plt\ncounts=data.groupby(['split','label']).size().unstack(fill_value=0)\ndisplay(counts)\ncounts.plot.bar(figsize=(9,4),title='PKNU source labels by split');plt.ylabel('Images');plt.tight_layout();plt.show()''')]
+n.metadata={'kernelspec':{'display_name':'DentalSelfie Local','language':'python','name':'dentalselfie-local'}}
+NotebookClient(n,timeout=600,kernel_name='dentalselfie-local',resources={'metadata':{'path':str(root)}}).execute();p=root/'notebooks/calculus/14_32_pknu_data_preparation.ipynb';nbformat.write(n,p);print(p)

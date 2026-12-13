@@ -1,0 +1,18 @@
+{
+  "gingivitis": {
+    "images": 65,
+    "detector_flagged": 62,
+    "gate_flagged": 51,
+    "groups": 62,
+    "detector_groups_flagged": 59,
+    "gate_groups_flagged": 49
+  },
+  "healthy": {
+    "images": 47,
+    "detector_flagged": 39,
+    "gate_flagged": 8,
+    "groups": 40,
+    "detector_groups_flagged": 32,
+    "gate_groups_flagged": 6
+  }
+}

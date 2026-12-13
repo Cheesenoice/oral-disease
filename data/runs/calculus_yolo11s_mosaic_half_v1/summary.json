@@ -1,0 +1,13 @@
+{
+  "model": "yolo11s-mosaic-half",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "cb6bfc182835e011250a5aed8052b0b2abdd5fb2996037e2c5410ff43dcc62c5",
+  "metrics": {
+    "metrics/precision(B)": 0.5816227786772992,
+    "metrics/recall(B)": 0.5180240320427236,
+    "metrics/mAP50(B)": 0.5312150983774464,
+    "metrics/mAP50-95(B)": 0.2342090672289962,
+    "fitness": 0.2342090672289962
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "experiment": "spacing_full_frame_vs_sahi_sliced_inference",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "checkpoint_sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+  "checkpoint_source": "completed Kaggle kernel 16.43 YOLO11m paper-recipe transfer",
+  "source_test_opened": false,
+  "patient_independence_verified": false,
+  "clinical_annotation_adjudication": false,
+  "primary_validation_images": 477,
+  "primary_target_boxes": 215,
+  "secondary_images": 473,
+  "secondary_target_boxes": 213,
+  "secondary_is_headline": false,
+  "sahi": {
+    "slice_px": 320,
+    "overlap_ratio": 0.2,
+    "model_imgsz": 960,
+    "tile_only": true,
+    "hybrid_includes_full_frame": true,
+    "merge": "GREEDYNMM",
+    "merge_threshold": 0.5
+  },
+  "confidence_threshold": 0.001,
+  "ultralytics_iou": 0.7,
+  "max_det": 300,
+  "coco_evaluator_max_dets": [
+    1,
+    10,
+    100
+  ],
+  "inference_seconds_per_image_mean": {
+    "standard": 0.09389477780922353,
+    "tile_only": 0.3134036672704419,
+    "hybrid": 0.3926529766142552
+  },
+  "metrics": [
+    {
+      "arm": "standard_full_frame",
+      "cohort": "primary_477",
+      "images": 477,
+      "AP50_95": 0.21157288287749135,
+      "AP50": 0.5173990848334766,
+      "AP75": -1.0
+    },
+    {
+      "arm": "standard_full_frame",
+      "cohort": "known_pair_sensitivity_473",
+      "images": 473,
+      "AP50_95": 0.21119701702490457,
+      "AP50": 0.5133917211575363,
+      "AP75": -1.0
+    },
+    {
+      "arm": "sahi_tile_only",
+      "cohort": "primary_477",
+      "images": 477,
+      "AP50_95": 0.06878000356632252,
+      "AP50": 0.2370463836414551,
+      "AP75": -1.0
+    },
+    {
+      "arm": "sahi_tile_only",
+      "cohort": "known_pair_sensitivity_473",
+      "images": 473,
+      "AP50_95": 0.06899304706397442,
+      "AP50": 0.23535811867339437,
+      "AP75": -1.0
+    },
+    {
+      "arm": "sahi_hybrid_full_plus_tiles",
+      "cohort": "primary_477",
+      "images": 477,
+      "AP50_95": 0.04853347701473481,
+      "AP50": 0.17269184043070013,
+      "AP75": -1.0
+    },
+    {
+      "arm": "sahi_hybrid_full_plus_tiles",
+      "cohort": "known_pair_sensitivity_473",
+      "images": 473,
+      "AP50_95": 0.04923317868526972,
+      "AP50": 0.17559787163479249,
+      "AP75": -1.0
+    }
+  ],
+  "ultralytics_standard_ap50_crosscheck": 0.519202590624206,
+  "decision": "promote only if primary common-evaluator AP50 improves without material AP50:95/AP75 loss",
+  "caveats": [
+    "Validation was reused during development",
+    "No patient IDs are available",
+    "Source labels are broad and not clinically adjudicated",
+    "This is inference-method evaluation, not a newly trained model"
+  ]
+}

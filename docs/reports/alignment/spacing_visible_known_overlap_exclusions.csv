@@ -1,0 +1,5 @@
+train_id,validation_id,decision,reason
+d7f3e2f640c5c219cf0486d4,ebb582d897abd9e1f55f4618,exclude_validation_copy_from_clean_eval,confirmed same photographic frame across train/valid; source classes absent in both
+cdd4842bb15ff4a10286b1d2,1a279792c0f591cf6dabe546,exclude_validation_copy_from_clean_eval,confirmed same photographic frame across train/valid; source classes absent in both
+2d317bf73290741503a7b773,f8c55f96a0c5d7e0fe735d32,exclude_validation_copy_from_clean_eval,"confirmed same photographic frame across train/valid; source annotations are class 1 only, filtered specialist labels empty"
+84558726296547622c33c6cf,5b52ca77ecd22069f79c356d,exclude_validation_copy_from_clean_eval,confirmed same photographic frame across train/valid; class 0 gap_or_spacing boxes present

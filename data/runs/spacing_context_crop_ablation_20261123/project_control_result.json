@@ -1,0 +1,16 @@
+{
+  "arm": "project_control",
+  "device": "Tesla T4",
+  "epochs_completed": 59,
+  "best_sha256": "f1c98cd4163099ed05c91d7a6a4e77746a07beb82a7523c0e4d71081cec7c930",
+  "common_init_sha256": "f2aaf1d12725ffcb26d7d21be876f2e8f760068f835d71801052d1a94b0f3e1c",
+  "validation_reused": true,
+  "source_test_used": false,
+  "metrics": {
+    "metrics/precision(B)": 0.6634135528630999,
+    "metrics/recall(B)": 0.5953488372093023,
+    "metrics/mAP50(B)": 0.6067576111228782,
+    "metrics/mAP50-95(B)": 0.24289480491364338,
+    "fitness": 0.24289480491364338
+  }
+}

@@ -1,0 +1,10 @@
+flowchart TD
+    A[Sample train batch] --> B[Training augmentation]
+    B --> C[Forward pass]
+    C --> D[Logits]
+    D --> E[Loss against source labels]
+    E --> F[Backward: gradients]
+    F --> G[Optimizer updates trainable weights]
+    G --> A
+    G --> H[End-of-epoch deterministic validation]
+    H --> I[Save best validation macro-F1 checkpoint]

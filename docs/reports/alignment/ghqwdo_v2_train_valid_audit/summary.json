@@ -1,0 +1,84 @@
+{
+  "dataset": "AI WideTech ghqwdo-glvhdvh v2",
+  "source_url": "https://universe.roboflow.com/ai-widetech-kpxhm/ghqwdo-glvhdvh/dataset/2",
+  "license": "CC BY 4.0",
+  "source_archive_sha256": "5f4d9a6c974b6a43521119b1edd6f3c17cf67c24aa62e1eebb6c5b0b9b95521a",
+  "source_test_payload_opened": false,
+  "class_names": [
+    "diastema",
+    "fractured",
+    "multiple tooth loss",
+    "tooth decay",
+    "tooth loss"
+  ],
+  "split_integrity": {
+    "train": {
+      "images": 1455,
+      "labels": 1455,
+      "empty_labels": 0,
+      "missing_labels": 0,
+      "orphan_labels": 0
+    },
+    "valid": {
+      "images": 49,
+      "labels": 49,
+      "empty_labels": 0,
+      "missing_labels": 0,
+      "orphan_labels": 0
+    }
+  },
+  "class_support": [
+    {
+      "class_id": 0,
+      "class": "diastema",
+      "train_boxes": 941,
+      "train_positive_images": 588,
+      "valid_boxes": 18,
+      "valid_positive_images": 13
+    },
+    {
+      "class_id": 1,
+      "class": "fractured",
+      "train_boxes": 1023,
+      "train_positive_images": 626,
+      "valid_boxes": 23,
+      "valid_positive_images": 12
+    },
+    {
+      "class_id": 2,
+      "class": "multiple tooth loss",
+      "train_boxes": 680,
+      "train_positive_images": 503,
+      "valid_boxes": 13,
+      "valid_positive_images": 9
+    },
+    {
+      "class_id": 3,
+      "class": "tooth decay",
+      "train_boxes": 1462,
+      "train_positive_images": 526,
+      "valid_boxes": 25,
+      "valid_positive_images": 12
+    },
+    {
+      "class_id": 4,
+      "class": "tooth loss",
+      "train_boxes": 1250,
+      "train_positive_images": 812,
+      "valid_boxes": 15,
+      "valid_positive_images": 13
+    }
+  ],
+  "source_train_target_related_phash_pairs": 12,
+  "source_train_annotation_conflict_components": 3,
+  "source_train_valid_target_overlap_pairs": 5,
+  "source_train_valid_components_excluded": 4,
+  "project_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "project_valid_images_read": 477,
+  "project_valid_exact_matches": 0,
+  "project_valid_phash_candidates_le_8": 0,
+  "unique_positive_train_images_after_content_dedup_and_exclusions": 572,
+  "candidate_diastema_boxes": 917,
+  "candidate_manifest": "C:\\Users\\huynh\\Desktop\\oral-disease\\data\\manifests\\ghqwdo_v2_diastema_positive_train_candidates.csv",
+  "decision": "Promising but noisy positive-only train add-on candidate. Filename prefixes are not reliable identities. Content-based review leaves a candidate pool only after excluding source-split duplicates and three annotation-conflict components; no overlap was found against the fixed project validation at exact SHA or mirror-aware pHash <= 8. Box-scale and visual-scope differ from the project source, so run only a matched training ablation after human-readable overlay review; keep the full 477 project validation fixed and report source validation only as a small diagnostic."
+}

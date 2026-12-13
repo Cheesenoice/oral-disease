@@ -1,0 +1,80 @@
+[
+  {
+    "id": "caries_yolo26n",
+    "branch": "disease",
+    "label": "Sâu răng nhìn thấy được",
+    "model": "YOLO26n",
+    "weights": "data/runs/E1_full_v4/experiments/E1_caries_seed42/weights/best.pt",
+    "classes": [0],
+    "class_names_vi": {"0": "Vùng nghi sâu răng"},
+    "imgsz": 640,
+    "metric": "mAP50 94.12% · mAP50-95 73.01%",
+    "metric_note": "Tập validation nguồn; không đại diện cho ảnh điện thoại ngoài thực tế.",
+    "source": "Caries source split, YOLO26n full v4"
+  },
+  {
+    "id": "gingivitis_yolo26n",
+    "branch": "disease",
+    "label": "Tình trạng viêm nướu theo mức nguồn",
+    "model": "YOLO26n",
+    "weights": "data/runs/E1_full_v4/experiments/E1_gum_seed42/weights/best.pt",
+    "classes": [0, 1, 2],
+    "class_names_vi": {"0": "Không thấy viêm", "1": "Viêm nhẹ", "2": "Viêm rõ"},
+    "imgsz": 640,
+    "metric": "mAP50 54.37% · mAP50-95 28.70%",
+    "metric_note": "Phân mức theo nhãn nguồn của bộ dữ liệu; không phải chẩn đoán nha khoa.",
+    "source": "Gingival source split, YOLO26n full v4"
+  },
+  {
+    "id": "calculus_grouped_yolov8s",
+    "branch": "disease",
+    "label": "Cao răng",
+    "model": "YOLOv8s",
+    "weights": "data/runs/calculus_grouped_v8s_v1/runs/calculus_grouped_v8s/weights/best.pt",
+    "classes": [0],
+    "class_names_vi": {"0": "Cao răng"},
+    "imgsz": 640,
+    "metric": "mAP50 49.33% · mAP50-95 22.15%",
+    "metric_note": "Validation sau chia nhóm ảnh; nguồn chỉ có ảnh dương tính và chưa xác nhận độc lập bởi bác sĩ.",
+    "source": "Grouped calculus source split, YOLOv8s v1"
+  },
+  {
+    "id": "crowding_gigikita_yolo11s_640",
+    "branch": "aesthetic",
+    "label": "Răng chen chúc (nhãn nguồn)",
+    "model": "YOLO11s · 640 px",
+    "weights": "data/runs/alignment_gigikita_crowding_640_matched_v1/best.pt",
+    "classes": [0],
+    "class_names_vi": {"0": "Vùng được gán nhãn crowded"},
+    "imgsz": 640,
+    "metric": "mAP50 66.63% · mAP50-95 30.70%",
+    "metric_note": "Một seed trên validation nguồn; nhãn chưa được thẩm định lâm sàng và ảnh chủ yếu theo góc nguồn.",
+    "source": "GigiKita train/validation derivative, YOLO11s matched 640 v1"
+  },
+  {
+    "id": "spacing_malposition_yolo11s",
+    "branch": "aesthetic",
+    "label": "Khoảng thưa / sai lệch vị trí (nhãn nguồn)",
+    "model": "YOLO11s",
+    "weights": "data/runs/alignment_visible_yolo11s_r2/weights/best.pt",
+    "classes": [0, 1],
+    "class_names_vi": {"0": "Gap / spacing theo nhãn nguồn", "1": "Sai lệch vị trí theo nhãn nguồn"},
+    "imgsz": 640,
+    "metric": "mAP50 44.09% · mAP50-95 20.85%",
+    "metric_note": "Hai nhãn rộng theo bộ dữ liệu; không đồng nghĩa với chẩn đoán chỉnh nha.",
+    "source": "Visible alignment source split, YOLO11s v1"
+  },
+  {
+    "id": "midline_diastema_yolo11n",
+    "branch": "aesthetic",
+    "label": "Khe thưa đường giữa (midline diastema)",
+    "model": "YOLO11n · 640 px",
+    "weights": "data/runs/alignment_occlusal_v1/runs/occlusal_yolo11n/weights/best.pt",
+    "classes": [0],
+    "class_names_vi": {"0": "Khe thưa đường giữa theo nhãn nguồn"},
+    "imgsz": 640,
+    "metric": "AP50 83.0% cho diastema",
+    "metric_note": "Chỉ có 6 box diastema trong validation và ảnh theo góc nhai; chỉ để minh họa nghiên cứu.",
+    "source": "OCCLSAL source validation, YOLO11n baseline"
+  }
+]

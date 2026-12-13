@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-20",
+  "purpose": "Remove verified local copies of datasets already mirrored on Kaggle and temporary smoke files; preserve source data and provenance.",
+  "bytes_removed": 2956703246,
+  "gib_freed": 2.754,
+  "deleted": [
+    {
+      "path": "data/processed/alignment_visible_v2/alignment_visible_v2_train_valid.zip",
+      "kind": "file",
+      "bytes": 720767609,
+      "file_count": 1,
+      "reason": "Published source split archive; remote manifest is identical and all 15,511 image/label hashes match its manifest. Raw source archive and compact manifest are retained.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-visible-alignment-v2/1",
+      "sha256": "32c344cf993b9d4c48d452d78de63359325a2cccfeba6f04bb565c1052ff5f25"
+    },
+    {
+      "path": ".venv/work/kaggle/alignment_visible_v2_dataset/alignment_visible_v2_train_valid.zip",
+      "kind": "file",
+      "bytes": 720767609,
+      "file_count": 1,
+      "reason": "Duplicate Kaggle staging copy of the published visible-alignment archive.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-visible-alignment-v2/1",
+      "sha256": "32c344cf993b9d4c48d452d78de63359325a2cccfeba6f04bb565c1052ff5f25"
+    },
+    {
+      "path": ".venv/work/kaggle/crowding_gigikita_v1/gigikita_crowding_train_valid.zip",
+      "kind": "file",
+      "bytes": 220254904,
+      "file_count": 1,
+      "reason": "Temporary Kaggle upload package; remote dataset manifest SHA equals the local frozen manifest.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-crowding-gigikita-v1",
+      "sha256": "2c103696ee2389a1919bc36f0befa9aaf51ce341d95225679a047d3dfe75ea10"
+    },
+    {
+      "path": "data/processed/alignment_crowding_gigikita_v1/train",
+      "kind": "directory",
+      "bytes": 174131305,
+      "file_count": 11032,
+      "reason": "Published generated train images and labels; compact provenance files and original source archive retained.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-crowding-gigikita-v1"
+    },
+    {
+      "path": "data/processed/alignment_crowding_gigikita_v1/valid",
+      "kind": "directory",
+      "bytes": 42185695,
+      "file_count": 2714,
+      "reason": "Published generated validation images and labels; compact provenance files and original source archive retained.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-crowding-gigikita-v1"
+    },
+    {
+      "path": ".venv/work/alignment_audit/spacing_eval_smoke",
+      "kind": "directory",
+      "bytes": 48785906,
+      "file_count": 2850,
+      "reason": "Temporary extracted local smoke-test files; image/label hash and conversion checks already completed.",
+      "remote_dataset": null
+    },
+    {
+      "path": ".venv/work/kaggle/dataset_audit/manifest.csv",
+      "kind": "file",
+      "bytes": 4234635,
+      "file_count": 1,
+      "reason": "Temporary remote manifest download; SHA compared equal to the local visible-alignment manifest.",
+      "remote_dataset": null,
+      "sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b"
+    },
+    {
+      "path": ".venv/work/kaggle/dataset_audit/crowding/manifest.csv",
+      "kind": "file",
+      "bytes": 1872692,
+      "file_count": 1,
+      "reason": "Temporary remote manifest download; SHA compared equal to the local crowding manifest.",
+      "remote_dataset": null,
+      "sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488"
+    },
+    {
+      "path": "data/processed/caries/images",
+      "kind": "directory",
+      "bytes": 697141336,
+      "file_count": 2175,
+      "reason": "Byte-identical duplicate of caries/dataset/images; split-form files retained and used by the published dataset and project code.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-data-v1",
+      "sha256_tree": "47b85a4d0b586d8c28fc0ba9f2e135faeb0d658e971a08acd486ac3ca7cb1d92"
+    },
+    {
+      "path": "data/processed/caries/labels",
+      "kind": "directory",
+      "bytes": 306222,
+      "file_count": 2175,
+      "reason": "Byte-identical duplicate of caries/dataset/labels; split-form files retained and used by the published dataset and project code.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-data-v1",
+      "sha256_tree": "b7da37d2b10fddabc78d345d00429c4dacba3962391b472b7b85150b81b76428"
+    },
+    {
+      "path": "data/processed/gum/images",
+      "kind": "directory",
+      "bytes": 325666119,
+      "file_count": 1067,
+      "reason": "Byte-identical duplicate of gum/dataset/images; split-form files retained and used by the published dataset and project code.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-data-v1",
+      "sha256_tree": "845fb9b10264fe8a42a1cba3a7220b8d638f6041f91a8c1c5b12f53cd538da80"
+    },
+    {
+      "path": "data/processed/gum/labels",
+      "kind": "directory",
+      "bytes": 589214,
+      "file_count": 1067,
+      "reason": "Byte-identical duplicate of gum/dataset/labels; split-form files retained and used by the published dataset and project code.",
+      "remote_dataset": "trihuynhviprovcl/dentalselfie-data-v1",
+      "sha256_tree": "4ad9483bc88849601ec784f75b42423b26b76f05d2f55f7454cdf07e629edf84"
+    }
+  ],
+  "retained": [
+    "Original source archives in data/raw/.",
+    "Compact split manifests, conflict reports and data cards.",
+    "All training outputs/checkpoints, reports, notebooks, and active Kaggle staging notebooks."
+  ],
+  "verification": {
+    "visible_alignment_remote_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+    "visible_alignment_remote_manifest_matches_local": true,
+    "visible_alignment_full_local_archive_sha256": "32c344cf993b9d4c48d452d78de63359325a2cccfeba6f04bb565c1052ff5f25",
+    "visible_alignment_all_15511_image_and_label_hashes_match_manifest": true,
+    "crowding_remote_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+    "crowding_remote_manifest_matches_local": true,
+    "active_kaggle_kernels_use_remote_dataset_inputs": true,
+    "caries_and_gum_flat_copies_byte_identical_to_split_tree": true,
+    "caries_and_gum_split_tree_retained": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "run": "spacing_tta_20261122_v1",
+  "kernel": "trihuynhviprovcl/ds-spacing-tta-fixed-20261122",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "checkpoint_sha256": "339f1ddcd097f5da1b71d6e785f17f420d7ec049884fdbdadc799a9a30c4d298",
+  "validation": {
+    "images": 477,
+    "positive_images": 150,
+    "boxes": 215
+  },
+  "source_test_opened": false,
+  "collected_utc": "2026-11-22T08:53:49.698231+00:00",
+  "artifacts": [
+    {
+      "path": "summary.json",
+      "size_bytes": 1272,
+      "sha256": "23b9ca16a40ac6860a0d73e3aef7990c8ff5a494858eb5f4e7ab760e8b59842d"
+    },
+    {
+      "path": "native_predictions.json",
+      "size_bytes": 1042899,
+      "sha256": "759d12b9b151f48720d7aa4c5548d5d525225d29f348cccd86bad209bb5d21f3"
+    },
+    {
+      "path": "tta_predictions.json",
+      "size_bytes": 1704667,
+      "sha256": "392497ca48666431a408eee29684fe8692cba4ca753e6004ab190537980d518b"
+    }
+  ]
+}

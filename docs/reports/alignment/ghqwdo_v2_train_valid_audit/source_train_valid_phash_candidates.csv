@@ -1,0 +1,8 @@
+train_image,train_group,valid_image,valid_group,phash_distance,train_target_boxes,valid_target_boxes
+train/images/diastema-teeth_142_jpeg_jpg.rf.750fc4a75e1d204820bf609469528191.jpg,diastema-teeth_142_jpeg_jpg,valid/images/diastema-teeth_142_jpeg_jpg.rf.aaaf59a9905fd0687ab45837bb05e2ba.jpg,diastema-teeth_142_jpeg_jpg,0,3,1
+train/images/diastema-teeth_149_jpeg_jpg.rf.3b5abe868c215c864b05aa7a223e86d0.jpg,diastema-teeth_149_jpeg_jpg,valid/images/diastema-teeth_149_jpeg_jpg.rf.90bb5ffe677306c99ff314f583da6e0f.jpg,diastema-teeth_149_jpeg_jpg,0,1,1
+train/images/images40_jpg.rf.903b31e205dcd7a0a12e9d564189d3d5.jpg,images40_jpg,valid/images/case1-front-b-large_jpg.rf.d2a112b6df706650acc7d5409f87ec0c.jpg,case1-front-b-large_jpg,0,0,0
+train/images/images70_jpg.rf.110d39acaa6c9c730a8bbe9bdfd92de0.jpg,images70_jpg,valid/images/DI_c2_1Patientlossth1-JPG_jpg.rf.b486da62357ca7e9419639cf2df5b5fc.jpg,DI_c2_1Patientlossth1-JPG_jpg,0,0,0
+train/images/images8-Copy_jpg.rf.1185c6c57f61f582d87fc94f10ea2bc4.jpg,images8-Copy_jpg,valid/images/shutterstock_678556603-Copy_jpg.rf.5a1a9941b4eacafd6d3b7e0179a759f1.jpg,shutterstock_678556603-Copy_jpg,0,0,0
+train/images/implants-3_jpg.rf.e6fd5d626ab888be6411f91740b67a96.jpg,implants-3_jpg,valid/images/images90_jpg.rf.f3e90dc678acf1d11cddc75ceea63399.jpg,images90_jpg,2,0,0
+train/images/spaced-teeth_155_jpeg_jpg.rf.8fd7991191464ccc8276bd76879e84eb.jpg,spaced-teeth_155_jpeg_jpg,valid/images/download-3-_jpg.rf.d2a02752990477ff02d646cf18eaca20.jpg,download-3-_jpg,2,2,1

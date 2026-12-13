@@ -1,0 +1,17 @@
+{
+  "selection_sha256": "4b722db70ca898369a175564d9936af31bfad37e09e6623468fa8ae6bc99613e",
+  "checkpoint_sha256": "7588d25e77503b281e78a8ff468745f98e06618a1ee20ec7a5d62d875357e48c",
+  "ultralytics_version": "8.4.183",
+  "device": "cpu",
+  "validation_images": 765,
+  "positive_only": false,
+  "source_negatives_clinically_verified": false,
+  "independent_test": false,
+  "metrics": {
+    "metrics/precision(B)": 0.6203085628599453,
+    "metrics/recall(B)": 0.6650268327106019,
+    "metrics/mAP50(B)": 0.6301323266842476,
+    "metrics/mAP50-95(B)": 0.29716989067201316,
+    "fitness": 0.29716989067201316
+  }
+}

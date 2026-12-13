@@ -1,0 +1,52 @@
+{
+  "experiment": "matched_common_anatomy_init_ciou_vs_ciou_nwd",
+  "spacing_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "mask_pretrain_checkpoint_sha256": "e70739ddc2d48163d2aab75bc4116294189253c325e77f960dbe02aad4dd5337",
+  "common_initialization_sha256": "79cd1f987d0dc53a68bbd7ea68dca69d2f71fe51fb5abd86c657b552a85723be",
+  "train_box_count": 8223,
+  "NWD_C_input_pixels": 17.787811838447134,
+  "NWD_mix_weight": 0.5,
+  "primary_validation_images": 477,
+  "sensitivity_validation_images": 473,
+  "source_test_opened": false,
+  "validation_reused": true,
+  "patient_independence_verified": false,
+  "arms": {
+    "ciou_control": {
+      "epochs": 36,
+      "checkpoint_sha256": "9f2e23680d6c66995b6b754673dcac5adb9d6e44d12e05bf6cd67eed5c9328e9",
+      "primary_477": {
+        "metrics/precision(B)": 0.6613897977960749,
+        "metrics/recall(B)": 0.5302325581395348,
+        "metrics/mAP50(B)": 0.5708992543122944,
+        "metrics/mAP50-95(B)": 0.22421179463038987,
+        "fitness": 0.22421179463038987
+      },
+      "sensitivity_473": {
+        "metrics/precision(B)": 0.6517234412766748,
+        "metrics/recall(B)": 0.5359102587025001,
+        "metrics/mAP50(B)": 0.5681109974892203,
+        "metrics/mAP50-95(B)": 0.22275096846811565,
+        "fitness": 0.22275096846811565
+      }
+    },
+    "ciou_nwd": {
+      "epochs": 59,
+      "checkpoint_sha256": "1acdcde12363e3e36a3f9cdb601923e1c0b01c59d04fa47db24095162f419197",
+      "primary_477": {
+        "metrics/precision(B)": 0.6634135528630999,
+        "metrics/recall(B)": 0.5953488372093023,
+        "metrics/mAP50(B)": 0.6067576111228782,
+        "metrics/mAP50-95(B)": 0.24289480491364338,
+        "fitness": 0.24289480491364338
+      },
+      "sensitivity_473": {
+        "metrics/precision(B)": 0.6585440962849205,
+        "metrics/recall(B)": 0.596244131455399,
+        "metrics/mAP50(B)": 0.6033358839880703,
+        "metrics/mAP50-95(B)": 0.2410351546433261,
+        "fitness": 0.2410351546433261
+      }
+    }
+  }
+}

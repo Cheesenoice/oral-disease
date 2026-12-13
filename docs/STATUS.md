@@ -1,4 +1,200 @@
-# Project Status - 23 November 2026
+# Project Status - 29 November 2026
+
+## GitHub project handoff — 13 December 2026
+
+The handoff includes the Android and clinic sources, Vietnamese thesis, reproducible metrics and training histories, and archived checkpoints. The five FP32 ONNX files used by the app are under `clinic-system/android-app/app/src/main/assets/`. The [Android debug release](https://github.com/Cheesenoice/oral-disease/releases/tag/dentalselfie-android-v0.2) is the distribution point for the APK. To reproduce a reported result, start with `docs/FINAL_METRIC_SELECTION_2026-11-24.md` and fetch the matching checkpoint with Git LFS. Keep local-only notebooks, private captures, and live clinic storage outside the public archive.
+
+## Vietnamese report layout under Decision 449
+
+The updated [74-page Vietnamese report](../final_thesis_report/output/DentalSelfie_PTIT_Report_VI.pdf) follows the supplied Appendix 3 order and uses “Nhóm E11” in the left footer. The outer cover includes the three student names, program and inferred 2022–2026 cohort on its spine. Both covers use the user-supplied PTIT logo. The report includes the unsigned assignment and student signature fields. Next action is to use the actual approved assignment page and obtain the required signatures before binding.
+
+## Vietnamese submission report update — 11 December 2026
+
+The [71-page Vietnamese submission report](../final_thesis_report/output/DentalSelfie_PTIT_Report_VI.pdf) includes a 15-item group work plan with three shared items and four per student, consistent with the standalone allocation form. The bibliography contains 32 references across printed pages 59–60. Next action is submission of the updated report and separate paperwork.
+
+## Group work allocation form — 11 December 2026
+
+Updated the separate one-page [group work allocation form](../final_thesis_report/output/DentalSelfie_Phan_Cong_Nhom_Chia_Deu.docx) using the supplied Word template. Each member has a data and model branch plus an app feature area, with shared data preparation and testing. All three students have 5/5 in each self-assessment criterion. The form records completion on 2 December 2026 and submission on 11 December 2026.
+
+## Expanded Vietnamese graduation project report — 9 December 2026
+
+The current [Vietnamese Word and PDF editions](../final_thesis_report/README.md) contain 70 pages across seven chapters, with the assignment sheet delivered separately. The report documents image processing, feature extraction, detector and ROI model architectures, per-label experiments and Android deployment. Fourteen flowcharts use vertical or stepped layouts with larger Vietnamese labels. Eight added English-language experimental figures document learning curves for five detectors and an ROI classifier, threshold and error analysis, the spacing ablations, and the FP32/INT8 trade-off. Chapter 7 maps likely defense questions to the available evidence and its scope. Appendix B summarizes 12 numbered notebook ranges by function and retains the Kaggle and checkpoint references for reproduction. Nine Android 15 emulator captures show the camera and clinic screens, offline inference for two repository sample photos, and the saved scan history. Airplane mode was active and Wi-Fi disabled for the two scans. The camera preview was synthetic and phone camera behavior remains unverified in this session. Next action is to confirm cover metadata and review Chapters 4–7 with the supervisor before submission.
+
+## Undergraduate graduation project report correction — 9 December 2026
+
+Updated the English and Vietnamese covers, running headers and Word metadata to identify DentalSelfie as an undergraduate graduation project. The cover order follows the published PTIT graduation project example and uses the existing team and Faculty of Information Technology 2 metadata. Replaced the standalone assignment sheet with a Vietnamese graduation project version. Verified the cover renders and confirmed 49 English pages, 37 Vietnamese pages, and one page for the assignment sheet. The report body and its figure layouts were preserved. Next action: confirm the assignment and submission dates and obtain the supervisor's signature on the separate sheet.
+
+## English and Vietnamese PTIT report editions — 9 December 2026
+
+Moved the task assignment sheet outside both reports. Exported the revised English report with 49 pages and the Vietnamese edition with 37 pages. Both include seven chapters and open the table of contents on physical page 3. Enlarged five oral-photo montages by splitting dense grids or rearranging panels. Both editions use the original images. The updated files and separate one-page assignment form are linked in [the thesis report README](../final_thesis_report/README.md). Next action: review the Vietnamese terminology and confirm the dates and responsibilities on the standalone assignment sheet.
+
+## PTIT cover correction — 9 December 2026
+
+Replaced the logo on both report covers with the supplied PTIT PNG. Matched the thin black frame to the original PTIT sample and aligned both frames with fixed page coordinates. Inspected both rendered covers and checked the embedded logo hash. The exported report has 46 pages, with identical extracted text from page 3 onward. Next action: review the covers and sign the task assignment sheet before submission.
+
+## Internship task assignment form — 9 December 2026
+
+Drafted the DentalSelfie assignment form in English using the BRCA example's field order and the thesis metadata. Page 3 of the PTIT report contains the form, with standalone DOCX and PDF copies linked in [the thesis report README](../final_thesis_report/README.md). The tasks are proposed assignments. Next action: confirm the allocation, fill in the actual internship period and approval date, and obtain the supervisor's signature.
+
+## PTIT template report edition — 9 December 2026
+
+Built the English DentalSelfie edition using the original PTIT internship-report sample and the BRCA example's seven-chapter research progression. Microsoft Word refreshed the content, table and figure lists and exported an A4 PDF with 46 physical pages and 36 Arabic-numbered pages. The editable Word file, PDF and rebuild instructions are indexed in [the thesis report README](../final_thesis_report/README.md). The sequence is outer cover, inner cover, outline assignment form, contents, acknowledgements, abbreviations, table and figure lists, team plan, introduction, chapters, conclusion, appendices and references. Next action: insert the approved DentalSelfie assignment form on physical page 3 and refresh the Word fields before submission.
+
+## Report preparation and relocated project paths — 9 December 2026
+
+Confirmed the repository root remains `C:/Users/huynh/Desktop/oral-disease`; the application components now live under `clinic-system/`, while research, report, and figure roots remain unchanged. Updated the report entry point and added `docs/REPORT_HANDOFF.md` with canonical report sources, generated outputs, rebuild steps, known provenance gaps, privacy handling, and the pre-export checklist. Internal links passed for the project README, agent handoff, supervisor report README, final report README, and assembled thesis Markdown. The final thesis PDF is 87 pages and was last exported 29 November; the IC2IT paper PDFs were last regenerated 2 December. The thesis DOCX builder still depends on the machine-local PTIT template at `C:/Users/huynh/Desktop/skillset/gen_report/` and installed Microsoft Word. The archived calculus run still lacks a verified Kaggle kernel/version receipt. Next action: reconcile any post-29-Nov research changes against the thesis chapters, then rebuild and visually inspect the final DOCX/PDF using the institutional template.
+
+## Kaggle agent handoff — 3 December 2026
+
+Created the Vietnamese skill at `C:\Users\huynh\Desktop\kaggle-agent-skill\SKILL.md` for dataset packaging, T4 x2 notebook submission, 12-hour session budgeting, sparse monitoring, and exact-version collection. It records the historical handles `trihuynhviprovcl` and `hngphc73` without storing credentials. Kaggle Terms prohibit one person from controlling multiple active accounts, so it does not document quota rotation; it describes using both T4 GPUs in one session instead. Kaggle CLI 2.2.3 and official docs were checked. No live quota/kernel status, upload, or training run was performed. Next: an agent should read this skill and the current project status before any authorized Kaggle action.
+
+**30 November 2026.** The [IC2IT 2027 supervisor draft](../paper/ic2it2027/README.md) is a nine-page Springer manuscript with Vietnamese-order author names, numbered PTIT affiliation, and supplied emails, following the supervisor's IC2IT chapter conventions. The final reviewer pass expanded the bibliography to 18 sources, identified the precedent for the 50:50 loss and verified the results table and paired examples. The existing spacing checkpoints and validation artifacts support the results. Next action is author and supervisor review before conference submission.
+
+
+The English final thesis acceptance report is available in [`final_thesis_report/`](../final_thesis_report/README.md). The A4 Word and PDF exports contain 87 pages as of the 29 November rebuild. The package includes source chapters, figure provenance, Mermaid sources, the notebook register and reproduction appendices. The latest report-readiness audit and next action are recorded at the top of this status file and in [`REPORT_HANDOFF.md`](REPORT_HANDOFF.md).
+
+The second English supervisor progress report is available in `progress_report_02/` with editable Markdown, figures, Mermaid sources, build scripts, a 16-page DOCX and Word-exported PDF. Its validation figures retain cohort and model distinctions. The DOCX rendering helper could not run because LibreOffice was unavailable; a rasterized overview of all PDF pages was reviewed instead. Next, confirm cover metadata and review the report with the supervisor.
+
+## Repository layout — 29 November 2026
+
+Grouped the Android app, local clinic API and dentist/reception portal under `clinic-system/`. Each remains a separate component because they have different runtime responsibilities. The shared Android WebView source stays in `web-demo/`. Updated build scripts, launcher paths and documentation links. Research sources, checkpoints, manifests and the current arm64 APK remain in place. Reinstall the removed npm dependencies with `npm ci` before rebuilding either web app or the APK.
+
+Development is paused for supervisor review. The [English research report](../report/README.md) organizes five label histories, 166 notebooks, reproducible figures and Android checkpoint provenance. The next action is supervisor review of the validation cohorts and proposed phone evaluation.
+
+Repository cleanup retained all source and experiment evidence. Removed regenerable web and portal `node_modules`, Android Gradle/Kotlin caches, Python bytecode caches, local YOLO validation output under the root `runs/detect`, and Android intermediate build directories. Kept the installable debug APK, model assets, immutable/raw and processed data, pilot data, split manifests and collected `data/runs` evidence for continued experiments. The three clinic components now live under `clinic-system/`. Rebuild web dependencies with `npm ci` in the relevant project folder. Rebuild the APK with `./clinic-system/android-app/build-local.ps1`. No research dataset or checkpoint was removed.
+
+## Camera capture page revision — 26 November 2026
+
+Redesigned only the shared React `Take a dental photo` screen: removed the sample mouth image, kept the preview and controls as two separate boxes, and made `Start photo check` request the camera directly. Camera switching now keeps the previous stream alive until the replacement is playing and covers the transition with a captured frame to avoid a black flash; the Android WebView permits the muted preview to start without an extra play prompt. Capture freezes the displayed frame immediately, and front-camera pixels are mirrored into the saved photo to match the live selfie preview. The TypeScript/Vite production bundle and arm64 debug APK build completed successfully. APK: `clinic-system/android-app/app/build/outputs/apk/debug/app-debug.apk` (148,755,031 bytes; SHA-256 `f377a382104b994a50b422da6d71bc04d10b6b07160000f0a37c5ebdc4ef6613`). ADB reports no attached devices, so runtime camera switching and capture still need verification on the tablet.
+
+### Result area chips — 26 November 2026
+
+The patient result's area chips now use a two-row grid that scrolls horizontally when there are more findings. This caps vertical growth, preserves the selected-chip styling and keeps swipe scrolling available on mobile; the scroll region is keyboard-focusable. The arm64 debug APK rebuilt successfully at `clinic-system/android-app/app/build/outputs/apk/debug/app-debug.apk` (148,755,031 bytes; SHA-256 `c12c787d749aa0c1f9e6176be1d71086075e3cce84ee2593b5025929f6569a4c`).
+
+## Android clinic UI — 26 November 2026
+
+Built the arm64 debug APK with the shared English web-demo UI as its launcher. Verified installation, patient home and dentist calendar navigation on an API 35 emulator. The previous build exposed the legacy native scanner in the role menu; that route was removed in the correction below. All six web workflow tests passed on the earlier web UI. Next device check: verify physical-camera capture and the new clinic handoff on the target phone.
+
+### Web UI parity and camera controls — 26 November 2026
+
+Kept `web-demo` as the single React UI source bundled by Gradle. Fixed the local dentist-reply form so its label, textarea and save states use responsive form styling; expanded Android WebView asset MIME handling; and made front/rear selection exact. The front-camera preview is mirrored for a natural selfie view. Real result boxes preserve the source photo aspect ratio and are tappable, with matching area chips and model-score text; the selected area follows into the consented dentist question. Mobile styling now keeps box tags on one line, positions them beside the box, gives small boxes a larger invisible tap target, restores spacing below the real photo, and hides the device-status pill on narrow headers to prevent overlap. Tested at 320 CSS px and the default emulator width: imported validation image `014f6255c69d00613d65.jpg`, ran the local ONNX health group, saw two boxes at 31%/87%, selected the caries area, and confirmed its 87% model-score explanation appeared without overlap. This is runtime/UI evidence, not a model accuracy claim. Web TypeScript/Vite builds and all six existing web state tests pass. The latest arm64 APK rebuilt and installed. Manually verified patient consent → dentist reply save → patient reopening the reply. The emulator's virtual camera does not prove separate physical front/rear lenses or a successful camera capture; verify both on OnePlus Ace 5. Continue visual comparison of the remaining patient/staff screens before adding features.
+
+### New-interface routing correction — 26 November 2026
+
+The launcher is the new React/WebView app (`ClinicActivity`). Removed the menu entry and WebView route to the old native scanner, then removed its Activity and image-share alias from the APK manifest. Kotlin in the shipped app now supports the new UI's file chooser, ONNX inference bridge and local scan store. Rebuilt and reinstalled the arm64 debug APK; the emulator opens the new patient home. APK: `clinic-system/android-app/app/build/outputs/apk/debug/app-debug.apk`.
+
+### Patient photo history in the new interface — 26 November 2026
+
+Connected **My cases → Photo history** to app-private ONNX scan records. Patients can reopen the saved image with model boxes/scores and delete the scan; deletion removes the image file and index record. The native bridge validates scan IDs before deletion. TypeScript and Android APK builds succeeded. On the API 35 emulator, verified that persisted scans appeared after APK reinstall/process restart, reopened one image with caries/calculus boxes, deleted it, and confirmed the remaining scan stayed listed. No physical-phone or clinic API handoff is claimed. Next: connect real scan sharing to an explicit consent step and API-backed dentist inbox, while preserving local-only behavior until consent.
+
+## Weekly clinic calendar - 26 November 2026
+
+The English staff demo now includes a Monday-to-Sunday calendar with dated time slots, visit status and links to patient cases. Reception uses the same week and day picker to offer a time. Edge verified week navigation, an empty day, a closed and a booked time, case navigation, and a reception offer confirmed by the patient and reflected in the dentist calendar. Type checking, six tests and the release build passed. The next demo step is to open the staff calendar and walk through an offer from the reception view.
+
+## Patient navigation and contact redesign - 26 November 2026
+
+Whole photo now summarizes the detected areas. Save photo and Book a visit use compact 2:1 buttons with icons beside their labels. Edge checks at 320 and 390 px verified the layout, both actions and summary switching.
+
+The patient result links the selected photo box to an Ask about chip and displays a short English explanation below the chips. Edge verified selection in both directions at 320 and 390 px. Type checking and six tests passed.
+
+The patient result now offers two consistent actions for the whole photo or a selected box. **Ask AI** opens the private sample chat. **Ask a dentist** opens an editable sharing form. An AI question can be copied into that form, and the clinic receives it only after explicit submission. The patient home also accepts a question without a photo. Clinic FAQs and appointment requests have their own entry points.
+
+Edge verified the selected area after refresh, an AI conversation without a clinic case, consent and cancellation, a photo submission, and a text-only question answered through the dentist queue. Patient pages were checked for horizontal overflow at 320 and 390 px. The release build and six tests passed. The next usability check is to have a first-time patient try both contact options on a handset without prompting.
+
+## English mobile review and assistant demo - 26 November 2026
+
+- The dentist finder now includes an English chat for the active box. Scripted answers explain the model score, original and adjusted coordinates, the marked region and illustrative attribution. Build and six tests passed. Edge checked box switching, edited geometry and the patient chat at 320 and 390 px.
+
+- Added an on-result photo assistant using scripted answers from the current sample detection. The demo chat stays local to the photo check. Build and five state-transition tests passed. Edge verified the chat at 320 and 390 px, including a different answer for Area 2 across two sample modes and a cleared conversation after a new capture.
+
+- Implemented English patient, dentist, reception and manager views in `web-demo/`. The shared synthetic finding links a patient's question to the dentist's box inspector, model score, review draft and signed reply. The scripted assistant cites case or clinic content, and the appointment flow includes reception suggestions and patient preparation.
+- Build and four state-transition tests passed. Edge verified the Area 2 flow from consent through photo request, signed box revision, reception booking and confirmation after reload. Patient views hide the demo model score. The walkthrough checked responsive overflow at 320, 390 and 768 px. The attribution layer and supplemental crop are illustrative.
+- **Next executable action:** Rehearse the [English walkthrough](../web-demo/README.md) with clinic staff on a phone before starting the authenticated, text-only API pilot described in the [review plan](../web-demo/AI_REVIEW_PLAN.md).
+
+## English mobile review and assistant planning - 26 November 2026
+
+The [next web demo plan](../web-demo/AI_REVIEW_PLAN.md) specifies patient bounding boxes, dentist evidence and attribution views, role-specific LLM assistance and a full English UI migration. This is a design milestone. The next implementation unit is the English shell and a shared finding fixture followed through a patient question, dentist review and signed reply.
+
+## Single-clinic mobile web demo - 26 November 2026
+
+- Implemented the mobile-first static demo in `web-demo/`. The patient, dentist, reception and manager views share browser-local synthetic cases, appointment transitions and treatment proposals. The camera, five findings and assistants use illustrative assets and script-driven behavior.
+- The TypeScript and Vite release build and two state-transition tests pass. Edge at 390 px verified consent refusal, simulated send failure and retry, dentist review and extra-photo request, reception scheduling, confirmation after reload, draft visibility, signed estimates and recall. Direct booking also passed. Five main screens had no horizontal overflow at 320, 390, 768 and 1280 px.
+- **Next executable action:** Open the [web demo walkthrough](../web-demo/README.md) and rehearse it with clinic staff on the target phone. Review mobile copy and workflow fit before replacing synthetic data with any production integrations.
+
+## Single-clinic web demo planning - 26 November 2026
+
+The [product plan](../web-demo/PRODUCT_PLAN.md) defines the proposed static patient and clinic workflows, synthetic scenarios, acceptance criteria and production rollout. This milestone is planning only. The next web-demo action, when implementation is requested, is the shared synthetic case that goes from photo review through consent to a confirmed appointment.
+
+## Android patient app and clinic ecosystem - 25 November 2026
+
+- Patient features include CameraX, system photo picker, local inference/overlays, local history with delete, explicit consent before sharing, retry with the same idempotency payload and a local list of successfully submitted case IDs. Two Android unit tests cover history-index deletion. The earlier grouped build was installed on Galaxy Tab A9 (SM-X110, Android 16, arm64); earlier tablet checks verified grouped inference and offline import. The final arm64 build after the header fix has not been reinstalled on hardware.
+- Added headless Android 15/API 35 x86_64 emulator verification. Both groups ran with Wi-Fi disabled, the API stopped and no ADB reverse mapping: disease produced caries + calculus boxes and all 3 summaries; aesthetics produced a spacing box and both summaries. Results and limits: `reports/android/ANDROID_EMULATOR_E2E_2026-11-25.md`. This is functional evidence, not handset performance or clinical accuracy.
+- In a separate connected emulator pass, an explicitly consented repository demo image went from Android to an isolated local API; the case was reviewed, a slot proposed, then Android fetched the note and confirmed the appointment. The patient follow-up response omits photos. The staff mutations for this specific pass used the API endpoints; the separate headless Edge portal smoke is recorded below. CameraX could not find an available camera in the headless AVD.
+- The latest final arm64 APK is 147,976,754 bytes, SHA-256 `22a56d0207b07602f92cd45b1f1bad1bfa4d6ce5579e4b13a49a67a8d4594231`; v2 signature verification passes and the five embedded ONNX hashes match `clinic-system/android-app/models/exports.json`. Export parity remains 25 approved demo comparisons with max box difference 0.000122 pixels, which checks runtime equivalence rather than accuracy.
+- Added a patient-safe follow-up API response and a patient appointment confirm/decline endpoint. `clinic-system/clinic-api/tests/test_patient_followup.py` passes 4 tests, including consented case creation → clinic review → appointment proposal → patient confirmation. Test DB and images are isolated under temporary locations; browser QA used `.venv/work/clinic-ecosystem/qa-data` only.
+- The responsive dentist/reception portal production build passes. Headless Edge opened three synthetic inbox cases, submitted a dentist reply and rendered the appointment queue with no page errors; screenshot: `.venv/work/clinic-ecosystem/portal-final.png`.
+- The clinic demo is unauthenticated and intended only for a trusted local network and synthetic/consented demonstration data. Do not use real patient records or expose port 8765 to the internet.
+- Screened static INT8 QDQ candidates calibrated only from training partitions. Graph sizes fell 68.8-73.1%, but developer-workstation CPU latency did not improve consistently; calculus/crowding/spacing also changed detection counts on five smoke images. No INT8 candidate was promoted. Detailed evidence: `reports/android/INT8_QDQ_SCREEN_2026-11-25.md`.
+- **Next executable action:** ADB currently lists no physical devices. Reconnect the Galaxy Tab A9; install the latest arm64 APK; check the tightened header, physical camera, history deletion, and the full consent → portal review → patient reply → appointment confirmation round trip over `adb reverse`. Then measure the target OnePlus Ace 5 if available. The emulator and API evidence above does not replace those hardware checks. INT8 candidates were screened and rejected; release signing and production security are later deployment work.
+
+## Previous Android preparation notes - 25 November 2026
+
+## Android preparation - 25 November 2026
+
+Tablet photo import passed on caries validation image `014f6255c69d00613d65.jpg`. The USB copy matched the source SHA-256. With airplane mode enabled and Wi-Fi disabled, the app displayed one box on the annotated tooth. The screenshot box matched the desktop ONNX output within about one screen pixel and overlapped the source annotation at approximately 0.91 IoU. Screenshot is local under `.venv/work/android-device-check/`. Network settings were restored after the check.
+
+Galaxy Tab A9 (SM-X110, Android 16, arm64) connected over USB. The local debug build completed, ADB installed it successfully, and MainActivity reached the resumed state with the app process running. APK SHA-256: `3a383378d1d8ea93178d69efb4c97fa1bc4ddb076aa5b39589b5050ca36162e7`. The next device checks are camera capture, photo import and detection overlay.
+
+The first arm64 Android debug APK built and passed APK signature verification. It bundles the caries FP32 graph and supports CameraX capture and photo import with on-device box overlays. Desktop ONNX/PyTorch same-tensor comparisons passed on five source validation photos. ADB listed zero connected devices. See [build and install instructions](../clinic-system/android-app/README.md#first-apk). Next action is the OnePlus capture and overlay check, followed by the INT8 comparison and additional modes.
+
+The [patient and clinic workflow](../clinic-system/android-app/PRODUCT_PLAN.md) now defines capture guidance, optional mouth framing, box-coordinate recovery, consent, clinician review and scheduling. This is a design milestone.
+
+Android deployment reopened. Five source checkpoints were staged and hash-verified. The [Android plan](../clinic-system/android-app/README.md) defines per-model conversion, calibration, validation and on-device measurements. Next action: export the caries FP32 graph and compare its predictions with the source checkpoint.
+
+## Cross-label model training knowledge - 24 November 2026
+
+- Added `docs/TRAINING_PLAYBOOK.md` as the central reusable training guide: metric definitions, leakage-resistant data preparation, matched baselines, method-block experiments, image processing, Kaggle T4 x2 workflow, promotion criteria, common failure analysis, and per-label verified evidence.
+- Added `docs/FINAL_METRIC_SELECTION_2026-11-24.md` with selected model/metric per label, exact cohort scope, and separate primary versus secondary headline guidance. It preserves the OCCLSAL 70.01% crowding result as small-support secondary evidence and excludes FIPDZ 72.57% from headline use because of cross-split overlap candidates.
+- README links to the playbook. Its score table distinguishes source-validation metrics from phone/generalization evidence and records candidates that improved AP but failed the predeclared recall gate.
+- No model training, dataset changes, validation edits, Kaggle actions, or cleanup were performed for this documentation update.
+- GitHub publishing can be done after review by committing an explicit allowlist of documentation files. The worktree currently contains unrelated large/untracked data and experiment outputs; do not use `git add -A` or push the entire worktree. No push was performed in this step.
+
+## User pause checkpoint - 24 November 2026, 05:03 UTC
+
+- The user asked to pause and preserve the work. No further Kaggle polling or dataset acquisition is authorized until they resume.
+- Last observed Kaggle state: `hngphc73/ds-spacing-auxiliary-detection` v1, smoke mode, `RUNNING` at 04:51 UTC; GPU quota was 0.84 h (refresh `2026-11-28T00:00:00Z`). No output bundle had been returned. No full training was started. Leave the kernel intact; Kaggle CLI 2.2.3 has no stop/cancel subcommand. On resume, first inspect the current exact-version status/logs/output and quota, then collect if terminal. Keep the 20-minute cadence if still running.
+- Research and dataset decision are saved in `docs/reports/alignment/SPACING_DATA_ACQUISITION_DECISION_2026-11-24.md`. No new images were downloaded. MetaDent index audit is resumable: `src/scripts/audit_metadent_dataset_index.py` saved 94 of 607 metadata pages under `.venv/work/metadent_index_audit/parts/`; six requests failed in the first 100 pages, and no summary was emitted. Rerunning the script skips saved pages and retries missing pages. The temporary file containing expiring signed URLs was deleted.
+- Best spacing scores remain: fixed primary validation best candidate 62.29% mAP50 / 24.75% mAP50-95 (16.70 context-crop); official reference 60.68% / 24.29%, because the candidate missed the recall promotion gate. Do not change either fixed evaluation view.
+- Resume sequence: (1) inspect/collect 16.74 v1, (2) wait for at least 10 GPU-hours before any paired full run, (3) only after resolving 16.74 decide whether the audited MetaDent clinical-image subset and Dual-Teacher adaptation merit implementation. Source tests remain unopened; no validation images are used for pseudo-labeling, data filtering, or calibration.
+
+## Workspace cleanup audit - 24 November 2026
+
+- Scanned the current workspace without deleting files. Approximate folder sizes: `data` 28.29 GB, `.venv` 16.56 GB, `.git` 5.92 GB, root `spacing_nwd` 2.03 GB, `docs` 0.19 GB, and `notebooks` 0.14 GB.
+- Safe checkpoint cleanup helper now also scans the root `spacing_nwd` downloaded scratch output. Dry-run selects 108 untracked `epochNN.pt` checkpoint files totaling 10.08 GB across `data/runs`, `.venv/work/kaggle`, and root `spacing_nwd`. It excludes `best.pt`, `last.pt`, `resume.pt`, tracked files, datasets, notebooks and reports. To preview, run `& .\src\scripts\cleanup_large_checkpoints.ps1`; to apply, run with `-Apply`, inspect the printed targets, then type `DELETE-108` at the confirmation prompt.
+- Git LFS status has no pending LFS objects to push. `git lfs prune --dry-run --verify-remote` reports 85 cache objects (1.8 GB) eligible for removal and 74 local objects verified with the remote. This only prunes local LFS cache, not worktree files. The actual command is `git lfs prune --verify-remote`.
+- Retain all `data/raw`, `data/processed`, `data/manifests`, `data/pilot`, Kaggle staging archives, final checkpoints, reports and local source notebooks. The root `runs` tree is only about 22 MB and `spacing_locked` about 0.5 MB, so they are not part of this cleanup recommendation.
+- No cleanup has been applied. Recommended order: run the checkpoint preview and apply only after reviewing the list; then run the LFS prune if the user wants the additional cache space.
+
+## Spacing improvement cycle update - 24 November 2026
+
+- Collected and verified notebook 16.73 (`hngphc73/ds-spacing-negative-filter-ablation`, v1). Filtering 2,265 train images with malposition boxes but no spacing boxes raised precision, but reduced recall and both AP measures on both unchanged project views. It is not promoted. Report: `docs/reports/alignment/SPACING_NEGATIVE_FILTER_ABLATION_RESULTS_2026-11-24.md`; comparison and both checkpoints are archived under `data/runs/spacing_negative_filter_ablation_20261123/`.
+- Across completed 16.67/16.72/16.70/16.73 arms, the only train-data change that increased both AP metrics on both views was the 16.70 GHQWDO context-crop add-on (+1.61 pp primary AP50, +0.46 pp AP50-95; recall -1.86 pp). It narrowly fails the predeclared recall gate, so official model stays the matched project-only YOLO26s + CIoU-NWD reference.
+- Notebook 16.74 now implements the auxiliary-class experiment and was pushed as `hngphc73/ds-spacing-auxiliary-detection` v1 in smoke mode. This is one Kaggle kernel using both T4s (one arm per GPU), limited to 600 deterministic train rows and three epochs per arm; it is an implementation smoke only, not a model result. At submission, Kaggle CLI reported 1.19 GPU hours remaining, so no full run was started. Check its terminal state on the 20-minute cadence; if smoke passes, wait until there is enough quota for both full workers, then submit the full version.
+- Verified 04:28 UTC: 16.74 v1 is `QUEUED`; GPU quota remains 1.19 h, confirming no GPU time has been consumed yet. No duplicate kernel was pushed. Next poll is due 20 minutes after this check.
+- Verified 04:31 UTC: the same smoke v1 is now `RUNNING`; quota moved to 1.16 h, so Kaggle has allocated compute. Do not poll again before the 20-minute interval. A full paired run needs about 8.4 GPU-hours by the measured 16.73 worker histories; require at least 10 GPU-hours including setup/evaluation margin.
+- Verified 04:51 UTC: smoke v1 is still `RUNNING`; quota is 0.84 GPU h. Kaggle exposes no output bundle while the kernel is active, and no local output artifact was returned. Leave it running; next poll is due 05:11 UTC. No full training can start with the remaining quota.
+- New reproducible files: `notebooks/alignment/16_74_spacing_auxiliary_detection.ipynb`, `src/scripts/create_spacing_auxiliary_detection_notebook.py`, and `docs/reports/alignment/SPACING_AUXILIARY_DETECTION_ABLATION_PLAN_2026-11-24.md`. Every code cell has preceding English explanation, the notebook is ASCII-clean for Kaggle CLI on Windows, all ten code cells compile, and its fixed-cohort class-0 evaluator is pinned. Never tune or edit validation labels/membership. Source test remains unopened.
+- Exact staged source and queue/quota snapshot: `docs/reports/alignment/SPACING_AUXILIARY_DETECTION_PREFLIGHT_2026-11-24.json`.
+- Fresh dataset decision: direct-label candidates already audited do not justify another add-on run; `teeth_gap_v1`, DentalMate v3, OCCLSAL v3 and GHQWDO v2 are not promoted. MetaDent is a 60,669-image CC BY-NC 4.0 image-only resource without target boxes, so its 4.8 GB download is deferred pending a successful 16.74 smoke and a justified teacher-student protocol. Exact-label 2026 paper data remains request-only; the unsent draft is `docs/reports/alignment/PAPER_DATA_ACCESS_REQUEST_DRAFT_NEBIAJ_2026-11-24.md`. See `docs/reports/alignment/SPACING_DATA_ACQUISITION_DECISION_2026-11-24.md`.
+- If a post-16.74 branch is needed, literature screening favors an adapted Dual Teacher method (multi-scale + entropy-guided views and uncertainty-weighted pseudo-label fusion) over another direct-label source merge; no data have been acquired or pseudo-labeled for that branch.
+
+## Spacing train-only empty-label triage - 24 November 2026
+
+- Created and ran `src/scripts/generate_spacing_empty_train_review.py`. It samples 24 group-distinct train images with no spacing box but a malposition box, plus 24 group-distinct images empty for both project targets. It reads source train members only, verifies the frozen manifest SHA and all 15,034 train image bytes, and checks the selected source label counts against the normalized manifest. No validation/test images were opened; no labels or source files changed.
+- The train manifest contains 10,251/15,034 spacing-empty images (68.2%), including 2,266 with malposition boxes; 7,985 are empty for both project targets. The fixed 477-image validation remains 150 positive images / 215 spacing boxes.
+- The contact sheets show a heterogeneous sample, including images where a spacing-like gap may be visible despite no spacing annotation. This is a triage signal only, not an omission-rate estimate or authorization to relabel. Evidence and images: `docs/reports/alignment/SPACING_TRAIN_EMPTY_LABEL_TRIAGE_2026-11-24.md` and its `spacing_train_empty_review_20261124/` figures.
+- The current ZIP container SHA differs from an older note; all manifest train image bytes match the current archive. The archive has five exact-duplicate image groups; sampling remained group-distinct.
+- This audit did not change source data or labels. Follow-up status: 16.67 raw add-on and 16.72 screened add-on both completed; 16.70 context crop and 16.73 negative-filter are now running in the two Kaggle sessions. Their validation cohorts remain fixed. Next status poll is due at 03:39 UTC.
 
 ## Workspace size audit - 23 November 2026
 
@@ -415,3 +611,173 @@ Frozen export metadata audit: `crowded-teeth-fipdz` v1 contains 1,064 images (80
 External archive access blocker: a HEAD request to the public GigiKita v1 download endpoint returned HTTP 403; no Roboflow key is configured, and the open browser session has no Roboflow tab. No candidate archive was downloaded. User asked to be guided if their action is required. Next required user action: download the three frozen Roboflow exports and place the ZIPs in `data/inbox/external_alignment/`; after arrival, verify and audit train/valid only. Do not inspect candidate test splits. No new training started.
 
 External candidate intake update - 18 November 2026: user supplied all three Roboflow YOLO ZIPs; moved them (not copied) from Downloads into immutable `data/raw/alignment_external/<source>/original.zip`, SHA256 verified after move. Executed local train/validation-only audit and stepwise notebook `notebooks/alignment/16_20_external_candidate_audit.ipynb`; implementation `src/scripts/audit_external_alignment_candidates.py`. All 8,238 train/validation images decoded, paired to labels, and had zero invalid class indices/geometry after correctly parsing both YOLO box and polygon rows. Test members were counted only from ZIP directory metadata; test bytes were not opened/extracted. SHA256 found zero exact cross-source or existing-project overlaps. Equal-dHash review found 625 GigiKita/FIPDZ cross-source groups, 203 crossing train/validation across sources, and 81 within-source train/validation groups; reviewed contact sheets show repeated/near-repeated scenes. Do not merge sources or use frozen validation for a combined score. Dental App v8 has only 2 validation diastema boxes and 5 spacing boxes. Full counts, attribution, hashes, caveats and overlays: `docs/reports/alignment/EXTERNAL_ALIGNMENT_CANDIDATE_AUDIT_2026-11-18.md`. No Kaggle upload, GPU training, test access or model metric was produced. Next: create a duplicate-aware, source-specific split/manifest and confirm the source box unit before any training/publication.
+
+
+
+## Kaggle run check - 24 November 2026, 20:33 UTC
+
+- `hngphc73/ds-spacing-train-add-on-ablation` v2 and `hngphc73/ds-spacing-screened-add-on-ablation` v1 are both `RUNNING`. The 20-minute quota check decreased GPU remaining from 15.26 h to 14.57 h; current account quota is 14.57 GPU h (refresh 28 November). CLI status returned no log or metric content. Both runs are about 160 minutes old.
+- No duplicate, restart, or new submission was made. Keep the prepared 16.70 context-crop comparison staged until one of the two T4 x2 sessions completes; collect both paired outputs before selecting the next run.
+- Next poll no earlier than 20:53 UTC.
+
+
+## Kaggle run check - 24 November 2026, 20:53 UTC
+
+- Both `hngphc73/ds-spacing-train-add-on-ablation` v2 and `hngphc73/ds-spacing-screened-add-on-ablation` v1 remain `RUNNING` after about 180 minutes. The CLI still exposes no log content, output artifacts, or metrics. GPU quota is 13.87 h remaining, down 0.70 h since 20:33, confirming both sessions continue consuming resources.
+- No duplicate or replacement run was started. Next status check: 21:13 UTC.
+
+
+## Kaggle run check - 24 November 2026, 21:15 UTC
+
+- Both hngphc73 spacing add-on kernels remain RUNNING at about 200 minutes. Logs, outputs and metrics remain unavailable through CLI while running. GPU quota is 13.17 h, down 0.70 h since 20:53.
+- No duplicate or restart. Next check 21:35 UTC.
+
+
+## Kaggle run check - 24 November 2026, 21:37 UTC
+
+- Both spacing add-on kernels remain RUNNING at about 220 minutes. CLI exposes no logs, output artifacts, or metrics yet. GPU quota remaining is 12.45 h, down 0.72 h since 21:15.
+- No duplicate or restart. Next check: 21:57 UTC.
+
+
+## Kaggle run check - 24 November 2026, 21:58 UTC
+
+- Both add-on kernels remain RUNNING after about 240 minutes. The notebook launches two matched 60-epoch arms concurrently on separate T4 devices, with a five-hour epoch-boundary guard; quota confirms both sessions active. CLI still returns no logs or output artifacts. Remaining GPU quota: 11.76 h, down 0.69 h since 21:37.
+- No duplicates or replacements. Next check 22:18 UTC.
+
+
+## Kaggle run check - 24 November 2026, 22:18 UTC
+
+- Both data-add-on kernels remain RUNNING after about 265 minutes. CLI exposes no logs or artifacts yet. GPU quota remaining is 11.06 h, down 0.70 h since 21:58.
+- No duplicate or replacement runs. Next check 22:38 UTC.
+
+
+## Spacing data add-on collected; context crop launched - 24 November 2026, 22:40 UTC
+
+- 16.67 v2 completed; the raw 119-image add-on reduced primary AP50/AP50-95 from 60.68/24.29 to 57.29/23.46 and sensitivity from 60.33/24.10 to 56.99/23.35. The project-only control exactly reproduced its prior NWD metrics. Hash-verified artifacts and results are under data/runs/spacing_train_addon_ablation_20261123/; report: docs/reports/alignment/SPACING_RAW_ADDON_ABLATION_RESULTS_2026-11-24.md.
+- 16.72 screened add-on v1 remains RUNNING. 16.70 context-crop v1 was pushed and is RUNNING, using the slot released by 16.67.
+- Before submission, fixed 16.70 to match the actual Kaggle input layout (flattened files, not a ZIP). The Kaggle train-only manifest hash matches the local source package manifest exactly; all 572 image/label entries are pinned by per-file hashes in the notebook. The revised notebook compiles; all code cells pass syntax compilation.
+- Last quota check before 16.70 launch: 10.63 GPU h remaining. Do not infer current quota; next poll 22:59 UTC.
+
+
+## Spacing add-on results and two active experiments - 24 November 2026, 23:23 UTC
+
+- 16.72 screened external add-on v1 completed. Primary mAP50/mAP50-95 was 58.13/24.03 versus control 60.68/24.29; recall fell 6.04 pp. Sensitivity was 57.70/23.94 versus 60.33/24.10; recall fell 7.04 pp. It is not promoted. Hash-verified output: data/runs/spacing_screened_addon_ablation_20261123/; report: docs/reports/alignment/SPACING_SCREENED_ADDON_ABLATION_RESULTS_2026-11-24.md.
+- 16.70 context-crop v1 remains RUNNING. 16.73 negative-filter v1 was pushed into the slot released by 16.72 and is RUNNING. Both use the fixed cohorts.
+- The 16.73 rule excludes 2,265 train images with zero spacing boxes and at least one malposition box; all 8,223 spacing boxes and positive train images are retained. Labels are unchanged.
+- Last quota check was 10.23 GPU h at 23:11 UTC before the 16.73 launch. Next poll: 23:31 UTC.
+
+## Two spacing GPU experiments - 24 November 2026, 23:32 UTC
+
+- Kaggle kernels 16.70 context-crop v1 and 16.73 negative-filter v1 both remain RUNNING. GPU quota is 9.72 h, down from 10.23 h at 23:11. No outputs or metrics are available yet.
+- Both sessions are distinct matched data experiments on hngphc73. No duplicate/restart. Next check: 23:52 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 23:53 UTC
+
+- 16.70 context-crop v1 and 16.73 negative-filter v1 both remain RUNNING. Quota: 9.02 GPU h remaining, down 0.70 h since 23:32. No metrics or output artifacts yet.
+- Keep both sessions unchanged. Next check 00:13 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 00:14 UTC
+
+- 16.70 context-crop v1 and 16.73 negative-filter v1 both remain RUNNING. Quota: 8.33 GPU h remaining, down 0.69 h since 23:53 UTC. No metrics or outputs yet.
+- Next check 00:34 UTC; keep both kernel versions unchanged.
+
+
+## Two spacing GPU experiments - 24 November 2026, 00:34 UTC
+
+- Both 16.70 and 16.73 remain RUNNING. Remaining GPU quota is 7.65 h, down 0.68 h since 00:14. No metrics or outputs yet.
+- Next check 00:54 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 00:55 UTC
+
+- 16.70 and 16.73 remain RUNNING. GPU quota is 6.96 h, down 0.69 h since 00:34. No logs/output metrics accessible yet.
+- Next check 01:15 UTC; no restarts.
+
+
+## Two spacing GPU experiments - 24 November 2026, 01:15 UTC
+
+- 16.70 and 16.73 remain RUNNING. Remaining GPU quota: 6.28 h, down 0.68 h since 00:55. No output/metrics exposed yet.
+- Next check 01:35 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 01:36 UTC
+
+- Both 16.70 and 16.73 remain RUNNING; quota is 5.60 GPU h, down 0.68 h since 01:15. No metrics available.
+- Next check 01:56 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 01:56 UTC
+
+- Both runs remain RUNNING. Quota is 4.91 GPU h, down 0.69 h since 01:36. No output artifacts or metrics yet.
+- Next check 02:17 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 02:17 UTC
+
+- Both 16.70 and 16.73 remain RUNNING at about 3–4 h. Quota is 4.23 GPU h, down 0.68 h since 01:56. No results yet.
+- Next status check 02:37 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 02:37 UTC
+
+- Both runs are still RUNNING, elapsed approximately 4 h for 16.70 and 3.5 h for 16.73. Quota remaining is 3.55 GPU h, down 0.68 h since 02:17. No outputs exposed yet.
+- Next poll 02:58 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 02:58 UTC
+
+- Both kernels remain RUNNING after more than 4 h / 3.75 h. Remaining GPU quota is 2.86 h, down 0.69 h since 02:37. The notebook worker has a five-hour epoch-boundary guard; no failure signal is available through CLI.
+- Next check 03:18 UTC.
+
+
+## Two spacing GPU experiments - 24 November 2026, 03:19 UTC
+
+- Both runs remain RUNNING; 16.70 has run about 4 h 40 min, 16.73 about 4 h. Quota is 2.17 GPU h, down 0.69 h since 02:58. Both still have time before the five-hour worker guard.
+- Next poll 03:39 UTC.
+
+
+## Context-crop experiment collected; negative filter still running - 24 November 2026, 03:40 UTC
+
+- 16.70 v1 is COMPLETE. Context crops beat the NWD control on primary mAP50/mAP50-95: 62.29/24.75 vs 60.68/24.29 (+1.61/+0.46 pp). Sensitivity: 62.11/24.67 vs 60.33/24.10 (+1.78/+0.57 pp). Recall fell 1.86/1.87 pp, just beyond the 1.5 pp promotion limit; retain the control as official, report crop arm as promising but not promoted. Report: docs/reports/alignment/SPACING_CONTEXT_CROP_ABLATION_RESULTS_2026-11-24.md.
+- Both best checkpoint hashes and result JSONs match the pinned comparison. Core data, logs, crop manifests and duplicate-review evidence are stored under data/runs/spacing_context_crop_ablation_20261123/.
+- 16.73 negative-filter v1 remains RUNNING. Quota at 03:39 UTC was 1.55 GPU h; next poll 03:59 UTC. No third run launched.
+
+## On-device inference auto-save - 26 November 2026
+
+- The Android scanner now saves each successfully completed grouped inference locally without requiring a separate Save action. The saved record includes the JPEG, selected group, model IDs, normalized boxes, scores and timestamp. Reopening history displays the stored result; deleting history removes its image and annotation record.
+- Verified on the Android 15 `DentalSelfie_API35` emulator after correcting the AVD system image path. Installed the rebuilt APK, opened the native scanner, selected `01_visible_caries.jpg`, and observed offline inference from the caries and calculus models (2 marked regions). The status changed to “Đã phân tích và lưu riêng trên thiết bị”. Reopened local history and verified one record with two boxes in app-private SharedPreferences and the image file stored in app-private files.
+- This verifies the scanner's real local inference/history flow. The Patient/Dentist/Reception/Manager WebView still uses synthetic browser-local demo cases and is not yet backed by the native store.
+
+## WebView-to-native inference in the new UI - 26 November 2026
+
+- Added a WebChrome file chooser for the packaged WebView and a JavaScript bridge that accepts the user-selected/captured photo, runs the selected native ONNX detector group, saves the source image and boxes in app-private storage, and returns normalized boxes with model labels/scores to React.
+- The new patient photo-check screen now uses the actual photo picker/camera capture input in the Android APK. The browser-only web demo keeps its sample flow.
+- Rebuilt and installed the APK on Android 15 emulator. Selected a real oral photo from the emulator gallery; the new React result screen displayed the selected image and two model boxes (calculus 31%, caries 87%), and reported local save. The Android history contains the saved inference record.
+- Remaining integration: make these inference records appear as real patient cases in the new Dentist/Reception local workflow; current clinic case state remains sample/localStorage data and is not yet joined to native inference history.
+
+## Local scan inbox for dentist - 26 November 2026
+
+- Extended the Android WebView bridge with a read-only local scan listing. It returns records, timestamps, saved image data and normalized detector boxes from app-private storage.
+- The new Dentist review queue now shows locally analyzed patient photos, model labels/scores and boxes. Dentist notes are persisted in WebView localStorage on this device.
+- Web demo TypeScript/Vite build passes; rebuilt Android debug APK successfully. Emulator runtime verification of the new dentist inbox is still pending.
+
+## Dentist inbox runtime verification - 26 November 2026
+
+- Installed the latest APK on `DentalSelfie_API35` (Android 15), switched to Dentist and confirmed the local scan inbox loads the previously saved scan, photo, normalized boxes and scores from the native app-private store.
+- Runtime screenshot: `.venv/work/dentist-local-inbox.png`. This confirms the WebView-to-native scan listing works after a cold app restart/reinstall. Note editing is implemented with localStorage but was not yet exercised through a reload in this pass.
+
+## Final submission review - 29 November 2026
+Reconciled five detector metrics and the exploratory ROI result with archived evaluator outputs. Appendix D records the notebook and evaluation view. The refreshed final_thesis_report package has 36 figures and an 87-page A4 Word-exported PDF. The research sign-off covers source validation and emulator verification. Next action: submit the reviewed PDF to the supervisor.
+
+## Dental spacing conference paper draft
+The English IEEE A4 draft is in paper/output/ with two figures and one results table. It uses archived notebook 16.64 v2 and 16.70 v1 results. Next action: supervisor review of the study framing and author block.
+
+## Expanded IEEE paper for supervisor review
+The revised spacing paper in paper/output/ spans five A4 pages with five figures and two tables. A local prediction diagnostic verified the archived CIoU and CIoU-NWD checkpoints and validation labels before rendering three matched tooth-area examples. Main metrics are the archived development-validation results. Next action: supervisor review and confirmation of author order.
+
+## IEEE-style review of the spacing manuscript
+The paper/output Word and PDF contain the revised six-page IEEE-format supervisor draft. All main detector scores now trace directly to the hash-checked Kaggle output JSON files. The audit in paper/REVIEW_AUDIT.md records the distinct checkpoints, operating-point definition, citation checks and regenerated prediction pairs. Next action: supervisor review and author confirmation.
+
+**2 December 2026.** Rebuilt the supervisor-returned IC2IT spacing draft with the marked corresponding author and three supervisor-selected citations. Removed one of our less task-aligned references and its sentence so the final bibliography fits on page 9. The paper is again nine A4 pages.

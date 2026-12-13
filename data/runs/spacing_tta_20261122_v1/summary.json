@@ -1,0 +1,51 @@
+{
+  "experiment": "gap_or_spacing_tta_comparison",
+  "class": "gap_or_spacing",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "checkpoint_sha256": "339f1ddcd097f5da1b71d6e785f17f420d7ec049884fdbdadc799a9a30c4d298",
+  "validation_images": 477,
+  "validation_positive_images": 150,
+  "validation_boxes": 215,
+  "source_test_opened": false,
+  "patient_independence_verified": false,
+  "validation_reused_for_development": true,
+  "source_negative_labels_clinically_verified": false,
+  "imgsz": 640,
+  "predict_settings": {
+    "imgsz": 640,
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "device": 0,
+    "verbose": false
+  },
+  "warmup_runs_per_arm_excluded": 3,
+  "iou_thresholds": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "results": {
+    "native_single_pass": {
+      "mAP50": 0.5937646918169145,
+      "mAP50_95": 0.23898745926099196,
+      "AP75": 0.15675509850770483,
+      "seconds": 23.98057890100017,
+      "predictions": 2765
+    },
+    "tta_multiscale_flip": {
+      "mAP50": 0.5868300404883271,
+      "mAP50_95": 0.23479518642240865,
+      "AP75": 0.14554415410003735,
+      "seconds": 18.421974579999812,
+      "predictions": 4510
+    }
+  }
+}

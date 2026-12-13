@@ -1,0 +1,13 @@
+distance,image_a,image_b,class0_a,class0_b,same_sha
+0,train/images/475_jpg.rf.b210c6769f016140c3ce934b4921c995.jpg,train/images/unhealthy_teeth_172_jpg.rf.9faf983d07c02183482e7f39d4f9b1a3.jpg,0,1,False
+0,train/images/475_jpg.rf.e2b6b00e255f6b6488dbd0d2ed4396ff.jpg,train/images/unhealthy_teeth_172_jpg.rf.9faf983d07c02183482e7f39d4f9b1a3.jpg,0,1,False
+0,train/images/brokenteethContentImg-Copy_jpg.rf.6088d21d82e40af114056f46109b1c6b.jpg,train/images/image28-Copy_jpeg_jpg.rf.d04c22605c8da130f0aa5050a9d581f5.jpg,0,1,False
+0,train/images/diastema-teeth_114_jpeg_jpg.rf.eec26b61a23272c556ec956be5304789.jpg,train/images/gap-in-teeth_105_jpeg_jpg.rf.fa12b4beaeb249c30ba16bc5bf3875b9.jpg,1,1,False
+0,train/images/diastema-teeth_149_jpeg_jpg.rf.3b5abe868c215c864b05aa7a223e86d0.jpg,train/images/diastema-teeth_149_jpeg_jpg.rf.ba268bf0c492e0fea92ff3d44819a886.jpg,1,1,False
+0,train/images/download-2-_jpg.rf.9c84ce3575d82606da994d4573c48528.jpg,train/images/gap-between-molars_117_jpeg_jpg.rf.d8c2c7b14f88c50637aacd94b0f8a186.jpg,1,1,False
+0,train/images/gap-between-molars_156_jpeg_jpg.rf.0eda24533f9bdc8eb11c46cf157eb924.jpg,train/images/spaced-teeth_132_jpeg_jpg.rf.ee3798d247b331dd0c2960187b6a1e6f.jpg,3,3,False
+0,train/images/gap-in-teeth-from-inside-mouth_288_jpeg_jpg.rf.3d55fe87152b1f9b6df8ff6281cc8802.jpg,train/images/images-10-_jpg.rf.ed16e244e8297361d86f4e0fc338a85d.jpg,1,1,False
+2,train/images/gap-between-molars_113_jpeg_jpg.rf.7aa9ade58368b262843cafa4aae8d561.jpg,train/images/space-between-premolars_132_jpeg_jpg.rf.26867a731caa25bea50b07c384b4ab97.jpg,2,2,False
+4,train/images/diastema-teeth_112_jpeg_jpg.rf.a8f7869016979f76d1f44718da3be5b2.jpg,train/images/diastema-teeth_112_jpeg_jpg.rf.d61934a6d3ef15d46a49ab262ac66ddc.jpg,1,1,False
+8,train/images/crooked-teeth_195_jpeg_jpg.rf.7411fdb2fcada6893a210f6aa6de2e6b.jpg,train/images/gap-between-molars_106_jpeg_jpg.rf.00e826f09562e3a2c0a61a99bafefc73.jpg,3,1,False
+8,train/images/diastema-teeth_152_jpeg_jpg.rf.0491bd8087207c337ca4e8d07343bf3a.jpg,train/images/diastema-teeth_152_jpeg_jpg.rf.b0fdca6843172ef7c248b03862dc9f39.jpg,1,1,False

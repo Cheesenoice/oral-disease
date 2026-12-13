@@ -1,0 +1,11 @@
+flowchart TD
+    A[Define one label and output] --> B[Audit source and annotation policy]
+    B --> C[Group duplicates and lock split]
+    C --> D[Run matched baseline]
+    D --> E[Change one major method block]
+    E --> F[Evaluate on the same locked views]
+    F --> G{Pass promotion gates?}
+    G -- Yes --> H[Promote with hashes and report]
+    G -- No --> I[Keep baseline; record failure and lesson]
+    H --> J[Independent or phone-domain check]
+    I --> D

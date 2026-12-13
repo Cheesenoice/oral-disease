@@ -1,0 +1,16 @@
+{
+  "seed": 20261124,
+  "sample_images": 48,
+  "distinct_groups": 48,
+  "target_boxes": 80,
+  "dataset_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "all_image_sha256_verified": true,
+  "label_box_count_matches_manifest": true,
+  "all_sample_boxes_class0_normalized_in_bounds": true,
+  "box_width_px_median": 133.0,
+  "box_width_px_p10": 88.9,
+  "box_width_px_p90": 218.70000000000005,
+  "box_area_pct_median": 5.1309814453125,
+  "validation_or_test_opened": false,
+  "clinical_adjudication_performed": false
+}

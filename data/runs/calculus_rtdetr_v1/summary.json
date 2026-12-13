@@ -1,0 +1,13 @@
+{
+  "model": "rtdetr",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "78575a4a66c9ebe1c19344c484c87d54f1207ae537667a69e2484583c0a60181",
+  "metrics": {
+    "metrics/precision(B)": 0.5059572385528067,
+    "metrics/recall(B)": 0.49428320671364034,
+    "metrics/mAP50(B)": 0.4226253599561023,
+    "metrics/mAP50-95(B)": 0.18628604387659703,
+    "fitness": 0.18628604387659703
+  }
+}

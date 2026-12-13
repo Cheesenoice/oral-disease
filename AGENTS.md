@@ -3,7 +3,7 @@
 ## Workflow
 - Read `README.md`, `docs/STATUS.md`, then the relevant section of `KE_HOACH_DO_AN.md`. Inspect existing files and Git changes before editing.
 - Current scope: completed data audit/normalization and YOLO baselines; active work covers ROI classifier baselines and controlled method comparisons. **Mobile is deferred by the user.** Do not create Android files, device setup tasks or export notebooks now.
-- Keep four main folders: `data`, `notebooks`, `src`, `docs`. Create output folders only when needed. Generated Kaggle staging goes under `.venv/work/kaggle/`.
+- Keep research folders `data`, `notebooks`, `src`, and `docs` at the repository root. Keep the user-facing supervisor report in `report/`, the shared browser source in `web-demo/`, and all companion application components under `clinic-system/`. Generated Kaggle staging goes under `.venv/work/kaggle/`.
 - Work autonomously on authorized tasks. Ask only for missing access or actions requiring a human. Update `docs/STATUS.md` with real results and the next executable action.
 
 ## Project decisions

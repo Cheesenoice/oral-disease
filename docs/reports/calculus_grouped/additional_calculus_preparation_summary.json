@@ -1,0 +1,8 @@
+{
+  "train_images": 44,
+  "source_groups": 44,
+  "boxes": 161,
+  "converted_polygons": 1,
+  "quarantine": 0,
+  "manifest_sha256": "534724b1e9e15959d256e2b7856fd337daa4c77ea0bd9b949ae549901b4e3f8c"
+}

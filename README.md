@@ -1,5 +1,7 @@
 # DentalSelfie
 
+The [Android ARM64 APK release](https://github.com/Cheesenoice/oral-disease/releases/tag/dentalselfie-android-v0.2) contains the debug build with five ONNX models for offline inference. The training logs, validation metrics and checkpoint files are in `data/runs/` and `spacing_nwd/`. Use `git lfs pull` to fetch training checkpoints after cloning. The deployable ONNX assets are tracked under `clinic-system/android-app/app/src/main/assets/`.
+
 New collaborators and agents: start with [`docs/AGENT_HANDOFF.md`](docs/AGENT_HANDOFF.md) for project decisions, dataset links, reproducibility, artifact retrieval, and current next steps.
 
 For the reusable, evidence-based training workflow across the current labels, see the [Model Training Playbook](docs/TRAINING_PLAYBOOK.md). It defines task-appropriate metrics, data/split integrity, controlled method comparisons, Kaggle execution, promotion gates, and the verified findings and limitations for each label.
@@ -8,7 +10,9 @@ For the selected highest validation results across all current labels, including
 
 The same report now includes the per-label Kaggle input, notebook sequence, result artifacts, and clone-to-reproduce checklist. Start there when rerunning a selected experiment.
 
-An offline dental-screening research project. Data preparation and initial YOLO training are complete; notebook 05 adds paired gingival crops for the CNN/ResNet research extension. Public research publication was explicitly requested on 21 October. Android implementation is deferred.
+For the current report folders, generated submission files, rebuild dependencies, and remaining evidence gaps, see the [report handoff](docs/REPORT_HANDOFF.md). The editable final thesis and its current PDF/DOCX are indexed in [final_thesis_report](final_thesis_report/README.md).
+
+An offline dental-screening research project. Data preparation and model experiments are documented above. The Android patient app runs five specialist models locally. The three companion application components are grouped under `clinic-system/`. `android-app` is the patient app and on-device inference runtime. `clinic-api` is the local-network service and storage. `clinic-portal` is the dentist/reception web interface. The app runs independently, while the portal uses the API for its LAN workflow. See [clinic system overview](clinic-system/README.md).
 
 Alignment improvement work resumed on 20 November 2026. For the thesis narrative and earlier executed experiments, read the [English progress report](report/README.md), including notebook roles, results and reproducible figures. Latest fixed-split results: [Spacing YOLOv8s vs P2](docs/reports/alignment/SPACING_P2_FULL_SPLIT_RESULTS_2026-11-22.md) and [Crowding YOLO26s/WBF comparison](docs/reports/alignment/CROWDING_CURRENT_WBF_RESULTS_2026-11-22_V2.md). P2 is not promoted; WBF gains mAP50 but loses mAP50-95 versus the single-model arm.
 

@@ -1,0 +1,20 @@
+{
+  "source": "oralhygienedetection2 v1",
+  "positive_only": true,
+  "source_test_used": false,
+  "source_test_bytes_read_during_integrity_check": true,
+  "exclusion": "Removed every train group linked to validation by SIFT candidates; false positives possible.",
+  "patient_independence": "unverified",
+  "counts": {
+    "train": {
+      "images": 156,
+      "boxes": 156,
+      "groups": 20
+    },
+    "valid": {
+      "images": 127,
+      "boxes": 127,
+      "groups": 12
+    }
+  }
+}

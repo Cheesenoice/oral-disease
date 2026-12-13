@@ -1,0 +1,64 @@
+{
+  "experiment": "paper_motivated_recipe_transfer_not_exact_reproduction",
+  "reference_paper": "Nebiaj et al., Dentistry Journal 2026, 14(1), 60",
+  "source": "GigiKita Roboflow v1; source-declared CC BY 4.0",
+  "manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "source_test_opened": false,
+  "train_images": 5516,
+  "validation_images": 1357,
+  "validation_reused_for_model_selection": true,
+  "patient_independence_verified": false,
+  "negative_labels_clinically_verified": false,
+  "model": "YOLO11m COCO pretrained",
+  "seed": 42,
+  "requested_epochs": 100,
+  "patience": 100,
+  "max_train_hours": 9.0,
+  "completed_epochs": 100,
+  "training_hours": 5.8881,
+  "metrics": [
+    {
+      "model": "yolo26s_seed42",
+      "checkpoint_sha256": "296059d6710fce00674fc93813506a9c29600a8c51e6be2faf84a1c782454893",
+      "eval_imgsz": 640,
+      "metrics/precision(B)": 0.7103669330097643,
+      "metrics/recall(B)": 0.6552354249649293,
+      "metrics/mAP50(B)": 0.6874864407151637,
+      "metrics/mAP50-95(B)": 0.31328324757062387,
+      "fitness": 0.31328324757062387
+    },
+    {
+      "model": "yolo26s_seed42",
+      "checkpoint_sha256": "296059d6710fce00674fc93813506a9c29600a8c51e6be2faf84a1c782454893",
+      "eval_imgsz": 960,
+      "metrics/precision(B)": 0.5470385087367123,
+      "metrics/recall(B)": 0.5837145471180238,
+      "metrics/mAP50(B)": 0.5393556172937131,
+      "metrics/mAP50-95(B)": 0.21291906436674018,
+      "fitness": 0.21291906436674018
+    },
+    {
+      "model": "yolo11m_paper_recipe",
+      "checkpoint_sha256": "f8efbed58703dfbee1dbbb34fba204ba41a900998c4f9e31b8f1e8b71d43eb23",
+      "eval_imgsz": 640,
+      "metrics/precision(B)": 0.5137388214737453,
+      "metrics/recall(B)": 0.515096065873742,
+      "metrics/mAP50(B)": 0.50194332311836,
+      "metrics/mAP50-95(B)": 0.18996957005378426,
+      "fitness": 0.18996957005378426
+    },
+    {
+      "model": "yolo11m_paper_recipe",
+      "checkpoint_sha256": "f8efbed58703dfbee1dbbb34fba204ba41a900998c4f9e31b8f1e8b71d43eb23",
+      "eval_imgsz": 960,
+      "metrics/precision(B)": 0.6348643621084604,
+      "metrics/recall(B)": 0.6477584629460201,
+      "metrics/mAP50(B)": 0.6680715571337268,
+      "metrics/mAP50-95(B)": 0.30648370843686956,
+      "fitness": 0.30648370843686956
+    }
+  ],
+  "baseline_checkpoint_sha256": "296059d6710fce00674fc93813506a9c29600a8c51e6be2faf84a1c782454893",
+  "candidate_checkpoint_sha256": "f8efbed58703dfbee1dbbb34fba204ba41a900998c4f9e31b8f1e8b71d43eb23",
+  "paper_dataset_publicly_available": false
+}

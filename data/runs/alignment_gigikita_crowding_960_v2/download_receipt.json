@@ -1,0 +1,192 @@
+{
+  "run": "16.22 v2 - GigiKita YOLO11s 960px",
+  "kaggle_kernel": "trihuynhviprovcl/ds-crowding-yolo11s-960-resolution-control",
+  "kaggle_kernel_version": 2,
+  "retrieval": "Kaggle CLI kernels output",
+  "staging_file_count": 65,
+  "staging_total_bytes": 1179006176,
+  "selected_artifact_file_count": 30,
+  "source_test_opened": false,
+  "selected_artifacts": [
+    {
+      "path": "best.pt",
+      "bytes": 19241498,
+      "sha256": "a0cec814cd1ba6e6f6828e2934b541765b245b8e25996922adf22b8420365456",
+      "download_source": "crowding_resolution_960_artifacts/best.pt"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 954,
+      "sha256": "863bc88a3368993e9d6ff72beebe8cf48c55a7713cc5b7acc275a2889d39f1da",
+      "download_source": "crowding_resolution_960_artifacts/summary.json"
+    },
+    {
+      "path": "results.csv",
+      "bytes": 4837,
+      "sha256": "c0308ad51fb1d93cccc2abc86e8bc7825e5715f6ac463f895075d470f5bfa497",
+      "download_source": "crowding_resolution_960_artifacts/results.csv"
+    },
+    {
+      "path": "results.png",
+      "bytes": 279443,
+      "sha256": "912dba722f951ba995ed36acbb4da6306909cf13649bb56c17243baae08f5ba5",
+      "download_source": "crowding_resolution_960_artifacts/results.png"
+    },
+    {
+      "path": "confusion_matrix.png",
+      "bytes": 107541,
+      "sha256": "bb22210bb902b211af56d64400e7ebcad2ae2507200708d3a7113ef5a26e8528",
+      "download_source": "crowding_resolution_960_artifacts/confusion_matrix.png"
+    },
+    {
+      "path": "confusion_matrix_normalized.png",
+      "bytes": 102945,
+      "sha256": "094a3248cb7b65077c06588e0e22130f2e11da6be40013dc920deddce9fe1909",
+      "download_source": "crowding_resolution_960_artifacts/confusion_matrix_normalized.png"
+    },
+    {
+      "path": "args.yaml",
+      "bytes": 1633,
+      "sha256": "dd59b1134aad76712ffacd6843b2fb7815bbae6e23d33d468f893004f3319114",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/args.yaml"
+    },
+    {
+      "path": "train_curves/BoxF1_curve.png",
+      "bytes": 105212,
+      "sha256": "522a4fcee6ace3c983d7b0e892173116be1d7b284215bb2961ab793161a21b98",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/BoxF1_curve.png"
+    },
+    {
+      "path": "train_curves/BoxP_curve.png",
+      "bytes": 110012,
+      "sha256": "ae87756562df00962d86386816ea42c45cee119af0b4399d48a8bbf29cc47903",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/BoxP_curve.png"
+    },
+    {
+      "path": "train_curves/BoxPR_curve.png",
+      "bytes": 98493,
+      "sha256": "826257199bc562e7cb74c0079fe7ede34f984f72d3ad2ac5aa0847e73865b5dc",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/BoxPR_curve.png"
+    },
+    {
+      "path": "train_curves/BoxR_curve.png",
+      "bytes": 104267,
+      "sha256": "b7c17fe0480467d74396c70d5b8a9db9ae7609af1be858a3557162c1ba31cc2d",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/BoxR_curve.png"
+    },
+    {
+      "path": "train_diagnostics/val_batch0_labels.jpg",
+      "bytes": 405283,
+      "sha256": "923388815421a31d3b78b7a13aaf2fa24c43511f4df1aacdc0bda5b0f6c896db",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/val_batch0_labels.jpg"
+    },
+    {
+      "path": "train_diagnostics/val_batch0_pred.jpg",
+      "bytes": 397390,
+      "sha256": "79a2c734e6b60ea0bba3415258ca32bdea3d880614842391e7096b6f48634959",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/val_batch0_pred.jpg"
+    },
+    {
+      "path": "train_diagnostics/val_batch1_labels.jpg",
+      "bytes": 428963,
+      "sha256": "5d21804b7926e718097ff6dd2472bc38122f676cd3bf4156bea8d81eb4381dc3",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/val_batch1_labels.jpg"
+    },
+    {
+      "path": "train_diagnostics/val_batch1_pred.jpg",
+      "bytes": 455998,
+      "sha256": "10eabb1c4d7cdd5f03da8112988dd7fa68ffb151029e25cce816c04cd38ca202",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/val_batch1_pred.jpg"
+    },
+    {
+      "path": "train_diagnostics/val_batch2_labels.jpg",
+      "bytes": 382687,
+      "sha256": "2400e7a05680b16ee1af0c77aca26c0c2b2f4ca6fba8766f878a29e0f9cee201",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/val_batch2_labels.jpg"
+    },
+    {
+      "path": "train_diagnostics/val_batch2_pred.jpg",
+      "bytes": 387046,
+      "sha256": "284d63e5d20033c5c62f25a55463fd4a6519b777d082fe152f2f0dba65271051",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/val_batch2_pred.jpg"
+    },
+    {
+      "path": "train_diagnostics/labels.jpg",
+      "bytes": 148833,
+      "sha256": "dfaa770e4157f3a6d07b956205cdeaac655cc77b964a9d5117aaf27fae8bd8b1",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/train/labels.jpg"
+    },
+    {
+      "path": "best_validation/BoxF1_curve.png",
+      "bytes": 105030,
+      "sha256": "6bd4efa6411c71c9e8abb0a9eb265ac514779e09c05098531464b4004c8984a2",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/BoxF1_curve.png"
+    },
+    {
+      "path": "best_validation/BoxP_curve.png",
+      "bytes": 109914,
+      "sha256": "f7dbe869fa6f93e69fb9a472129d266693f05964a877aa12d401391c01f259a6",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/BoxP_curve.png"
+    },
+    {
+      "path": "best_validation/BoxPR_curve.png",
+      "bytes": 97934,
+      "sha256": "1ed4ac744121e46604fed577785d13eed31888482c5629598fdecad4d7c9af58",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/BoxPR_curve.png"
+    },
+    {
+      "path": "best_validation/BoxR_curve.png",
+      "bytes": 104186,
+      "sha256": "7f43d29fa85da56e398286edde0f6511e978bd22d5b4f607ce388bd9d00b146a",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/BoxR_curve.png"
+    },
+    {
+      "path": "best_validation/confusion_matrix.png",
+      "bytes": 107541,
+      "sha256": "bb22210bb902b211af56d64400e7ebcad2ae2507200708d3a7113ef5a26e8528",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/confusion_matrix.png"
+    },
+    {
+      "path": "best_validation/confusion_matrix_normalized.png",
+      "bytes": 102945,
+      "sha256": "094a3248cb7b65077c06588e0e22130f2e11da6be40013dc920deddce9fe1909",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/confusion_matrix_normalized.png"
+    },
+    {
+      "path": "best_validation/val_batch0_labels.jpg",
+      "bytes": 403950,
+      "sha256": "ec6c04e15aca9bb019538ea7c0f68dda71cc95ff9bdd50d96ceb6c6307a75084",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/val_batch0_labels.jpg"
+    },
+    {
+      "path": "best_validation/val_batch0_pred.jpg",
+      "bytes": 396031,
+      "sha256": "9cd180113d17fcce62ae6639e8461ce240d7c2f1a01782abb0837122fff755cc",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/val_batch0_pred.jpg"
+    },
+    {
+      "path": "best_validation/val_batch1_labels.jpg",
+      "bytes": 427690,
+      "sha256": "0d313232221da2d5d6e0326955211dc89eb2af619a8abb1ee020d5edf4dc60a9",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/val_batch1_labels.jpg"
+    },
+    {
+      "path": "best_validation/val_batch1_pred.jpg",
+      "bytes": 454583,
+      "sha256": "add87ccba8e3e009f33bd6aff886310f123dfb2b47ce4c6effbf88fa666950dc",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/val_batch1_pred.jpg"
+    },
+    {
+      "path": "best_validation/val_batch2_labels.jpg",
+      "bytes": 381138,
+      "sha256": "12423b9b2aac92c541b0c31c3ad34c0cfd71f794b65349fcf9c57fe90bd98993",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/val_batch2_labels.jpg"
+    },
+    {
+      "path": "best_validation/val_batch2_pred.jpg",
+      "bytes": 386003,
+      "sha256": "f29cd68147146b22b0c912a2dcd99c07880e86528de498085c01482adf093efa",
+      "download_source": "runs/crowding_yolo11s_960_seed51324/best_validation/val_batch2_pred.jpg"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+[{"stream_name":"stderr","time":8.201151315,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.20119946,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.201204575,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.201207546,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.835777366,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.835809384000001,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.835813998999999,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.83581744,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.807643828,"data":"Note: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":23.560799497,"data":"Creating new Ultralytics Settings v0.0.6 file ✅ \n"}
+,{"stream_name":"stdout","time":23.560823747,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":23.560829176,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.\n"}
+,{"stream_name":"stdout","time":24.102987227,"data":"GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":24.693778539,"data":"Manifest SHA256: 9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036\n"}
+,{"stream_name":"stdout","time":36.767864847,"data":"spacing_v8_p2 {0: 'spacing'} 56d60986abf69f612aa94c78467ca6c07dfce521a09c2905d26f36be8f20f3dd\n"}
+,{"stream_name":"stdout","time":37.3343066,"data":"spacing_y11 {0: 'spacing'} 45d670966044fea446f3a21c2e9addf4b9346611ec7c399b1d390b91dddc880a\n"}
+,{"stream_name":"stdout","time":37.724813111,"data":"spacing_transfer {0: 'spacing'} d141b86e7fcdf72e5417a7f0e56f24e72097097cfc4239f098d914833b0fb4c5\n"}
+,{"stream_name":"stdout","time":37.791374452,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":37.791403067,"data":"index created!\n"}
+,{"stream_name":"stdout","time":37.791408086,"data":"Validation images: 22 boxes: 35\n"}
+,{"stream_name":"stdout","time":45.819754643,"data":"Single model inference seconds: {'spacing_v8_p2': 6.616339220999976, 'spacing_y11': 0.6653682720000234, 'spacing_transfer': 0.7075662850000413}\n"}
+,{"stream_name":"stdout","time":46.022441401,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":46.022482192,"data":"DONE (t=0.00s)\n"}
+,{"stream_name":"stdout","time":46.022487742,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":46.022491946,"data":"index created!\n"}
+,{"stream_name":"stdout","time":46.022496103,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":46.022500252,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":46.022504309,"data":"DONE (t=0.02s).\n"}
+,{"stream_name":"stdout","time":46.02250834,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":46.022512793,"data":"DONE (t=0.01s).\n"}
+,{"stream_name":"stdout","time":46.022516974,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.144\n"}
+,{"stream_name":"stdout","time":46.022522774,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.543\n"}
+,{"stream_name":"stdout","time":46.022558299,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.033\n"}
+,{"stream_name":"stdout","time":46.022563263,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.148\n"}
+,{"stream_name":"stdout","time":46.022567411,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.144\n"}
+,{"stream_name":"stdout","time":46.022571231,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.700\n"}
+,{"stream_name":"stdout","time":46.022574929,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.131\n"}
+,{"stream_name":"stdout","time":46.022578288,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.254\n"}
+,{"stream_name":"stdout","time":46.022581616,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.289\n"}
+,{"stream_name":"stdout","time":46.022584971,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355\n"}
+,{"stream_name":"stdout","time":46.022588304,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.239\n"}
+,{"stream_name":"stdout","time":46.022591568,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.700\n"}
+,{"stream_name":"stdout","time":46.022594946,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":46.02259809,"data":"DONE (t=0.00s)\n"}
+,{"stream_name":"stdout","time":46.022601298,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":46.022604491,"data":"index created!\n"}
+,{"stream_name":"stdout","time":46.022607651,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":46.02261084,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":46.022614035,"data":"DONE (t=0.01s).\n"}
+,{"stream_name":"stdout","time":46.022617148,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":46.022621007,"data":"DONE (t=0.01s).\n"}
+,{"stream_name":"stdout","time":46.022624568,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.149\n"}
+,{"stream_name":"stdout","time":46.022628201,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.406\n"}
+,{"stream_name":"stdout","time":46.022632036,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.096\n"}
+,{"stream_name":"stdout","time":46.02263595,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.207\n"}
+,{"stream_name":"stdout","time":46.022639813,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.120\n"}
+,{"stream_name":"stdout","time":46.022643484,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.700\n"}
+,{"stream_name":"stdout","time":46.022647589,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.137\n"}
+,{"stream_name":"stdout","time":46.022651978,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.251\n"}
+,{"stream_name":"stdout","time":46.022657899,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.266\n"}
+,{"stream_name":"stdout","time":46.022661401,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.355\n"}
+,{"stream_name":"stdout","time":46.022664703,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.204\n"}
+,{"stream_name":"stdout","time":46.022672373,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.700\n"}
+,{"stream_name":"stdout","time":46.022675778,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":46.022678929,"data":"DONE (t=0.00s)\n"}
+,{"stream_name":"stdout","time":46.022682199,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":46.02268616,"data":"index created!\n"}
+,{"stream_name":"stdout","time":46.022689531,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":46.022703464,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":46.022708641,"data":"DONE (t=0.03s).\n"}
+,{"stream_name":"stdout","time":46.022712554,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":46.022716303,"data":"DONE (t=0.01s).\n"}
+,{"stream_name":"stdout","time":46.022720083,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.124\n"}
+,{"stream_name":"stdout","time":46.022723493,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.354\n"}
+,{"stream_name":"stdout","time":46.022726836,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.080\n"}
+,{"stream_name":"stdout","time":46.022730118,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.284\n"}
+,{"stream_name":"stdout","time":46.022733453,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.043\n"}
+,{"stream_name":"stdout","time":46.022736804,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.700\n"}
+,{"stream_name":"stdout","time":46.022740113,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.100\n"}
+,{"stream_name":"stdout","time":46.022743347,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.240\n"}
+,{"stream_name":"stdout","time":46.022746678,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.320\n"}
+,{"stream_name":"stdout","time":46.022749963,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.455\n"}
+,{"stream_name":"stdout","time":46.022753276,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.239\n"}
+,{"stream_name":"stdout","time":46.022756582,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.700\n"}
+,{"stream_name":"stdout","time":46.022762821,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":46.022766006,"data":"DONE (t=0.00s)\n"}
+,{"stream_name":"stdout","time":46.02276912,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":46.022772383,"data":"index created!\n"}
+,{"stream_name":"stdout","time":46.022777122,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":46.022784177,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":46.058984755,"data":"DONE (t=0.02s).\n"}
+,{"stream_name":"stdout","time":46.059010868,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":46.059016046,"data":"DONE (t=0.01s).\n"}
+,{"stream_name":"stdout","time":46.059020129,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.145\n"}
+,{"stream_name":"stdout","time":46.059024644,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.435\n"}
+,{"stream_name":"stdout","time":46.059029108,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.068\n"}
+,{"stream_name":"stdout","time":46.059033468,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.208\n"}
+,{"stream_name":"stdout","time":46.059047658,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.120\n"}
+,{"stream_name":"stdout","time":46.059052236,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.600\n"}
+,{"stream_name":"stdout","time":46.05905624,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.134\n"}
+,{"stream_name":"stdout","time":46.05906017,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.289\n"}
+,{"stream_name":"stdout","time":46.059064137,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.297\n"}
+,{"stream_name":"stdout","time":46.059067898,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.373\n"}
+,{"stream_name":"stdout","time":46.059072234,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.248\n"}
+,{"stream_name":"stdout","time":46.059076832,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.600\n"}
+,{"stream_name":"stdout","time":46.059081029,"data":"{\n"}
+,{"stream_name":"stdout","time":46.059084824,"data":"  \"task\": \"spacing\",\n"}
+,{"stream_name":"stdout","time":46.059089789,"data":"  \"validation_images\": 22,\n"}
+,{"stream_name":"stdout","time":46.059109373,"data":"  \"validation_boxes\": 35,\n"}
+,{"stream_name":"stdout","time":46.059113542,"data":"  \"positive_only\": true,\n"}
+,{"stream_name":"stdout","time":46.05912865,"data":"  \"conf_floor\": 0.01,\n"}
+,{"stream_name":"stdout","time":46.059132313,"data":"  \"iou_wbf\": 0.55,\n"}
+,{"stream_name":"stdout","time":46.059136093,"data":"  \"weights\": {\n"}
+,{"stream_name":"stdout","time":46.05913995,"data":"    \"spacing_v8_p2\": \"56d60986abf69f612aa94c78467ca6c07dfce521a09c2905d26f36be8f20f3dd\",\n"}
+,{"stream_name":"stdout","time":46.059144074,"data":"    \"spacing_y11\": \"45d670966044fea446f3a21c2e9addf4b9346611ec7c399b1d390b91dddc880a\",\n"}
+,{"stream_name":"stdout","time":46.059148245,"data":"    \"spacing_transfer\": \"d141b86e7fcdf72e5417a7f0e56f24e72097097cfc4239f098d914833b0fb4c5\"\n"}
+,{"stream_name":"stdout","time":46.059152358,"data":"  },\n"}
+,{"stream_name":"stdout","time":46.059156161,"data":"  \"results\": {\n"}
+,{"stream_name":"stdout","time":46.059159691,"data":"    \"single_a\": {\n"}
+,{"stream_name":"stdout","time":46.059163243,"data":"      \"map50\": 0.5428811570393502,\n"}
+,{"stream_name":"stdout","time":46.059166653,"data":"      \"map50_95\": 0.14447828797515766,\n"}
+,{"stream_name":"stdout","time":46.059170503,"data":"      \"model_inference_seconds\": 6.616339220999976,\n"}
+,{"stream_name":"stdout","time":46.059174205,"data":"      \"fusion_seconds\": 0.0007432989999642814,\n"}
+,{"stream_name":"stdout","time":46.059177873,"data":"      \"predictions\": 162,\n"}
+,{"stream_name":"stdout","time":46.059181597,"data":"      \"members\": [\n"}
+,{"stream_name":"stdout","time":46.059185365,"data":"        \"spacing_v8_p2\"\n"}
+,{"stream_name":"stdout","time":46.059188951,"data":"      ]\n"}
+,{"stream_name":"stdout","time":46.059192532,"data":"    },\n"}
+,{"stream_name":"stdout","time":46.059196029,"data":"    \"single_b\": {\n"}
+,{"stream_name":"stdout","time":46.059199644,"data":"      \"map50\": 0.40605846298915604,\n"}
+,{"stream_name":"stdout","time":46.0592033,"data":"      \"map50_95\": 0.14902623045309885,\n"}
+,{"stream_name":"stdout","time":46.059207038,"data":"      \"model_inference_seconds\": 0.6653682720000234,\n"}
+,{"stream_name":"stdout","time":46.059215707,"data":"      \"fusion_seconds\": 0.0004939410000019961,\n"}
+,{"stream_name":"stdout","time":46.05921949,"data":"      \"predictions\": 93,\n"}
+,{"stream_name":"stdout","time":46.05922287,"data":"      \"members\": [\n"}
+,{"stream_name":"stdout","time":46.059226198,"data":"        \"spacing_y11\"\n"}
+,{"stream_name":"stdout","time":46.059230039,"data":"      ]\n"}
+,{"stream_name":"stdout","time":46.059233582,"data":"    },\n"}
+,{"stream_name":"stdout","time":46.059237134,"data":"    \"single_c\": {\n"}
+,{"stream_name":"stdout","time":46.059242365,"data":"      \"map50\": 0.35437818457415027,\n"}
+,{"stream_name":"stdout","time":46.059246715,"data":"      \"map50_95\": 0.12401260530912322,\n"}
+,{"stream_name":"stdout","time":46.059250194,"data":"      \"model_inference_seconds\": 0.7075662850000413,\n"}
+,{"stream_name":"stdout","time":46.059253851,"data":"      \"fusion_seconds\": 0.0024240179999992506,\n"}
+,{"stream_name":"stdout","time":46.059257529,"data":"      \"predictions\": 617,\n"}
+,{"stream_name":"stdout","time":46.059261034,"data":"      \"members\": [\n"}
+,{"stream_name":"stdout","time":46.059264496,"data":"        \"spacing_transfer\"\n"}
+,{"stream_name":"stdout","time":46.059268354,"data":"      ]\n"}
+,{"stream_name":"stdout","time":46.059271907,"data":"    },\n"}
+,{"stream_name":"stdout","time":46.059275401,"data":"    \"wbf_diverse_three\": {\n"}
+,{"stream_name":"stdout","time":46.059279122,"data":"      \"map50\": 0.43477906978293307,\n"}
+,{"stream_name":"stdout","time":46.059282972,"data":"      \"map50_95\": 0.14480049181774496,\n"}
+,{"stream_name":"stdout","time":46.059286887,"data":"      \"model_inference_seconds\": 7.98927377800004,\n"}
+,{"stream_name":"stdout","time":46.059290727,"data":"      \"fusion_seconds\": 0.04776574299995673,\n"}
+,{"stream_name":"stdout","time":46.059294672,"data":"      \"predictions\": 393,\n"}
+,{"stream_name":"stdout","time":46.059298449,"data":"      \"members\": [\n"}
+,{"stream_name":"stdout","time":46.059302166,"data":"        \"spacing_v8_p2\",\n"}
+,{"stream_name":"stdout","time":46.059305947,"data":"        \"spacing_y11\",\n"}
+,{"stream_name":"stdout","time":46.059309726,"data":"        \"spacing_transfer\"\n"}
+,{"stream_name":"stdout","time":46.05931342,"data":"      ]\n"}
+,{"stream_name":"stdout","time":46.059317263,"data":"    }\n"}
+,{"stream_name":"stdout","time":46.059320599,"data":"  }\n"}
+,{"stream_name":"stdout","time":46.059323992,"data":"}\n"}
+,{"stream_name":"stderr","time":51.679290905,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":51.679320258,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":51.831794034,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":51.831823052,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":52.581340589,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":52.668501491,"data":"[NbConvertApp] Writing 795529 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":55.192151992,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":55.741848005,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":55.74187499,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":55.742349009,"data":"[NbConvertApp] Writing 334231 bytes to __results__.html\n"}
+]

@@ -1,0 +1,7 @@
+{
+  "arm": "sliced_train",
+  "gpu": "Tesla T4",
+  "epochs_completed": 42,
+  "best_sha256": "5a4e1e5c9c4f8a9a65eccd85723fd42ca69b34f3da5e903d0ba47f83de999b54",
+  "elapsed_seconds": 10668.403704406
+}

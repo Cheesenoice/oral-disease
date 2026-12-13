@@ -1,0 +1,43 @@
+label,group,member,model,boxes
+calculus,15,dental calculus/Heavy/┐░┴⌡└╓└╜/n00000003_000097.jpg,baseline,22
+calculus,15,dental calculus/Heavy/┐░┴⌡└╓└╜/n00000003_000097.jpg,inner_ciou,20
+calculus,46,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000072.jpg,baseline,16
+calculus,46,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000072.jpg,inner_ciou,14
+calculus,59,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000109.jpg,baseline,21
+calculus,59,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000109.jpg,inner_ciou,22
+calculus,63,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000126.jpg,baseline,19
+calculus,63,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000126.jpg,inner_ciou,20
+calculus,74,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000147.jpg,baseline,22
+calculus,74,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000147.jpg,inner_ciou,23
+calculus,75,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000148.jpg,baseline,19
+calculus,75,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000148.jpg,inner_ciou,21
+calculus,103,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000082.jpg,baseline,22
+calculus,103,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000082.jpg,inner_ciou,20
+calculus,110,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000091.jpg,baseline,15
+calculus,110,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000091.jpg,inner_ciou,25
+calculus,110,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000173.jpg,baseline,15
+calculus,110,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000173.jpg,inner_ciou,18
+calculus,112,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000181.jpg,baseline,27
+calculus,112,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000181.jpg,inner_ciou,21
+normal,154,normal/┐░┴⌡╛°└╜/n00000003_000025.jpg,baseline,15
+normal,154,normal/┐░┴⌡╛°└╜/n00000003_000025.jpg,inner_ciou,16
+normal,157,normal/┐░┴⌡╛°└╜/n00000003_000029.jpg,baseline,12
+normal,157,normal/┐░┴⌡╛°└╜/n00000003_000029.jpg,inner_ciou,12
+normal,161,normal/┐░┴⌡╛°└╜/n00000003_000039.jpg,baseline,9
+normal,161,normal/┐░┴⌡╛°└╜/n00000003_000039.jpg,inner_ciou,10
+normal,174,normal/┐░┴⌡╛°└╜/n00000003_000061.jpg,baseline,12
+normal,174,normal/┐░┴⌡╛°└╜/n00000003_000061.jpg,inner_ciou,17
+normal,179,normal/┐░┴⌡╛°└╜/n00000003_000073.jpg,baseline,18
+normal,179,normal/┐░┴⌡╛°└╜/n00000003_000073.jpg,inner_ciou,19
+normal,180,normal/┐░┴⌡╛°└╜/n00000003_000075.jpg,baseline,17
+normal,180,normal/┐░┴⌡╛°└╜/n00000003_000075.jpg,inner_ciou,18
+normal,186,normal/┐░┴⌡╛°└╜/n00000003_000096.jpg,baseline,22
+normal,186,normal/┐░┴⌡╛°└╜/n00000003_000096.jpg,inner_ciou,24
+normal,200,normal/┐░┴⌡╛°└╜/n00000003_000130.jpg,baseline,18
+normal,200,normal/┐░┴⌡╛°└╜/n00000003_000130.jpg,inner_ciou,16
+normal,212,normal/┐░┴⌡╛°└╜/n00000003_000190.jpg,baseline,20
+normal,212,normal/┐░┴⌡╛°└╜/n00000003_000190.jpg,inner_ciou,18
+normal,218,normal/┐░┴⌡╛°└╜/n00000003_000191.jpg,baseline,21
+normal,218,normal/┐░┴⌡╛°└╜/n00000003_000191.jpg,inner_ciou,21
+normal,218,normal/┐░┴⌡╛°└╜/n00000003_000199.jpg,baseline,23
+normal,218,normal/┐░┴⌡╛°└╜/n00000003_000199.jpg,inner_ciou,23

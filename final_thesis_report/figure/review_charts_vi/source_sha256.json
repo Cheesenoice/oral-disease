@@ -1,0 +1,17 @@
+{
+  "data/runs/E1_full_v4/experiments/E1_caries_seed42/results.csv": "c8ae7721b25df5520fd8cdbc7e640413eaaf9732a36956fc41439b3adb477058",
+  "data/runs/gum_binary_v8n_v4/runs/gum_binary_v8n/results.csv": "a3986c5fdfdd3e46c891e1271b740a39b2643b0ea9f363e5c0ed891a91ebadaf",
+  "data/runs/calculus_extra-coco-26_v1/runs/calculus_dual_yolo26s/results.csv": "608ffbaf908639c3bde02da6b63f27ca9e6442ac1b0aeccae98fd6e987333dad",
+  "data/runs/crowding_fipdz_addon_yolo26s_20261121/results.csv": "505cc07bbcecaaa17f8e3d533a199e577c8f5972a26a34e578665db4d09c155a",
+  "spacing_nwd/ciou_nwd_results.csv": "7ee56ea5c183ea951980ffe6e3d80d77673f495347d41e5963d1c594bd5ea079",
+  "data/runs/ROI_09_2_v1/dentalselfie-09-2-imbalance-ablation/full/R2_raw_CBCE/history.csv": "bf6062a9030c2a25463df15215a0fa8f6df84e37e30e2ed78cfaf538f4afd8e1",
+  "data/runs/ROI_09_2_v1/dentalselfie-09-2-imbalance-ablation/full/R2_raw_CBCE/metrics.json": "ca42f70df9272f791edeb58ccb8859b60a837c6be4f371f515b1c70ed955554e",
+  "docs/reports/post09/caries/prediction_events.csv": "5371098064c0e21687d2be55006fdb777304b8dc6d6e563a88ac8a8884ba05a6",
+  "docs/reports/post09/caries/per_image_errors.csv": "0f55253bc78b2bbc13f30f5e1b6e7f208e8adea60440c80280691f5efd2c5149",
+  "docs/reports/post09/caries/summary.json": "e0f24c7ca2d798b5e3a50704f2dc3d70212d8753e00933881521ab0065292da8",
+  "docs/reports/post09/caries/size_recall.csv": "36db7e42ba4f31a51895f18e8ff704b9b499fa66074fe3b15ba63e175b512f66",
+  "spacing_nwd/comparison.json": "12a3272cc4476b197dc50f1aefcfde6bbd41e49841a5d51af10822358dcad725",
+  "data/runs/spacing_context_crop_ablation_20261123/comparison.json": "f6e7cc7e3f3671553da776e50893e6e3302929fea8593f623148d85e77437758",
+  "docs/reports/android/INT8_QDQ_SCREEN_2026-11-25.md": "ae2897bf6e90409b6ddb280f264d3576c22bf4cd186ff0b5dac9b4573b8336b4",
+  "spacing_nwd/ciou_control_results.csv": "c9cbc2a0296fb65327c57b52fadf53b56c345e0cb9fc5f23672c29d9d5fd45cf"
+}

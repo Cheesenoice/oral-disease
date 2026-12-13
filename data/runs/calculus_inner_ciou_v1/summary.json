@@ -1,0 +1,13 @@
+{
+  "model": "inner_ciou",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "7287227cf2e1b44322e68f46a5236e0fbfbb69e7d81604dae08c016d41b91d4f",
+  "metrics": {
+    "metrics/precision(B)": 0.5856882383764247,
+    "metrics/recall(B)": 0.5237457493947291,
+    "metrics/mAP50(B)": 0.5334109377015052,
+    "metrics/mAP50-95(B)": 0.23197558854212397,
+    "fitness": 0.23197558854212397
+  }
+}

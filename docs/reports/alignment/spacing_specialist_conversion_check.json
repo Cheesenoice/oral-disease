@@ -1,0 +1,17 @@
+{
+  "archive_sha256": "32c344cf993b9d4c48d452d78de63359325a2cccfeba6f04bb565c1052ff5f25",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "full_label_sha_check": true,
+  "paired_images_checked_in_zip_directory": true,
+  "counts": {
+    "train": {
+      "images": 15034,
+      "boxes": 8225
+    },
+    "valid": {
+      "images": 477,
+      "boxes": 215
+    }
+  },
+  "source_test_opened": false
+}

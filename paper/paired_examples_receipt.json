@@ -1,0 +1,86 @@
+[
+  {
+    "category": "Hybrid match only",
+    "sample_id": "084a7b0bb03789441e2e23c7",
+    "crop_xyxy": [
+      190,
+      0,
+      311,
+      121
+    ],
+    "reference": [
+      [
+        247.5,
+        3.25,
+        254.5,
+        46.75
+      ]
+    ],
+    "image_sha256": "b542d728e464580ed26f5475e1056c968446fa6e12ad0a4b71d2ea3e2bcf98b2",
+    "label_sha256": "b4857925134b6b194719c4121782ecf0de0a3b818f9914678fd6622ca5168341",
+    "ciou_control": [],
+    "ciou_nwd": [
+      [
+        247.0432586669922,
+        6.802006721496582,
+        254.3869171142578,
+        44.86140823364258,
+        0.591610312461853,
+        0.0
+      ]
+    ]
+  },
+  {
+    "category": "Control match only",
+    "sample_id": "2703cc9474ec70cd1f1b4315",
+    "crop_xyxy": [
+      180,
+      190,
+      255,
+      266
+    ],
+    "reference": [
+      [
+        204.75,
+        215.0,
+        231.25,
+        242.0
+      ]
+    ],
+    "image_sha256": "4ef85d433444d0ad61754a4632ca4edc5d4041ba71ed058e33df662af133e6d7",
+    "label_sha256": "46d880d9eb6b7a42555a441d5c411e82f18b86491fb31e51d8eff767fc928858",
+    "ciou_control": [
+      [
+        202.70761108398438,
+        214.68148803710938,
+        230.02963256835938,
+        238.07553100585938,
+        0.26396897435188293,
+        0.0
+      ]
+    ],
+    "ciou_nwd": []
+  },
+  {
+    "category": "Missed by both",
+    "sample_id": "002079b2cae1227ca4fa2bc1",
+    "crop_xyxy": [
+      174,
+      317,
+      248,
+      391
+    ],
+    "reference": [
+      [
+        208.25,
+        348.25,
+        214.75,
+        360.75
+      ]
+    ],
+    "image_sha256": "595323f34a0a3ad20d01e3259ab23d052b7a5f1b7eeb113ba2704fa421b618a8",
+    "label_sha256": "969eb753b14fa963b25486368f99c39757c0bbfa07ff8754f664b1651e8af59d",
+    "ciou_control": [],
+    "ciou_nwd": []
+  }
+]

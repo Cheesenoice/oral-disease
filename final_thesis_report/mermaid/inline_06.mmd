@@ -1,0 +1,8 @@
+flowchart TD
+    A[Original source] --> B[Prepared parent: max edge 1280]
+    B --> C[Small region crop]
+    C --> D[Resize to 224: old ROI]
+    A --> E[Verified original-coordinate crop]
+    E --> F[Resize to 224: raw-source ROI]
+    D --> G[Matched ResNet18 comparison]
+    F --> G

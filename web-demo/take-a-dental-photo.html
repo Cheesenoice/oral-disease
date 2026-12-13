@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f1">
+  <title>Take a dental photo — DentalSelfie</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f1;
+      --surface: #fffefb;
+      --ink: #19352f;
+      --muted: #62736b;
+      --line: #dce4db;
+      --green: #116154;
+      --deep: #0b4038;
+      --mint: #d8eade;
+      --amber: #e8ae58;
+      --font: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--paper);
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-width: 0; min-height: 100%; overflow-x: clip; }
+    body { min-height: 100dvh; }
+    button { font: inherit; color: inherit; }
+    .phone-screen { width: min(100%, 480px); min-height: 100dvh; margin: 0 auto; padding: env(safe-area-inset-top) 20px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; background: var(--paper); }
+    .topbar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 54px; margin: 0 -8px; }
+    .icon-button { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; }
+    .icon-button svg { width: 21px; height: 21px; }
+    .top-title { text-align: center; font-size: 14px; font-weight: 700; }
+    .viewfinder { position: relative; flex: 1 1 auto; height: calc(100dvh - 170px); min-height: 360px; margin-top: 8px; overflow: hidden; border-radius: 24px; background: #172621; isolation: isolate; }
+    .viewfinder > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+    .viewfinder::after { position: absolute; inset: 0; z-index: -1; content: ""; background: linear-gradient(180deg, #071b1745 0%, transparent 30%, transparent 76%, #071b1740 100%); pointer-events: none; }
+    .camera-state { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px; border: 1px solid #ffffff70; border-radius: 99px; color: white; background: #0b2923a8; font-size: 11px; font-weight: 650; backdrop-filter: blur(8px); }
+    .state-light { width: 6px; height: 6px; border-radius: 50%; background: #a9dfb7; }
+    .switch-camera { position: absolute; top: 10px; right: 10px; border: 1px solid #ffffff55; color: white; background: #0b2923a8; backdrop-filter: blur(8px); }
+    .switch-camera svg { width: 20px; height: 20px; }
+    .mouth-guide { position: absolute; left: 7%; right: 7%; top: 43%; height: 18%; border: 1.5px dashed #ffffffd9; border-radius: 46% / 50%; box-shadow: 0 0 0 999px #071b1724; pointer-events: none; }
+    .guide-corner { position: absolute; width: 19px; height: 19px; border-color: white; border-style: solid; opacity: .9; }
+    .guide-corner.tl { top: -2px; left: 22%; border-width: 2px 0 0 2px; border-radius: 8px 0 0; }
+    .guide-corner.tr { top: -2px; right: 22%; border-width: 2px 2px 0 0; border-radius: 0 8px 0 0; }
+    .guide-corner.bl { bottom: -2px; left: 22%; border-width: 0 0 2px 2px; border-radius: 0 0 0 8px; }
+    .guide-corner.br { bottom: -2px; right: 22%; border-width: 0 2px 2px 0; border-radius: 0 0 8px; }
+    .guide-copy { display: none; }
+    .capture-row { display: grid; grid-template-columns: 1fr 76px 1fr; align-items: center; min-height: 78px; padding-top: 8px; }
+    .capture-side { display: flex; align-items: center; gap: 9px; justify-self: start; min-height: 48px; padding: 0 8px; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 650; }
+    .capture-side:last-child { justify-self: end; }
+    .capture-side svg { width: 22px; height: 22px; }
+    .shutter { width: 68px; height: 68px; display: grid; place-items: center; justify-self: center; border: 3px solid var(--green); border-radius: 50%; background: var(--surface); }
+    .shutter span { width: 52px; height: 52px; border-radius: 50%; background: var(--green); }
+    button:focus-visible { outline: 2px solid #a45722; outline-offset: 3px; }
+    @media (max-width: 360px) {
+      .phone-screen { padding-right: 15px; padding-left: 15px; }
+      .viewfinder { min-height: 320px; height: calc(100dvh - 150px); }
+      .capture-row { grid-template-columns: 1fr 68px 1fr; }
+      .capture-side { gap: 6px; padding-inline: 4px; font-size: 11px; }
+    }
+    @media (max-height: 740px) {
+      .viewfinder { min-height: 280px; height: calc(100dvh - 145px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone-screen">
+    <header class="topbar">
+      <button class="icon-button" aria-label="Go back" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6M9 12h11"/></svg>
+      </button>
+      <div class="top-title">Take a dental photo</div>
+      <button class="icon-button" aria-label="Photo help" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.6 1.3c-.9 1.2-2.2 1.4-2.2 3M12 17h.01"/></svg>
+      </button>
+    </header>
+
+    <section class="viewfinder" aria-label="Camera preview mockup">
+      <img src="./public/media/mouth.webp" alt="Example of teeth framed for a dental photo">
+      <div class="camera-state"><span class="state-light"></span>Rear camera</div>
+      <button class="icon-button switch-camera" aria-label="Switch camera" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.8-2L20 9M4 15l2.7 2a7 7 0 0 0 11.8-2"/></svg>
+      </button>
+      <div class="mouth-guide" aria-hidden="true">
+        <i class="guide-corner tl"></i><i class="guide-corner tr"></i><i class="guide-corner bl"></i><i class="guide-corner br"></i>
+      </div>
+    </section>
+
+    <div class="capture-row">
+      <button class="capture-side" type="button" aria-label="Choose a photo from gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>Gallery</span>
+      </button>
+      <button class="shutter" type="button" aria-label="Take photo"><span></span></button>
+      <span aria-hidden="true"></span>
+    </div>
+  </main>
+</body>
+</html>

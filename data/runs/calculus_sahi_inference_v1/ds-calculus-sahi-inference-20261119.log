@@ -1,0 +1,227 @@
+[{"stream_name":"stderr","time":7.03019888,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.030243013,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.030247419,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.030250096,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.57448472,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.574511012,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.574515702,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.574520099,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":16.049340439,"data":"\u001b[31mERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\r\n"}
+,{"stream_name":"stdout","time":16.049370586,"data":"dopamine-rl 4.1.2 requires gym\u003c=0.25.2, but you have gym 0.26.2 which is incompatible.\u001b[0m\u001b[31m\r\n"}
+,{"stream_name":"stdout","time":16.345711733,"data":"\u001b[0mNote: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":22.486644096,"data":"Creating new Ultralytics Settings v0.0.6 file ✅ \n"}
+,{"stream_name":"stdout","time":22.486671099,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":22.486675691,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.\n"}
+,{"stream_name":"stdout","time":22.846496846,"data":"Manifest: 831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50\n"}
+,{"stream_name":"stdout","time":22.89310379,"data":"Visible GPUs: ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":104.649734405,"data":"train 350\n"}
+,{"stream_name":"stdout","time":104.649765105,"data":"val 239\n"}
+,{"stream_name":"stdout","time":106.193980482,"data":"Verified checkpoint: /kaggle/input/notebooks/trihuynhviprovcl/dentalselfie-calculus-mosaic-half-20261119/runs/calculus_yolo11s_mosaic_half/weights/best.pt cb6bfc182835e011250a5aed8052b0b2abdd5fb2996037e2c5410ff43dcc62c5\n"}
+,{"stream_name":"stdout","time":106.403572906,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":106.403603253,"data":"index created!\n"}
+,{"stream_name":"stdout","time":106.403609678,"data":"Validation images / boxes: 239 1498\n"}
+,{"stream_name":"stdout","time":112.676404325,"data":"full 50 / 239\n"}
+,{"stream_name":"stdout","time":115.345677488,"data":"full 100 / 239\n"}
+,{"stream_name":"stdout","time":117.920965536,"data":"full 150 / 239\n"}
+,{"stream_name":"stderr","time":118.740458474,"data":"\u001b[33;20m2026-11-19 14:58:23,297 - sahi - WARNING - ignoring invalid prediction with bbox: [420.8515625, 0, 485.9577941894531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":118.74049191,"data":"\n"}
+,{"stream_name":"stderr","time":118.740497176,"data":"\u001b[33;20m2026-11-19 14:58:23,297 - sahi - WARNING - ignoring invalid prediction with bbox: [420.8515625, 0, 485.9577941894531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.379324003,"data":"\u001b[33;20m2026-11-19 14:58:24,936 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 43.494651794433594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.379378406,"data":"\n"}
+,{"stream_name":"stderr","time":120.379384265,"data":"\u001b[33;20m2026-11-19 14:58:24,936 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 43.494651794433594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.380628209,"data":"\u001b[33;20m2026-11-19 14:58:24,936 - sahi - WARNING - ignoring invalid prediction with bbox: [561.3118896484375, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.380643059,"data":"\n"}
+,{"stream_name":"stderr","time":120.380647937,"data":"\u001b[33;20m2026-11-19 14:58:24,936 - sahi - WARNING - ignoring invalid prediction with bbox: [561.3118896484375, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.38147605,"data":"\u001b[33;20m2026-11-19 14:58:24,937 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 25.42996597290039, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.381489236,"data":"\n"}
+,{"stream_name":"stderr","time":120.381492708,"data":"\u001b[33;20m2026-11-19 14:58:24,937 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 25.42996597290039, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.79412079,"data":"\u001b[33;20m2026-11-19 14:58:25,350 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 44.68813705444336, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.79417702,"data":"\n"}
+,{"stream_name":"stderr","time":120.794183416,"data":"\u001b[33;20m2026-11-19 14:58:25,350 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 44.68813705444336, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.795041264,"data":"\u001b[33;20m2026-11-19 14:58:25,351 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 28.990694046020508, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.795062991,"data":"\n"}
+,{"stream_name":"stderr","time":120.79506730599999,"data":"\u001b[33;20m2026-11-19 14:58:25,351 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 28.990694046020508, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.795884115,"data":"\u001b[33;20m2026-11-19 14:58:25,352 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 61.84356689453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.795899848,"data":"\n"}
+,{"stream_name":"stderr","time":120.795904626,"data":"\u001b[33;20m2026-11-19 14:58:25,352 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 61.84356689453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.853153015,"data":"\u001b[33;20m2026-11-19 14:58:25,410 - sahi - WARNING - ignoring invalid prediction with bbox: [108.00836944580078, 0, 170.89044189453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.853175523,"data":"\n"}
+,{"stream_name":"stderr","time":120.853180154,"data":"\u001b[33;20m2026-11-19 14:58:25,410 - sahi - WARNING - ignoring invalid prediction with bbox: [108.00836944580078, 0, 170.89044189453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.854036623,"data":"\u001b[33;20m2026-11-19 14:58:25,410 - sahi - WARNING - ignoring invalid prediction with bbox: [566.7437133789062, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.854056516,"data":"\n"}
+,{"stream_name":"stderr","time":120.854061108,"data":"\u001b[33;20m2026-11-19 14:58:25,410 - sahi - WARNING - ignoring invalid prediction with bbox: [566.7437133789062, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.854785732,"data":"\u001b[33;20m2026-11-19 14:58:25,411 - sahi - WARNING - ignoring invalid prediction with bbox: [97.72683715820312, 0, 159.41038513183594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.854797735,"data":"\n"}
+,{"stream_name":"stderr","time":120.854801694,"data":"\u001b[33;20m2026-11-19 14:58:25,411 - sahi - WARNING - ignoring invalid prediction with bbox: [97.72683715820312, 0, 159.41038513183594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.855516476,"data":"\u001b[33;20m2026-11-19 14:58:25,412 - sahi - WARNING - ignoring invalid prediction with bbox: [120.23374938964844, 0, 179.3628692626953, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.855531754,"data":"\n"}
+,{"stream_name":"stderr","time":120.855535793,"data":"\u001b[33;20m2026-11-19 14:58:25,412 - sahi - WARNING - ignoring invalid prediction with bbox: [120.23374938964844, 0, 179.3628692626953, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.856474877,"data":"\u001b[33;20m2026-11-19 14:58:25,414 - sahi - WARNING - ignoring invalid prediction with bbox: [334.5965576171875, 0, 394.2068176269531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":120.85649054,"data":"\n"}
+,{"stream_name":"stderr","time":120.856494508,"data":"\u001b[33;20m2026-11-19 14:58:25,414 - sahi - WARNING - ignoring invalid prediction with bbox: [334.5965576171875, 0, 394.2068176269531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stdout","time":121.484634798,"data":"full 200 / 239\n"}
+,{"stream_name":"stderr","time":122.16224179,"data":"\u001b[33;20m2026-11-19 14:58:26,718 - sahi - WARNING - ignoring invalid prediction with bbox: [127.45649719238281, 0, 183.38235473632812, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.162289539,"data":"\n"}
+,{"stream_name":"stderr","time":122.162294422,"data":"\u001b[33;20m2026-11-19 14:58:26,718 - sahi - WARNING - ignoring invalid prediction with bbox: [127.45649719238281, 0, 183.38235473632812, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.163391025,"data":"\u001b[33;20m2026-11-19 14:58:26,719 - sahi - WARNING - ignoring invalid prediction with bbox: [210.99752807617188, 0, 276.6800537109375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.16341498,"data":"\n"}
+,{"stream_name":"stderr","time":122.163570745,"data":"\u001b[33;20m2026-11-19 14:58:26,719 - sahi - WARNING - ignoring invalid prediction with bbox: [210.99752807617188, 0, 276.6800537109375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.16462818,"data":"\u001b[33;20m2026-11-19 14:58:26,720 - sahi - WARNING - ignoring invalid prediction with bbox: [140.775146484375, 0, 199.7969970703125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.164651262,"data":"\n"}
+,{"stream_name":"stderr","time":122.164656188,"data":"\u001b[33;20m2026-11-19 14:58:26,720 - sahi - WARNING - ignoring invalid prediction with bbox: [140.775146484375, 0, 199.7969970703125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.165563792,"data":"\u001b[33;20m2026-11-19 14:58:26,721 - sahi - WARNING - ignoring invalid prediction with bbox: [112.40933990478516, 0, 170.1004180908203, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.165574862,"data":"\n"}
+,{"stream_name":"stderr","time":122.16557822,"data":"\u001b[33;20m2026-11-19 14:58:26,721 - sahi - WARNING - ignoring invalid prediction with bbox: [112.40933990478516, 0, 170.1004180908203, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.166583107,"data":"\u001b[33;20m2026-11-19 14:58:26,721 - sahi - WARNING - ignoring invalid prediction with bbox: [195.43368530273438, 0, 261.0788879394531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":122.16660698,"data":"\n"}
+,{"stream_name":"stderr","time":122.166609901,"data":"\u001b[33;20m2026-11-19 14:58:26,721 - sahi - WARNING - ignoring invalid prediction with bbox: [195.43368530273438, 0, 261.0788879394531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":124.033879945,"data":"\u001b[33;20m2026-11-19 14:58:28,590 - sahi - WARNING - ignoring invalid prediction with bbox: [303.1683044433594, 0, 351.41156005859375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":124.033916638,"data":"\n"}
+,{"stream_name":"stderr","time":124.033922455,"data":"\u001b[33;20m2026-11-19 14:58:28,590 - sahi - WARNING - ignoring invalid prediction with bbox: [303.1683044433594, 0, 351.41156005859375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":124.034927898,"data":"\u001b[33;20m2026-11-19 14:58:28,591 - sahi - WARNING - ignoring invalid prediction with bbox: [315.90789794921875, 0, 364.0108337402344, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":124.034947743,"data":"\n"}
+,{"stream_name":"stderr","time":124.034952189,"data":"\u001b[33;20m2026-11-19 14:58:28,591 - sahi - WARNING - ignoring invalid prediction with bbox: [315.90789794921875, 0, 364.0108337402344, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":124.035844517,"data":"\u001b[33;20m2026-11-19 14:58:28,592 - sahi - WARNING - ignoring invalid prediction with bbox: [294.66217041015625, 0, 343.1474914550781, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":124.035857808,"data":"\n"}
+,{"stream_name":"stderr","time":124.035861261,"data":"\u001b[33;20m2026-11-19 14:58:28,592 - sahi - WARNING - ignoring invalid prediction with bbox: [294.66217041015625, 0, 343.1474914550781, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stdout","time":124.734440782,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":124.734483003,"data":"DONE (t=0.02s)\n"}
+,{"stream_name":"stdout","time":124.734486915,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":124.734489335,"data":"index created!\n"}
+,{"stream_name":"stdout","time":124.734491636,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":124.734494179,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":126.815781572,"data":"DONE (t=1.92s).\n"}
+,{"stream_name":"stdout","time":126.815843715,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":126.815852852,"data":"DONE (t=0.13s).\n"}
+,{"stream_name":"stdout","time":126.815856755,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.225\n"}
+,{"stream_name":"stdout","time":126.815860378,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.516\n"}
+,{"stream_name":"stdout","time":126.815863858,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.170\n"}
+,{"stream_name":"stdout","time":126.815867329,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.149\n"}
+,{"stream_name":"stdout","time":126.815870699,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.245\n"}
+,{"stream_name":"stdout","time":126.81587411,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.212\n"}
+,{"stream_name":"stdout","time":126.815877634,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.051\n"}
+,{"stream_name":"stdout","time":126.81588605499999,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.255\n"}
+,{"stream_name":"stdout","time":126.815899772,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.436\n"}
+,{"stream_name":"stdout","time":126.81590219,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.368\n"}
+,{"stream_name":"stdout","time":126.815904574,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.461\n"}
+,{"stream_name":"stdout","time":126.815906886,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.396\n"}
+,{"stream_name":"stdout","time":144.112746969,"data":"sliced 50 / 239\n"}
+,{"stream_name":"stdout","time":162.460347505,"data":"sliced 100 / 239\n"}
+,{"stream_name":"stdout","time":180.952271472,"data":"sliced 150 / 239\n"}
+,{"stream_name":"stderr","time":186.756708869,"data":"\u001b[33;20m2026-11-19 14:59:31,311 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 25.011964797973633, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":186.756749205,"data":"\n"}
+,{"stream_name":"stderr","time":186.756755851,"data":"\u001b[33;20m2026-11-19 14:59:31,311 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 25.011964797973633, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":187.086320069,"data":"\u001b[33;20m2026-11-19 14:59:31,643 - sahi - WARNING - ignoring invalid prediction with bbox: [211.6250457763672, 0, 252.59596252441406, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":187.08635184,"data":"\n"}
+,{"stream_name":"stderr","time":187.086358109,"data":"\u001b[33;20m2026-11-19 14:59:31,643 - sahi - WARNING - ignoring invalid prediction with bbox: [211.6250457763672, 0, 252.59596252441406, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":187.087189853,"data":"\u001b[33;20m2026-11-19 14:59:31,643 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 21.772497177124023, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":187.087213085,"data":"\n"}
+,{"stream_name":"stderr","time":187.087219216,"data":"\u001b[33;20m2026-11-19 14:59:31,643 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 21.772497177124023, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":187.184763132,"data":"\u001b[33;20m2026-11-19 14:59:31,741 - sahi - WARNING - ignoring invalid prediction with bbox: [420.8515625, 0, 485.9577941894531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":187.184791992,"data":"\n"}
+,{"stream_name":"stderr","time":187.184802933,"data":"\u001b[33;20m2026-11-19 14:59:31,741 - sahi - WARNING - ignoring invalid prediction with bbox: [420.8515625, 0, 485.9577941894531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":196.031621127,"data":"\u001b[33;20m2026-11-19 14:59:40,587 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 43.494651794433594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":196.031665335,"data":"\n"}
+,{"stream_name":"stderr","time":196.031677147,"data":"\u001b[33;20m2026-11-19 14:59:40,587 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 43.494651794433594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":196.032663314,"data":"\u001b[33;20m2026-11-19 14:59:40,588 - sahi - WARNING - ignoring invalid prediction with bbox: [561.3118896484375, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":196.032680713,"data":"\n"}
+,{"stream_name":"stderr","time":196.032685341,"data":"\u001b[33;20m2026-11-19 14:59:40,588 - sahi - WARNING - ignoring invalid prediction with bbox: [561.3118896484375, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":196.033608932,"data":"\u001b[33;20m2026-11-19 14:59:40,589 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 25.42996597290039, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":196.033620291,"data":"\n"}
+,{"stream_name":"stderr","time":196.033623777,"data":"\u001b[33;20m2026-11-19 14:59:40,589 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 25.42996597290039, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.125728353,"data":"\u001b[33;20m2026-11-19 14:59:43,682 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 44.68813705444336, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.125764223,"data":"\n"}
+,{"stream_name":"stderr","time":199.125769464,"data":"\u001b[33;20m2026-11-19 14:59:43,682 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 44.68813705444336, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.126875749,"data":"\u001b[33;20m2026-11-19 14:59:43,683 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 28.990694046020508, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.126895306,"data":"\n"}
+,{"stream_name":"stderr","time":199.126928283,"data":"\u001b[33;20m2026-11-19 14:59:43,683 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 28.990694046020508, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.12768202,"data":"\u001b[33;20m2026-11-19 14:59:43,683 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 61.84356689453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.127691208,"data":"\n"}
+,{"stream_name":"stderr","time":199.127694987,"data":"\u001b[33;20m2026-11-19 14:59:43,683 - sahi - WARNING - ignoring invalid prediction with bbox: [0, 0, 61.84356689453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.548942005,"data":"\u001b[33;20m2026-11-19 14:59:44,105 - sahi - WARNING - ignoring invalid prediction with bbox: [108.00836944580078, 0, 170.89044189453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.548984469,"data":"\n"}
+,{"stream_name":"stderr","time":199.548990648,"data":"\u001b[33;20m2026-11-19 14:59:44,105 - sahi - WARNING - ignoring invalid prediction with bbox: [108.00836944580078, 0, 170.89044189453125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.550017877,"data":"\u001b[33;20m2026-11-19 14:59:44,106 - sahi - WARNING - ignoring invalid prediction with bbox: [566.7437133789062, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.550039978,"data":"\n"}
+,{"stream_name":"stderr","time":199.550045014,"data":"\u001b[33;20m2026-11-19 14:59:44,106 - sahi - WARNING - ignoring invalid prediction with bbox: [566.7437133789062, 0, 612, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.550970977,"data":"\u001b[33;20m2026-11-19 14:59:44,107 - sahi - WARNING - ignoring invalid prediction with bbox: [97.72683715820312, 0, 159.41038513183594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.550988294,"data":"\n"}
+,{"stream_name":"stderr","time":199.550992248,"data":"\u001b[33;20m2026-11-19 14:59:44,107 - sahi - WARNING - ignoring invalid prediction with bbox: [97.72683715820312, 0, 159.41038513183594, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.551691248,"data":"\u001b[33;20m2026-11-19 14:59:44,107 - sahi - WARNING - ignoring invalid prediction with bbox: [120.23374938964844, 0, 179.3628692626953, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.551702167,"data":"\n"}
+,{"stream_name":"stderr","time":199.551705627,"data":"\u001b[33;20m2026-11-19 14:59:44,107 - sahi - WARNING - ignoring invalid prediction with bbox: [120.23374938964844, 0, 179.3628692626953, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.55252709,"data":"\u001b[33;20m2026-11-19 14:59:44,108 - sahi - WARNING - ignoring invalid prediction with bbox: [334.5965576171875, 0, 394.2068176269531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":199.552548963,"data":"\n"}
+,{"stream_name":"stderr","time":199.552553596,"data":"\u001b[33;20m2026-11-19 14:59:44,108 - sahi - WARNING - ignoring invalid prediction with bbox: [334.5965576171875, 0, 394.2068176269531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stdout","time":202.117348788,"data":"sliced 200 / 239\n"}
+,{"stream_name":"stderr","time":205.939445571,"data":"\u001b[33;20m2026-11-19 14:59:50,496 - sahi - WARNING - ignoring invalid prediction with bbox: [127.45649719238281, 0, 183.38235473632812, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.939479678,"data":"\n"}
+,{"stream_name":"stderr","time":205.939484806,"data":"\u001b[33;20m2026-11-19 14:59:50,496 - sahi - WARNING - ignoring invalid prediction with bbox: [127.45649719238281, 0, 183.38235473632812, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.940269809,"data":"\u001b[33;20m2026-11-19 14:59:50,496 - sahi - WARNING - ignoring invalid prediction with bbox: [210.99752807617188, 0, 276.6800537109375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.940289591,"data":"\n"}
+,{"stream_name":"stderr","time":205.94029361,"data":"\u001b[33;20m2026-11-19 14:59:50,496 - sahi - WARNING - ignoring invalid prediction with bbox: [210.99752807617188, 0, 276.6800537109375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.941240884,"data":"\u001b[33;20m2026-11-19 14:59:50,497 - sahi - WARNING - ignoring invalid prediction with bbox: [140.775146484375, 0, 199.7969970703125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.9412563,"data":"\n"}
+,{"stream_name":"stderr","time":205.941260114,"data":"\u001b[33;20m2026-11-19 14:59:50,497 - sahi - WARNING - ignoring invalid prediction with bbox: [140.775146484375, 0, 199.7969970703125, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.94214544,"data":"\u001b[33;20m2026-11-19 14:59:50,498 - sahi - WARNING - ignoring invalid prediction with bbox: [112.40933990478516, 0, 170.1004180908203, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.942157831,"data":"\n"}
+,{"stream_name":"stderr","time":205.94216134,"data":"\u001b[33;20m2026-11-19 14:59:50,498 - sahi - WARNING - ignoring invalid prediction with bbox: [112.40933990478516, 0, 170.1004180908203, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.943080368,"data":"\u001b[33;20m2026-11-19 14:59:50,499 - sahi - WARNING - ignoring invalid prediction with bbox: [195.43368530273438, 0, 261.0788879394531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":205.943091639,"data":"\n"}
+,{"stream_name":"stderr","time":205.94309503,"data":"\u001b[33;20m2026-11-19 14:59:50,499 - sahi - WARNING - ignoring invalid prediction with bbox: [195.43368530273438, 0, 261.0788879394531, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":213.47249533,"data":"\u001b[33;20m2026-11-19 14:59:58,012 - sahi - WARNING - ignoring invalid prediction with bbox: [1.080702304840088, 0, 31.219350814819336, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":213.472531841,"data":"\n"}
+,{"stream_name":"stderr","time":213.472536249,"data":"\u001b[33;20m2026-11-19 14:59:58,012 - sahi - WARNING - ignoring invalid prediction with bbox: [1.080702304840088, 0, 31.219350814819336, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":217.87310662,"data":"\u001b[33;20m2026-11-19 15:00:02,429 - sahi - WARNING - ignoring invalid prediction with bbox: [303.1683044433594, 0, 351.41156005859375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":217.873553773,"data":"\n"}
+,{"stream_name":"stderr","time":217.87356002,"data":"\u001b[33;20m2026-11-19 15:00:02,429 - sahi - WARNING - ignoring invalid prediction with bbox: [303.1683044433594, 0, 351.41156005859375, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":217.874178821,"data":"\u001b[33;20m2026-11-19 15:00:02,430 - sahi - WARNING - ignoring invalid prediction with bbox: [315.90789794921875, 0, 364.0108337402344, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":217.874196599,"data":"\n"}
+,{"stream_name":"stderr","time":217.874200953,"data":"\u001b[33;20m2026-11-19 15:00:02,430 - sahi - WARNING - ignoring invalid prediction with bbox: [315.90789794921875, 0, 364.0108337402344, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":217.875116382,"data":"\u001b[33;20m2026-11-19 15:00:02,431 - sahi - WARNING - ignoring invalid prediction with bbox: [294.66217041015625, 0, 343.1474914550781, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stderr","time":217.875140822,"data":"\n"}
+,{"stream_name":"stderr","time":217.875144666,"data":"\u001b[33;20m2026-11-19 15:00:02,431 - sahi - WARNING - ignoring invalid prediction with bbox: [294.66217041015625, 0, 343.1474914550781, 0] (ultralytics.py:242)\u001b[0m\n"}
+,{"stream_name":"stdout","time":221.141797536,"data":"Loading and preparing results...\n"}
+,{"stream_name":"stdout","time":221.357051826,"data":"DONE (t=0.22s)\n"}
+,{"stream_name":"stdout","time":221.357084608,"data":"creating index...\n"}
+,{"stream_name":"stdout","time":221.357089166,"data":"index created!\n"}
+,{"stream_name":"stdout","time":221.357092882,"data":"Running per image evaluation...\n"}
+,{"stream_name":"stdout","time":221.357096648,"data":"Evaluate annotation type *bbox*\n"}
+,{"stream_name":"stdout","time":224.02836567,"data":"DONE (t=2.44s).\n"}
+,{"stream_name":"stdout","time":224.028399068,"data":"Accumulating evaluation results...\n"}
+,{"stream_name":"stdout","time":224.028404369,"data":"DONE (t=0.17s).\n"}
+,{"stream_name":"stdout","time":224.028408762,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.201\n"}
+,{"stream_name":"stdout","time":224.028412862,"data":" Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.473\n"}
+,{"stream_name":"stdout","time":224.028417647,"data":" Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.152\n"}
+,{"stream_name":"stdout","time":224.028422484,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.150\n"}
+,{"stream_name":"stdout","time":224.028431692,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.227\n"}
+,{"stream_name":"stdout","time":224.028436475,"data":" Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.161\n"}
+,{"stream_name":"stdout","time":224.028440464,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.047\n"}
+,{"stream_name":"stdout","time":224.02844561,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.243\n"}
+,{"stream_name":"stdout","time":224.028450768,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.409\n"}
+,{"stream_name":"stdout","time":224.02845467,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.381\n"}
+,{"stream_name":"stdout","time":224.028459425,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.431\n"}
+,{"stream_name":"stdout","time":224.028481059,"data":" Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.352\n"}
+,{"stream_name":"stdout","time":224.043051916,"data":"{\n"}
+,{"stream_name":"stdout","time":224.043078559,"data":"  \"full\": {\n"}
+,{"stream_name":"stdout","time":224.043083784,"data":"    \"map50_95\": 0.22502287969941895,\n"}
+,{"stream_name":"stdout","time":224.043088129,"data":"    \"map50\": 0.5163286571423772,\n"}
+,{"stream_name":"stdout","time":224.043092133,"data":"    \"seconds\": 18.075884125000016,\n"}
+,{"stream_name":"stdout","time":224.043096224,"data":"    \"predictions\": 20101\n"}
+,{"stream_name":"stdout","time":224.043100481,"data":"  },\n"}
+,{"stream_name":"stdout","time":224.043104284,"data":"  \"sliced\": {\n"}
+,{"stream_name":"stdout","time":224.043108249,"data":"    \"map50_95\": 0.20144541206817423,\n"}
+,{"stream_name":"stdout","time":224.043112229,"data":"    \"map50\": 0.4725667472709397,\n"}
+,{"stream_name":"stdout","time":224.043116253,"data":"    \"seconds\": 94.037078017,\n"}
+,{"stream_name":"stdout","time":224.043120225,"data":"    \"predictions\": 29031\n"}
+,{"stream_name":"stdout","time":224.043126048,"data":"  }\n"}
+,{"stream_name":"stdout","time":224.043134324,"data":"}\n"}
+,{"stream_name":"stderr","time":229.472750906,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":229.472794057,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":229.613431097,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":229.61345598,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":230.371065472,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":230.465766806,"data":"[NbConvertApp] Writing 607124 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":233.039202974,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":233.77464723,"data":"[NbConvertApp] Writing 1480081 bytes to __results__.html\n"}
+]

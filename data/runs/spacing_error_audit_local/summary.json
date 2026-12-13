@@ -1,0 +1,14 @@
+{
+  "at_least_15":{
+    "boxes":78,
+    "missed":0.2051282051,
+    "near_miss":0.0384615385,
+    "localized":0.7564102564
+  },
+  "under_15":{
+    "boxes":137,
+    "missed":0.2189781022,
+    "near_miss":0.0875912409,
+    "localized":0.6934306569
+  }
+}

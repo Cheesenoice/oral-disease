@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-11-22T20:27:02Z",
+  "method": "exact byte-level SHA-256 comparison only",
+  "iop_scope": "200 locally available IOP-Compass center images from the earlier exploratory review sample; not the full source cohort",
+  "project_validation_scope": "all rows marked valid in the frozen visible-alignment manifest",
+  "iop_images": 200,
+  "project_validation_images": 477,
+  "project_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "exact_cross_source_matches": 0,
+  "matches": [],
+  "source_partition_note": "The IOP sample is known to mix source partitions; this result does not establish source-train membership.",
+  "limitations": [
+    "Does not detect resized/re-encoded or geometrically transformed duplicates.",
+    "Not a patient-independence check.",
+    "Does not cover the remaining IOP images."
+  ]
+}

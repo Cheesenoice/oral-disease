@@ -1,0 +1,22 @@
+{
+  "source_archive_sha256": "091923e87bbcd4aa5cd1eb93aa6ab0ee72ff3b522eb451c603ebb04d95abba98",
+  "addon_manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "base_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "source_valid_images": 22,
+  "source_valid_groups": 14,
+  "source_valid_boxes": 35,
+  "source_train_images": 119,
+  "source_train_groups": 57,
+  "base_train_valid_images_screened": 15511,
+  "source_train_images_screened": 119,
+  "minimum_flip_aware_phash_distance": 14,
+  "pairs_le_5": 0,
+  "source_test_opened": false,
+  "patient_independence_verified": false,
+  "limitations": [
+    "Source validation contains only positive images; it cannot measure image-level specificity.",
+    "pHash screening is not proof of patient independence or absence of all near-duplicates.",
+    "Source labels have not been clinically adjudicated.",
+    "Do not pool this positive-only cohort with the locked primary validation mAP."
+  ]
+}

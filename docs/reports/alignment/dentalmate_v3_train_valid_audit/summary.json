@@ -1,0 +1,108 @@
+{
+  "dataset": "DentalMate v3",
+  "source_url": "https://universe.roboflow.com/dentalmate6v/dentalmate-dataset/dataset/3",
+  "source_license": "CC BY 4.0",
+  "archive_sha256": "f43277174a60be6b8bc578c6c5d31a09fe4860997f62b529f6cd7bc2063f8344",
+  "archive_bytes": 133254530,
+  "source_test_opened": false,
+  "classes": [
+    "caries",
+    "fractured-teeth",
+    "gingivitis",
+    "misaligned-teeth",
+    "multiple-tooth-loss",
+    "single-teeth-loss",
+    "spaced-teeth"
+  ],
+  "splits": {
+    "train": {
+      "images": 2427,
+      "labels": 2427,
+      "positive_images": 309,
+      "empty_label_files": 2118,
+      "boxes": 1074,
+      "missing_label_files": 0,
+      "orphan_label_files": 0
+    },
+    "valid": {
+      "images": 699,
+      "labels": 699,
+      "positive_images": 90,
+      "empty_label_files": 609,
+      "boxes": 317,
+      "missing_label_files": 0,
+      "orphan_label_files": 0
+    }
+  },
+  "class_counts": [
+    {
+      "class_id": 0,
+      "class_name": "caries",
+      "train_boxes": 762,
+      "train_positive_images": 235,
+      "valid_boxes": 231,
+      "valid_positive_images": 68
+    },
+    {
+      "class_id": 1,
+      "class_name": "fractured-teeth",
+      "train_boxes": 1,
+      "train_positive_images": 1,
+      "valid_boxes": 0,
+      "valid_positive_images": 0
+    },
+    {
+      "class_id": 2,
+      "class_name": "gingivitis",
+      "train_boxes": 257,
+      "train_positive_images": 90,
+      "valid_boxes": 78,
+      "valid_positive_images": 26
+    },
+    {
+      "class_id": 3,
+      "class_name": "misaligned-teeth",
+      "train_boxes": 12,
+      "train_positive_images": 10,
+      "valid_boxes": 2,
+      "valid_positive_images": 2
+    },
+    {
+      "class_id": 4,
+      "class_name": "multiple-tooth-loss",
+      "train_boxes": 14,
+      "train_positive_images": 12,
+      "valid_boxes": 3,
+      "valid_positive_images": 2
+    },
+    {
+      "class_id": 5,
+      "class_name": "single-teeth-loss",
+      "train_boxes": 19,
+      "train_positive_images": 16,
+      "valid_boxes": 3,
+      "valid_positive_images": 3
+    },
+    {
+      "class_id": 6,
+      "class_name": "spaced-teeth",
+      "train_boxes": 9,
+      "train_positive_images": 8,
+      "valid_boxes": 0,
+      "valid_positive_images": 0
+    }
+  ],
+  "exact_duplicate_summary_train_valid_only": {
+    "train_repeated_hash_groups": 0,
+    "valid_repeated_hash_groups": 0,
+    "train_valid_shared_exact_hashes": 0
+  },
+  "invalid_label_rows": 0,
+  "spaced_teeth_class_id": 6,
+  "spaced_teeth_train_boxes": 9,
+  "spaced_teeth_train_positive_images": 8,
+  "spaced_teeth_valid_boxes": 0,
+  "spaced_teeth_valid_positive_images": 0,
+  "manifest_path": "data\\manifests\\dentalmate_v3_train_valid_manifest.csv",
+  "decision": "Reject as a standalone spacing experiment: only 9 spaced-teeth boxes in 8 train images and zero in source validation; label scope differs from project gap_or_spacing."
+}

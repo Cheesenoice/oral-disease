@@ -1,0 +1,22 @@
+"""Create spacing transfer experiments with explicit detection-head handling."""
+from pathlib import Path
+import json,nbformat
+root=Path.cwd();base=nbformat.read(root/'notebooks/alignment/16_27_teeth_gap_yolo11s_baseline.ipynb',4)
+sha='d238b1fa2496648c08e4aae42dce655df7087d55d1c4795fd3f51aaa130720a1'
+for number,variant in [('16_29','features'),('16_30','mapped_head')]:
+ n=nbformat.from_dict(base)
+ n.cells[0].source=f'''# {number.replace('_','.')} - Spacing transfer: {variant}\n\nCompare same-source grouped spacing validation with notebook 16.27. Initialize from a detector trained on broad gap_or_spacing and malposition_present labels, then train on source spacing labels. The source and target definitions are related, not identical. Exact and flip-aware pHash screening found no cross-source overlap with the 22 target validation images across 15,034 source train and 477 source validation views; this can miss cropped or transformed duplicates, and patient independence is unknown. The target is positive-only, with 14 validation visual groups. Source test remains excluded.'''
+ n.cells[7].source='## 4. Initialize target detector from a broad dental-alignment task\nBoth variants reuse the feature extractor. The features variant starts with a fresh detection head; mapped_head also transfers compatible detection tensors and maps the source gap_or_spacing class output to the single target class. This is an experimental assumption, not label equivalence.'
+ source=n.cells[8].source
+ old="model=YOLO('yolo11s.pt')"
+ init=f'''import yaml, ultralytics\nsource_file=[p for p in Path('/kaggle/input').rglob('visible_alignment_yolo11s_best.pt') if hashlib.sha256(p.read_bytes()).hexdigest()=='{sha}']\nassert len(source_file)==1, source_file\nsource_model=YOLO(str(source_file[0])); assert source_model.names[0]=='gap_or_spacing'\nmodel_yaml=Path(ultralytics.__file__).parent/'cfg/models/11/yolo11.yaml'\nconfig=yaml.safe_load(model_yaml.read_text()); config['nc']=1; config['scale']='s'\ntarget_yaml=Path('/tmp/yolo11s_gap.yaml');target_yaml.write_text(yaml.safe_dump(config))\nmodel=YOLO(str(target_yaml)); source_state=source_model.model.state_dict(); target_state=model.model.state_dict()\nvariant='{variant}'\ntransferred={{}}\nfor key,value in source_state.items():\n    if key not in target_state: continue\n    if variant=='features' and key.startswith('model.23.'): continue\n    if value.shape==target_state[key].shape: transferred[key]=value\n    elif variant=='mapped_head' and key.startswith('model.23.cv3.') and (key.endswith('.2.weight') or key.endswith('.2.bias')) and value.shape[0]==2 and target_state[key].shape[0]==1 and value.shape[1:]==target_state[key].shape[1:]:\n        transferred[key]=value[0:1].clone()\nresult_load=model.model.load_state_dict(transferred,strict=False)\nassert any(k.startswith('model.0.') for k in transferred)\nif variant=='features': assert not any(k.startswith('model.23.') for k in transferred)\nelse: assert sum(k.startswith('model.23.cv3.') and (k.endswith('.2.weight') or k.endswith('.2.bias')) for k in transferred)==6\nprint('Transferred tensors:',len(transferred),'mode:',variant)\ninitial=Path('/tmp/transferred_gap_init.pt');model.save(str(initial));model=YOLO(str(initial))'''
+ assert old in source
+ n.cells[8].source=source.replace(old,init).replace("name='teeth_gap_yolo11s'",f"name='teeth_gap_{variant}'")
+ n.cells[10].source=n.cells[10].source.replace('runs/teeth_gap_yolo11s',f'runs/teeth_gap_{variant}').replace("model='yolo11s'",f"model='yolo11s-{variant}'")
+ name=f'{number}_teeth_gap_transfer_{variant}.ipynb'; stage=root/f'.venv/work/kaggle/teeth_gap_transfer_{variant}';stage.mkdir(parents=True,exist_ok=True)
+ nbformat.validate(n)
+ for c in n.cells:
+  if c.cell_type=='code' and not c.source.startswith('%'): compile(c.source,'notebook','exec')
+ nbformat.write(n,root/'notebooks/alignment'/name);nbformat.write(n,stage/name)
+ meta={'id':f'trihuynhviprovcl/ds-spacing-transfer-{variant.replace("_","-")}','title':f'DS Spacing Transfer {variant.replace("_"," ").title()}','code_file':name,'language':'python','kernel_type':'notebook','is_private':False,'enable_gpu':True,'enable_internet':True,'machine_shape':'NvidiaTeslaT4','dataset_sources':['trihuynhviprovcl/dentalselfie-teeth-gap-20261119/1','trihuynhviprovcl/ds-visible-alignment-yolo11s-weights/2'],'competition_sources':[],'kernel_sources':[]}
+ (stage/'kernel-metadata.json').write_text(json.dumps(meta,indent=2),encoding='utf-8');print(name)

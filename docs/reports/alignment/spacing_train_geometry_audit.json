@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "split": "train",
+  "counts": {
+    "images": 15034,
+    "positive_images": 4783,
+    "boxes": 8225,
+    "duplicates": 0,
+    "width_lt_8px": 1125,
+    "width_lt_15px": 4305,
+    "touch_border": 63,
+    "invalid_geometry": 0
+  }
+}
+    "touch_border": 63,
+    "invalid_geometry": 0
+  }
+}

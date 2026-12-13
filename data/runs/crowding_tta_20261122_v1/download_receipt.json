@@ -1,0 +1,30 @@
+{
+  "run": "crowding_tta_20261122_v1",
+  "kernel": "trihuynhviprovcl/ds-crowding-tta-fixed-20261122",
+  "manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "checkpoint_sha256": "dadb715fa337c87093814733c5dd324e75306aeb52428c9536eec24460552753",
+  "validation": {
+    "images": 1357,
+    "positive_images": 571,
+    "boxes": 1093
+  },
+  "source_test_opened": false,
+  "collected_utc": "2026-11-22T07:28:18.142152+00:00",
+  "artifacts": [
+    {
+      "path": "summary.json",
+      "size_bytes": 1258,
+      "sha256": "0f1a0c42659c1a83a7c8b4b666ff9cc94a4ee7ed8723093f83aee9273913d130"
+    },
+    {
+      "path": "native_predictions.json",
+      "size_bytes": 4824925,
+      "sha256": "a8ee57a677649b3b69ac4f6bfeb6b91b32300a92e27d2891be43d0ce110153f8"
+    },
+    {
+      "path": "tta_predictions.json",
+      "size_bytes": 9513743,
+      "sha256": "c6dbdb4b81acc11b084ddc98a97a268bda26b882c0987c8df33a07563dee4a5a"
+    }
+  ]
+}

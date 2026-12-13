@@ -1,0 +1,17 @@
+{
+  "model": "yolov8s-p2-calculus-crops",
+  "manifest_sha256": "4978269cc3b4d2ac98b874d79a7ea12b77a3bada795ba6df3d548d9cda00d7f4",
+  "completed_epochs": 49,
+  "best_sha256": "12b14ec5d173436357060ab49d96b888441c3ff5e547d631050b2204b6d13b80",
+  "metrics": {
+    "metrics/precision(B)": 0.7732745686967449,
+    "metrics/recall(B)": 0.5371206385956326,
+    "metrics/mAP50(B)": 0.6302367613743194,
+    "metrics/mAP50-95(B)": 0.2117413618863599,
+    "fitness": 0.2117413618863599
+  },
+  "positive_only": true,
+  "validation_images": 127,
+  "validation_boxes": 127,
+  "validation_groups": 12
+}

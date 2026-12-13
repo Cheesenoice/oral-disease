@@ -1,0 +1,29 @@
+{
+  "experiment": "crowding_fipdz_addon_final_dual_validation",
+  "checkpoint_sha256": "dadb715fa337c87093814733c5dd324e75306aeb52428c9536eec24460552753",
+  "base_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "quality_selection_sha256": "4b722db70ca898369a175564d9936af31bfad37e09e6623468fa8ae6bc99613e",
+  "source_test_used": false,
+  "patient_independence_verified": false,
+  "negative_labels_clinically_verified": false,
+  "kaggle_full_primary": {
+    "precision": 0.6845930730146765,
+    "recall": 0.6587374199451053,
+    "mAP50": 0.6976437242646572,
+    "mAP50_95": 0.32761327096568726
+  },
+  "local_full_primary": {
+    "images": 1357,
+    "precision": 0.6845931074146544,
+    "recall": 0.6587374199451053,
+    "mAP50": 0.6976437242646572,
+    "mAP50_95": 0.32761326122509377
+  },
+  "local_quality_secondary": {
+    "images": 765,
+    "precision": 0.6580531378052105,
+    "recall": 0.679632530463039,
+    "mAP50": 0.6845494462384891,
+    "mAP50_95": 0.33823545120760384
+  }
+}

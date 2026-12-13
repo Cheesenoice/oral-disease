@@ -1,0 +1,169 @@
+\documentclass[a4paper]{svproc}
+\usepackage{graphicx,amsmath,url,float}
+\special{papersize=210mm,297mm}
+\def\UrlFont{\rmfamily}
+\begin{document}
+\mainmatter
+\title{Evaluating Scale-Calibrated Box Regression for Dental Spacing Detection in Intraoral Photographs}
+\titlerunning{Box Regression for Dental Spacing Detection}
+\author{Anonymous submission}
+\authorrunning{Anonymous submission}
+\institute{}
+\maketitle
+\raggedbottom
+\begin{abstract}
+Visible interdental gaps can occupy only a few pixels in photographs submitted for visual review. This makes the choice of box regression loss relevant even when the detector architecture is fixed. We evaluate a one-class detector using a matched comparison of complete intersection over union and a hybrid objective that adds normalized Wasserstein distance. We calibrate its distance scale using training annotations and retain the same initialization, assignment, augmentations and validation images. On a development cohort of 477 photographs containing 215 annotated gaps, the hybrid increased average precision at an intersection-over-union threshold of 0.50 from 57.09\% to 60.68\%. Recall at the evaluator-selected operating point increased from 53.02\% to 59.53\%. At the last epoch shared by both training histories, the hybrid retained an average precision advantage but had lower recall. Adding external context crops raised average precision to 62.29\% while exceeding the allowed recall decline. We present the data geometry, matched predictions and selection rule to support comparable dental localization studies. The findings describe a single seed and a reused development cohort.
+\keywords{Dental spacing, intraoral photography, object detection, box regression, normalized Wasserstein distance}
+\end{abstract}
+
+\section{Introduction}
+A four-pixel horizontal error gives an intersection over union (IoU) of $12/20=0.60$ for two equal boxes 16 pixels wide, and $4/12=0.33$ for boxes eight pixels wide. The same error therefore changes a match into a miss at IoU 0.50. The median annotated dental gap on our validation set is about 16 pixels wide at model input scale.
+
+\paragraph{What is a spacing target?} Nebiaj et al. reported 91.0\% AP50 for spacing on standardized clinical photographs. Their spacing box included the gap and its two neighboring teeth, and midline diastema was a separate class \cite{nebiaj}. OMNI annotates malocclusion across photographic views \cite{omni}. while Zhang et al. segment open gingival embrasures using pixel-level masks and evaluate on a separate clinical centre \cite{zhang}. Our target is a source-annotated visible gap anywhere in the photographed dentition. The box marks a location for inspection. Differences in annotation extent and units preclude a direct comparison with these clinical results.
+
+\paragraph{Why change the loss?} Generalized IoU accounts for disjoint boxes \cite{giou}, and complete IoU (CIoU) adds center and shape penalties \cite{ciou}. Normalized Wasserstein distance (NWD) was introduced for tiny-object localization and later combined with ranking-based assignment \cite{xu}. Other approaches stabilize gradients for small objects \cite{sun}. Chen et al. already used a 50:50 CIoU--NWD loss with a training-derived scale for UAV detection \cite{chen}. Our question concerns that loss under dental annotation geometry. We compare it with native CIoU while holding the backbone, initialization, assignment and full-image evaluator fixed. A second comparison asks whether extra training crops meet a stated recall allowance. Matched image examples expose errors that neither aggregate score describes \cite{tuanKnee,tuanSentiment,tuanSignals}.
+
+\section{Data and Evaluation Design}
+\subsection{Source, annotation unit and development splits}
+We derived our alignment subset from the Dental v1 export \cite{dental}. The source export includes photographs with different views, mouth sizes and framing, including photographs embedded in larger panels. The source label \texttt{gap\_or\_spacing} covers visible spaces beyond the dental midline. Each reference is an axis-aligned box stored as normalized center coordinates, width and height. The preparation retained source gap boxes and ignored the auxiliary malposition class for this one-class detector. An image without a gap annotation is an image with no recorded target. Label completeness and patient identity could not be verified.
+
+The exported images measured $512\times512$ pixels. The prepared manifest records identifiers and hashes for each image and label. The original training split had 15,034 photographs in 3,818 filename-derived groups. Four train frames linked to validation overlap were removed. The primary validation retained all 477 images, including 150 with at least one annotated gap and 327 with no recorded gap. Table~\ref{tab:data} identifies the effective training set and the separate extension. A nested sensitivity view omits the four corresponding validation frames. Neither view establishes independence at the patient level. The original held-out source test was not accessed.
+
+\begin{table}[!htbp]\centering
+\caption{Image and gap-box counts. The screened set is the common training input for the loss comparison.}\label{tab:data}
+\setlength{\tabcolsep}{7pt}\normalsize
+\begin{tabular}{lrr}\hline
+Partition & Images & Gap boxes\\\hline
+Original project training & 15,034 & 8,225\\
+Overlap-screened training & 15,030 & 8,223\\
+Additional external training crops & 536 & 662\\
+Training with additional crops & 15,566 & 8,885\\
+Primary development validation & 477 & 215\\\hline
+\end{tabular}\end{table}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.88\linewidth]{figures/widths.pdf}
+\caption{Empirical cumulative distributions of annotated box widths before the four training exclusions. Dots mark the medians. Each box contributes one observation.}\label{fig:width}
+\end{figure}
+Figure~\ref{fig:width} describes how much horizontal detail the detector receives. Median box width occupies 2.73\% of the image in the original training split and 2.44\% in validation. At 640 pixels these correspond to about 17.5 and 15.6 pixels. The median validation box area is 0.064\% of image area. These statistics motivate a scale-sensitive objective. Establishing which widths benefit most would require size-stratified prediction metrics.
+
+\subsection{Overall detector and initialization}
+The system takes a full RGB image at a nominal input size of 640 pixels. A YOLO26s backbone \cite{yolo} extracts visual features, feature-fusion layers combine spatial scales, and the detection head predicts box coordinates and gap scores (Fig.~\ref{fig:model}). At inference the detector filters candidate boxes by score and supplies image coordinates for inspection. The annotated reference and loss are required only during training.
+
+
+Both loss arms start from the same COCO-pretrained detector \cite{coco} with 468 shape-compatible tensors transferred from a segmentation model trained on IOP-Compass masks of the upper central incisors (FDI 11 and 21). IOP-Compass supplies tooth-instance annotations from the Bite2Text collection and credits the associated Bits2Bites resource \cite{iop,bite,bits}. Only the two tooth masks provided anatomy supervision here. Transfer covers at least 90\% of pre-head tensor elements and excludes the mask head. This initialization is shared across arms.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.98\linewidth]{figures/detector.pdf}
+\caption{Shared inference path (top) and training inputs (bottom). The loss intervention affects regression during training. Anatomy transfer initializes feature extraction before either arm trains.}\label{fig:model}
+\end{figure}
+
+\section{Box Regression and Experimental Protocol}
+\subsection{Geometry and loss}
+Let $B=(x,y,w,h)$ give the center, width and height of a prediction in input pixels. A superscript $*$ denotes the corresponding coordinates of its assigned reference box $B^*$. For sets of image points enclosed by the boxes, $u=|B\cap B^*|/|B\cup B^*|$. The native complete IoU penalty \cite{ciou} combines overlap, distance between centers and disagreement in aspect ratio:
+\begin{align}
+\ell_{\rm CIoU} &= 1-u + \frac{(x-x^*)^2+(y-y^*)^2}{c^2}+\alpha v,\label{eq:ciou}\\
+v &= \frac{4}{\pi^2}\left(\arctan\frac{w^*}{h^*}-\arctan\frac{w}{h}\right)^2,\quad
+\alpha = \frac{v}{1-u+v}.\nonumber
+\end{align}
+Here $c$ is the diagonal of the smallest enclosing box. Equation~(\ref{eq:ciou}) gives the conventional form with numerical stabilizers omitted. A higher center displacement increases the penalty even when the boxes do not intersect. The aspect term penalizes disagreement between long, narrow boxes and more compact predictions.
+
+Representing an axis-aligned box by a Gaussian with center $(x,y)$ and standard deviations $(w/2,h/2)$ yields the following stabilized distance in the implementation:
+\begin{equation}
+D(B,B^*)=\sqrt{(x-x^*)^2+(y-y^*)^2+
+\tfrac14\big[(w-w^*)^2+(h-h^*)^2\big]+\varepsilon}.
+\label{eq:distance}\end{equation}
+The constant $\varepsilon=10^{-9}$ in squared pixel units stabilizes the square root. For the screened training boxes $j\in\mathcal{T}$ at 640-pixel scale, we define
+\begin{equation}
+\begin{aligned}
+C &= \operatorname{median}_{j\in\mathcal{T}}\sqrt{w_j h_j}=17.7878\ \mathrm{pixels},\\
+\ell_{\rm NWD} &= 1-\exp[-D(B,B^*)/C].
+\end{aligned}
+\label{eq:nwd}\end{equation}
+$C$ converts distance in pixels to a dimensionless ratio. All 8,223 screened project training boxes enter the median. The same scale is used for the crop extension. Predictions and targets are converted from feature-map units using the corresponding stride before evaluating Eq.~(\ref{eq:distance}). As displacement increases, the penalty in Eq.~(\ref{eq:nwd}) rises smoothly toward one.
+
+Let $t_{ik}$ be the assignment score for candidate $i$ and class $k$. Write $q_i=\sum_k t_{ik}$, $S=\max(1,\sum_i q_i)$ and let $\mathcal{F}$ contain the foreground assignments. The two arms use the weighted overlap loss
+\begin{equation}
+L_{\rm overlap}=\frac{1}{S}\sum_{i\in\mathcal{F}}q_i
+\big[(1-\lambda)\ell_{{\rm CIoU},i}+\lambda\ell_{{\rm NWD},i}\big].
+\label{eq:hybrid}\end{equation}
+Native CIoU uses $\lambda=0$. The hybrid uses $\lambda=0.5$. Assignment, classification and the native auxiliary L1 term are shared. With empty foreground, the implementation falls back to the native loss.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.89\linewidth]{figures/displacement.pdf}
+\caption{Effect of horizontal displacement on two equal boxes with identical height. Left: overlap depends on width. Right: normalized Wasserstein similarity at the training-derived scale. These are analytic examples.}\label{fig:displacement}
+\end{figure}
+For a four-pixel shift, Fig.~\ref{fig:displacement} shows why narrow annotations can fall below the evaluation threshold. At a width of eight pixels IoU falls below 0.50, while at 16 pixels it remains above 0.50. The NWD component assigns both the same distance penalty because their centers move equally and their sizes agree. The hybrid retains the IoU component to preserve sensitivity to relative displacement.
+
+\subsection{Training and model selection}
+Each primary arm used seed 42, input size 640, batch size 16 and AdamW with initial learning rate 0.001 and weight decay 0.0005. Each ran on one Tesla T4 with a budget of 60 epochs and early-stopping patience of 10. Mosaic probability was 0.5 with closure configured for the final ten scheduled epochs. Ultralytics 8.4.183 selected the best checkpoint using validation AP50--95. The CIoU and hybrid runs completed 36 and 59 epochs.
+
+A second paired experiment retained the hybrid objective. Its project-only control and external-data arm shared an initialization within that experiment. The extension used the GHQWDO v2 diastema annotations \cite{ghq}. We placed one target-centered $320\times320$ crop per eligible external image onto a $640\times640$ canvas at native scale. Of 572 candidate images, 13 yielded partial-target exclusions and 23 further crops were removed after duplicate review. The retained 536 crops were added only to training. The combined intervention changes both source exposure and image framing. The crop control and extended-data runs completed 59 and 51 epochs. The control reproduced the primary hybrid's metrics on both views with a different checkpoint hash.
+
+Evaluation uses single-class average precision (AP) at IoU 0.50 and AP averaged over ten thresholds from 0.50 to 0.95. Precision and recall are reported at each evaluator-selected maximum of the smoothed F1 curve. The predeclared crop promotion rule required at least a one-percentage-point gain in primary AP50, no AP50--95 decline on either view and a recall decrease of at most 1.5 points. The fixed confidence threshold used for the qualitative panels is separate from these operating points.
+
+\section{Results}
+\begin{table}[!htbp]\centering
+\caption{Saved-checkpoint validation results (\%). The 473-image view is nested within the primary 477. Precision (P) and recall (R) are arm-specific operating-point summaries.}\label{tab:result}
+\setlength{\tabcolsep}{4.5pt}\normalsize
+\begin{tabular}{rlrrrr}\hline
+Images & Training arm & P & R & AP50 & AP50--95\\\hline
+477 & CIoU & 66.14 & 53.02 & 57.09 & 22.42\\
+477 & CIoU--NWD & 66.34 & 59.53 & 60.68 & 24.29\\
+477 & Hybrid + crops & 70.82 & 57.67 & 62.29 & 24.75\\\hline
+473 & CIoU & 65.17 & 53.59 & 56.81 & 22.28\\
+473 & CIoU--NWD & 65.85 & 59.62 & 60.33 & 24.10\\
+473 & Hybrid + crops & 70.65 & 57.75 & 62.11 & 24.67\\\hline
+\end{tabular}\end{table}
+
+On the 477-image primary view, the saved hybrid gained 3.59 points of AP50, 1.87 points of AP50--95 and 6.51 points of recall over native CIoU (Table~\ref{tab:result}). Precision changed by 0.20 points. In the sensitivity view, the AP50 difference was 3.52 points. The similar direction addresses the four removed frames only.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.97\linewidth]{figures/histories.pdf}
+\caption{Validation trajectories from the two archived training histories. The dotted line marks their final common epoch, 36. The hybrid continued through epoch 59.}\label{fig:history}
+\end{figure}
+Figure~\ref{fig:history} reveals a qualification hidden by the final checkpoint table. At epoch 36, the native and hybrid histories report AP50 of 56.83\% and 59.18\%, respectively. Their AP50--95 values are 21.77\% and 22.70\%. Recall is 58.85\% for native CIoU and 56.28\% for the hybrid. Thus the hybrid's AP advantage is visible at the common epoch, whereas its recall advantage in the selected-checkpoint comparison is sensitive to when the model is evaluated. This retrospective comparison uses the logged epoch values. It is not a new equal-budget training experiment.
+
+The external crop arm improved primary AP50 by 1.62 points relative to its own project-only control using unrounded evaluator output. AP50--95 increased by 0.46 points and recall fell by 1.86 points. The recall allowance was exceeded by 0.36 points, so the project-only hybrid was retained. This decision illustrates why a criterion for accepting a new model should specify the operating-point metric alongside AP.
+
+\subsection{Paired predictions}
+For a qualitative audit, we took the first 40 annotation-positive validation entries in stable identifier order and checked their image and label hashes. Both checkpoints used the NMS-enabled inference path on identical full images at input size 640 with score threshold 0.25 and non-maximum suppression IoU 0.70. We considered a reference matched when an accepted prediction achieved IoU of at least 0.50 in original image coordinates. Identical tooth-area crops were applied afterwards for display.
+
+
+Thirty of the 40 images had exactly one source target. Both models matched on 16, the hybrid alone on three, native CIoU alone on one and both missed on ten. Figure~\ref{fig:cases} shows the first eligible case in each disagreement or shared-miss category. In the first row the hybrid's narrow prediction reached IoU 0.814 at confidence 0.592. In the second row native CIoU reached IoU 0.756 at confidence 0.264, only slightly above the display threshold. Neither model returned an accepted box in the third row. These examples illustrate different outcomes at one fixed threshold. Their positive-only selection does not estimate false positives on images with no annotated gap.
+
+\begin{figure}[H]\centering
+\includegraphics[width=.72\linewidth]{figures/paired_examples.png}
+\caption{Matched examples. Left: source box (green). Center: CIoU predictions. Right: hybrid predictions (amber, with confidence scores). Images adapted and cropped from Dental v1, CC BY 4.0 \cite{dental}.}\label{fig:cases}
+\end{figure}
+
+\section{Discussion and Conclusion}
+On this development cohort the hybrid yielded higher AP at both localization criteria. The paired comparison holds initialization and data fixed, but includes one seed and unequal stopping epochs. The equal-epoch check suggests that recall deserves particular caution. A prospective repeat should fix the evaluation epoch, pair multiple seeds, and report performance by annotated box width. The nested cohort and filename grouping leave patient-independent generalization open. External evaluation should freeze the confidence threshold before evaluating a newly annotated cohort.
+
+The study contributes an auditable comparison for developers choosing a regression loss for visible dental gaps. Under the recorded selection rule, the project-only hybrid provided the preferred balance. Neither the illustrated predictions nor source validation establishes clinical diagnostic performance.
+
+\paragraph{Manuscript preparation.} OpenAI Codex assisted with drafting, equation typesetting and plotting code. The empirical plots use archived annotations and training logs. The photographic panels use recorded predictions on source images.
+
+\begin{thebibliography}{99}
+\bibitem{nebiaj} Nebiaj, A., M\"uhling, M., Freisleben, B., Sayahpour, B.: Multi-Class Malocclusion Detection on Standardized Intraoral Photographs Using YOLOv11. Dentistry Journal 14, 60 (2026). doi:10.3390/dj14010060
+\bibitem{omni} Xue, P., et al.: Oral imaging for malocclusion issues assessments: OMNI dataset, deep learning baselines and benchmarking. arXiv:2505.15637 (2025).
+\bibitem{zhang} Zhang, R., et al.: Deep learning-based automated detection and geometric severity assessment of open gingival embrasures in intraoral photographs: a multicentre study. J. Dent. (2026). doi:10.1016/j.jdent.2026.107055
+\bibitem{giou} Rezatofighi, H., et al.: Generalized intersection over union: A metric and a loss for bounding box regression. In: CVPR, pp. 658--666 (2019).
+\bibitem{ciou} Zheng, Z., et al.: Distance-IoU loss: Faster and better learning for bounding box regression. In: AAAI, vol. 34, pp. 12993--13000 (2020). doi:10.1609/aaai.v34i07.6999
+\bibitem{nwd} Wang, J., Xu, C., Yang, W., Yu, L.: A normalized Gaussian Wasserstein distance for tiny object detection. arXiv:2110.13389 (2021, revised 2022).
+\bibitem{sahi} Akyon, F.C., Altinuc, S.O., Temizel, A.: Slicing aided hyper inference and fine-tuning for small object detection. In: ICIP (2022). arXiv:2202.06934
+\bibitem{xu} Xu, C., et al.: Detecting tiny objects in aerial images: A normalized Wasserstein distance and a new benchmark. ISPRS J. Photogramm. Remote Sens. 190, 79--93 (2022). doi:10.1016/j.isprsjprs.2022.06.002
+\bibitem{sun} Sun, H., Li, Y., Yang, L., Cao, X., Zhang, B.: Uncertainty-aware gradient stabilization for small object detection. In: ICCV (2025).
+\bibitem{chen} Chen, M., Guo, C., Ma, S., Zha, B., Zheng, Z.: A lightweight feature-fusion and small-target enhancement network for vision-based UAV detection. Drones 10, 624 (2026). doi:10.3390/drones10080624
+\bibitem{dental} Okashas Workspace: Dental dataset, version 1. Roboflow Universe (2026). \url{https://universe.roboflow.com/okasha/dental-ktzqf}
+\bibitem{yolo} Jocher, G., et al.: Ultralytics YOLO26: Unified real-time end-to-end vision models. arXiv:2606.03748 (2026).
+\bibitem{coco} Lin, T.-Y., et al.: Microsoft COCO: Common objects in context. In: ECCV, pp. 740--755 (2014).
+\bibitem{iop} Zelelew, Y.A., et al.: A public dataset for tooth segmentation in multi-view intraoral photographs. MICCAI Satellite Events (2026).
+\bibitem{bite} Lumetti, L., et al.: Do multimodal LLMs understand intraoral dental data? Dataset, platform, and baselines. In: ECCV (2026).
+\bibitem{bits} Borghi, L., et al.: Bits2Bites: Intra-oral scans occlusal classification. Oral and Dental Image Analysis Workshop, MICCAI (2025).
+\bibitem{ghq} AI Widetech: GHQWDO, dataset version 2. Roboflow Universe. \url{https://universe.roboflow.com/ai-widetech-kpxhm/ghqwdo-glvhdvh/dataset/2}
+\bibitem{tuanKnee} Anonymous authors: Heterogeneous Multi-Backbone Ensemble with Harris Hawks Optimization of an Automated Knee Osteoarthritis Severity Grading System: A Dual-Dataset Study on Radiographic and Clinical Data. Artificial Intelligence and Applications (2026). doi:10.47852/bonviewAIA620211263.
+\bibitem{tuanSentiment} Anonymous author: A new class of deep learning in sentiment prediction: Hirota Bilinear neural network layer. Multimedia Tools and Applications 85(12), 858 (2026). doi:10.1007/s11042-026-22027-6.
+\bibitem{tuanSignals} Anonymous authors: A Construction of Hirota Bilinear Neural Network Layer for Deep Learning-Based Classification of Wireless Communication Signals. IEEE Open Journal of the Communications Society 7, 9034--9050 (2026). doi:10.1109/OJCOMS.2026.3718378.
+\end{thebibliography}
+\end{document}

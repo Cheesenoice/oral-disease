@@ -1,0 +1,10 @@
+{
+  "method": "flip-aware pHash Hamming <=5; candidate matches not adjudicated",
+  "source_test_used": false,
+  "train_images": 15034,
+  "valid_images": 477,
+  "candidate_pairs": 4,
+  "valid_images_with_candidate": 4,
+  "train_images_with_candidate": 4,
+  "image_exact_sha_cross_split": 0
+}

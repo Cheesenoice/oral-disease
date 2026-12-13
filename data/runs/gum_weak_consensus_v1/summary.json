@@ -1,0 +1,56 @@
+{
+  "model": "gum_weak_consensus",
+  "manifest_sha256": "1cfc922049a915b03ff8b779ec94cf5ff987f762ee090efc0eae820379fdc6d8",
+  "teacher_sha256": "416d220979011a34aaf2aa227cf806734b749a639e1113c851b5ec0a058bedaa",
+  "best_sha256": "a64dad62a34348913567cacab8b2e2f61ff580da99b40cf0699744e0cc263c10",
+  "completed_epochs": 60,
+  "pseudo_counts": {
+    "healthy_train": 176,
+    "positive_train": 247,
+    "positive_with_pseudo": 246,
+    "pseudo_boxes": 763,
+    "validation": 112
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.9345222884829092,
+    "metrics/recall(B)": 0.9593582887700535,
+    "metrics/mAP50(B)": 0.9528429083109549,
+    "metrics/mAP50-95(B)": 0.5702970751989762,
+    "fitness": 0.5702970751989762
+  },
+  "image_flag_comparison": {
+    "teacher": {
+      "gingivitis": {
+        "images": 65,
+        "images_flagged": 65,
+        "groups": 62,
+        "groups_flagged": 62,
+        "total_boxes": 325
+      },
+      "healthy": {
+        "images": 47,
+        "images_flagged": 47,
+        "groups": 40,
+        "groups_flagged": 40,
+        "total_boxes": 235
+      }
+    },
+    "candidate": {
+      "gingivitis": {
+        "images": 65,
+        "images_flagged": 58,
+        "groups": 62,
+        "groups_flagged": 55,
+        "total_boxes": 285
+      },
+      "healthy": {
+        "images": 47,
+        "images_flagged": 33,
+        "groups": 40,
+        "groups_flagged": 30,
+        "total_boxes": 121
+      }
+    }
+  },
+  "confidence": 0.25
+}

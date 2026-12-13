@@ -1,0 +1,3 @@
+model,images,images_flagged,total_boxes,image_flag_rate
+yolov8n,47,47,594,1.0
+yolov8s,47,47,593,1.0

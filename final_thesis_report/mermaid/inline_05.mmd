@@ -1,0 +1,10 @@
+flowchart TD
+    A[Locked train or validation image] --> B[Verified annotation box]
+    B --> C[Local ROI]
+    B --> D[Context box expanded by factor 1.5]
+    C --> E[RGB crop resized to 224 by 224]
+    D --> F[Gray padding when required then 224 by 224]
+    E --> G[Local input]
+    F --> H[Context input]
+    G --> I[Same source label and inherited group split]
+    H --> I

@@ -1,0 +1,287 @@
+{
+  "caries": {
+    "source": "models/source/caries.pt",
+    "source_sha256": "f9430665d7aae18b7d112beaf55921686784e804464e13aa10b6391c96c5e345",
+    "class_name": "visible_caries",
+    "imgsz": 640,
+    "format": "ONNX FP32",
+    "input": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output": [
+      1,
+      300,
+      6
+    ],
+    "nms": {
+      "embedded": true,
+      "confidence": 0.25,
+      "iou": 0.7,
+      "max_det": 300
+    },
+    "onnx_sha256": "27ec4a7c2dd94a4973dc765c4082726e35f23e12b17d72db740a128f8ffab647",
+    "onnx_bytes": 9837435,
+    "parity_scope": "Output equivalence only on five approved demo images; not an accuracy evaluation.",
+    "parity": {
+      "approved_demo_images": [
+        {
+          "image": "01_visible_caries.jpg",
+          "detections": 1,
+          "max_abs_box_error_px": 6.103515625e-05
+        },
+        {
+          "image": "02_gum_inflammation.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "03_calculus.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "04_crowding.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "05_gap_or_spacing.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        }
+      ],
+      "image_count": 5
+    }
+  },
+  "gingiva": {
+    "source": "models/source/gingiva.pt",
+    "source_sha256": "abca7e9d28aebc9f95de3b006ac5f5be1f36a8f931086ed3899e74baa7d461df",
+    "class_name": "visible_gingival_inflammation",
+    "imgsz": 640,
+    "format": "ONNX FP32",
+    "input": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output": [
+      1,
+      300,
+      6
+    ],
+    "nms": {
+      "embedded": true,
+      "confidence": 0.25,
+      "iou": 0.7,
+      "max_det": 300
+    },
+    "onnx_sha256": "0391127cd35bb1ff4799f1d608d46016a05cdefc3b5c4b80e297c03e021d7821",
+    "onnx_bytes": 12266082,
+    "parity_scope": "Output equivalence only on five approved demo images; not an accuracy evaluation.",
+    "parity": {
+      "approved_demo_images": [
+        {
+          "image": "01_visible_caries.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "02_gum_inflammation.jpg",
+          "detections": 12,
+          "max_abs_box_error_px": 6.103515625e-05
+        },
+        {
+          "image": "03_calculus.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "04_crowding.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "05_gap_or_spacing.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        }
+      ],
+      "image_count": 5
+    }
+  },
+  "calculus": {
+    "source": "models/source/calculus.pt",
+    "source_sha256": "fe444c5929aa9b03f2076c043bebfcf4c61aae87af434a08695e04a6295e7387",
+    "class_name": "calculus",
+    "imgsz": 640,
+    "format": "ONNX FP32",
+    "input": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output": [
+      1,
+      300,
+      6
+    ],
+    "nms": {
+      "embedded": true,
+      "confidence": 0.25,
+      "iou": 0.7,
+      "max_det": 300
+    },
+    "onnx_sha256": "4744ffa254265492586e3bd6328a453dba0517b5d5d4351e8a9dc350ffbd0483",
+    "onnx_bytes": 38140883,
+    "parity_scope": "Output equivalence only on five approved demo images; not an accuracy evaluation.",
+    "parity": {
+      "approved_demo_images": [
+        {
+          "image": "01_visible_caries.jpg",
+          "detections": 1,
+          "max_abs_box_error_px": 6.103515625e-05
+        },
+        {
+          "image": "02_gum_inflammation.jpg",
+          "detections": 23,
+          "max_abs_box_error_px": 6.103515625e-05
+        },
+        {
+          "image": "03_calculus.jpg",
+          "detections": 4,
+          "max_abs_box_error_px": 6.103515625e-05
+        },
+        {
+          "image": "04_crowding.jpg",
+          "detections": 4,
+          "max_abs_box_error_px": 0.0001220703125
+        },
+        {
+          "image": "05_gap_or_spacing.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        }
+      ],
+      "image_count": 5
+    }
+  },
+  "crowding": {
+    "source": "models/source/crowding.pt",
+    "source_sha256": "25cc982833dadb7550ffa43199eec77e2315ab846ab59460a2dc77337a65fe51",
+    "class_name": "crowded",
+    "imgsz": 576,
+    "format": "ONNX FP32",
+    "input": [
+      1,
+      3,
+      576,
+      576
+    ],
+    "output": [
+      1,
+      300,
+      6
+    ],
+    "nms": {
+      "embedded": true,
+      "confidence": 0.25,
+      "iou": 0.7,
+      "max_det": 300
+    },
+    "onnx_sha256": "32806f856a438cce2f66ddbb7095b73e732e247a90919326dea65789547f88f0",
+    "onnx_bytes": 38108991,
+    "parity_scope": "Output equivalence only on five approved demo images; not an accuracy evaluation.",
+    "parity": {
+      "approved_demo_images": [
+        {
+          "image": "01_visible_caries.jpg",
+          "detections": 2,
+          "max_abs_box_error_px": 3.0517578125e-05
+        },
+        {
+          "image": "02_gum_inflammation.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "03_calculus.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "04_crowding.jpg",
+          "detections": 3,
+          "max_abs_box_error_px": 6.103515625e-05
+        },
+        {
+          "image": "05_gap_or_spacing.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        }
+      ],
+      "image_count": 5
+    }
+  },
+  "spacing": {
+    "source": "models/source/spacing.pt",
+    "source_sha256": "f1c98cd4163099ed05c91d7a6a4e77746a07beb82a7523c0e4d71081cec7c930",
+    "class_name": "gap_or_spacing",
+    "imgsz": 640,
+    "format": "ONNX FP32",
+    "input": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "output": [
+      1,
+      300,
+      6
+    ],
+    "nms": {
+      "embedded": true,
+      "confidence": 0.25,
+      "iou": 0.7,
+      "max_det": 300
+    },
+    "onnx_sha256": "f8482fa64402404b6a2fb54dd444a1fff17e007d23c14c678c556987adb81f8a",
+    "onnx_bytes": 38140908,
+    "parity_scope": "Output equivalence only on five approved demo images; not an accuracy evaluation.",
+    "parity": {
+      "approved_demo_images": [
+        {
+          "image": "01_visible_caries.jpg",
+          "detections": 2,
+          "max_abs_box_error_px": 3.0517578125e-05
+        },
+        {
+          "image": "02_gum_inflammation.jpg",
+          "detections": 1,
+          "max_abs_box_error_px": 3.0517578125e-05
+        },
+        {
+          "image": "03_calculus.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "04_crowding.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        },
+        {
+          "image": "05_gap_or_spacing.jpg",
+          "detections": 0,
+          "max_abs_box_error_px": 0.0
+        }
+      ],
+      "image_count": 5
+    }
+  }
+}

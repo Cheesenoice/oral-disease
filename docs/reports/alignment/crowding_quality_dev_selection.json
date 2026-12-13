@@ -1,0 +1,19 @@
+{
+  "source_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "selection_sha256": "4b722db70ca898369a175564d9936af31bfad37e09e6623468fa8ae6bc99613e",
+  "images_all": 1357,
+  "images_quality": 765,
+  "positive_quality": 305,
+  "negative_quality": 460,
+  "visual_groups_quality": 765,
+  "thresholds": {
+    "min_dimension": 320,
+    "brightness_min": 40,
+    "brightness_max": 215,
+    "laplacian_variance_min": 100
+  },
+  "model_scores_used_for_selection": false,
+  "subset_of_reused_development_validation": true,
+  "patient_independence_verified": false,
+  "source_test_used": false
+}

@@ -1,0 +1,16 @@
+{
+  "source": "MIO Zenodo 22047269 v2 SANO",
+  "source_md5": "bf581c25aa846037b0cac4673de9df90",
+  "manifest_sha256": "2a83809e7d5a0fc2754d77a9fb6732c67737c14ce8f4ba9376c9937105e3f5f6",
+  "description": "Image-level healthy labels; no gum-region boxes; patient IDs not verified.",
+  "counts": {
+    "eval": {
+      "images": 47,
+      "groups": 40
+    },
+    "train": {
+      "images": 178,
+      "groups": 162
+    }
+  }
+}

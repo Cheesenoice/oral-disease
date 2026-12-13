@@ -1,0 +1,136 @@
+{
+  "kernel": "trihuynhviprovcl/ds-spacing-paper-recipe-yolo11m/1",
+  "status": "COMPLETE",
+  "summary_provenance": "Structured metrics and training summary parsed from authenticated Kaggle execution logs; checkpoint and results.csv collected from the version-pinned Kaggle output.",
+  "source_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "source_test_opened": false,
+  "dataset": {
+    "train_images": 15030,
+    "train_gap_boxes": 8223,
+    "primary_validation_images": 477,
+    "primary_validation_boxes": 215,
+    "sensitivity_validation_images": 473,
+    "sensitivity_validation_boxes": 213,
+    "known_duplicate_train_images_excluded": 4,
+    "patient_ids_available": false
+  },
+  "training": {
+    "training_hours": 9.134,
+    "completed_epochs": 66,
+    "best_checkpoint_bytes": 40583084,
+    "guard_reached": true
+  },
+  "results_csv_rows": 66,
+  "last_results_csv_epoch": 66,
+  "checkpoint": {
+    "file": "weights/best.pt",
+    "sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+    "bytes": 40583084,
+    "hash_matches_metrics_log": true
+  },
+  "metric_values_are_fractions": true,
+  "evaluation_records": [
+    {
+      "model": "yolo11s_reference",
+      "cohort": "full_477",
+      "images": 477,
+      "checkpoint_sha256": "d238b1fa2496648c08e4aae42dce655df7087d55d1c4795fd3f51aaa130720a1",
+      "eval_imgsz": 640,
+      "metrics/precision(B)": 0.6547630456456538,
+      "metrics/recall(B)": 0.5348837209302325,
+      "metrics/mAP50(B)": 0.5509742542830025,
+      "metrics/mAP50-95(B)": 0.22622272780566766,
+      "fitness": 0.22622272780566766
+    },
+    {
+      "model": "yolo11s_reference",
+      "cohort": "full_477",
+      "images": 477,
+      "checkpoint_sha256": "d238b1fa2496648c08e4aae42dce655df7087d55d1c4795fd3f51aaa130720a1",
+      "eval_imgsz": 960,
+      "metrics/precision(B)": 0.5691186775868085,
+      "metrics/recall(B)": 0.5069767441860465,
+      "metrics/mAP50(B)": 0.4881363030430033,
+      "metrics/mAP50-95(B)": 0.18899432386036588,
+      "fitness": 0.18899432386036588
+    },
+    {
+      "model": "yolo11s_reference",
+      "cohort": "known_pair_excluded_473",
+      "images": 473,
+      "checkpoint_sha256": "d238b1fa2496648c08e4aae42dce655df7087d55d1c4795fd3f51aaa130720a1",
+      "eval_imgsz": 640,
+      "metrics/precision(B)": 0.6525042345263099,
+      "metrics/recall(B)": 0.5352112676056338,
+      "metrics/mAP50(B)": 0.5469765920809209,
+      "metrics/mAP50-95(B)": 0.22503496701385156,
+      "fitness": 0.22503496701385156
+    },
+    {
+      "model": "yolo11s_reference",
+      "cohort": "known_pair_excluded_473",
+      "images": 473,
+      "checkpoint_sha256": "d238b1fa2496648c08e4aae42dce655df7087d55d1c4795fd3f51aaa130720a1",
+      "eval_imgsz": 960,
+      "metrics/precision(B)": 0.5668571410230159,
+      "metrics/recall(B)": 0.5070422535211268,
+      "metrics/mAP50(B)": 0.48636946296756006,
+      "metrics/mAP50-95(B)": 0.18810145009060925,
+      "fitness": 0.18810145009060925
+    },
+    {
+      "model": "yolo11m_paper_recipe",
+      "cohort": "full_477",
+      "images": 477,
+      "checkpoint_sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+      "eval_imgsz": 640,
+      "metrics/precision(B)": 0.5597411578053586,
+      "metrics/recall(B)": 0.44942826754322224,
+      "metrics/mAP50(B)": 0.4595622466963506,
+      "metrics/mAP50-95(B)": 0.18378669757416916,
+      "fitness": 0.18378669757416916
+    },
+    {
+      "model": "yolo11m_paper_recipe",
+      "cohort": "full_477",
+      "images": 477,
+      "checkpoint_sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+      "eval_imgsz": 960,
+      "metrics/precision(B)": 0.612263476217685,
+      "metrics/recall(B)": 0.506772705204879,
+      "metrics/mAP50(B)": 0.519202590624206,
+      "metrics/mAP50-95(B)": 0.2109099290069681,
+      "fitness": 0.2109099290069681
+    },
+    {
+      "model": "yolo11m_paper_recipe",
+      "cohort": "known_pair_excluded_473",
+      "images": 473,
+      "checkpoint_sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+      "eval_imgsz": 640,
+      "metrics/precision(B)": 0.5512993031398788,
+      "metrics/recall(B)": 0.4507042253521127,
+      "metrics/mAP50(B)": 0.4570854349221062,
+      "metrics/mAP50-95(B)": 0.18346303076576234,
+      "fitness": 0.18346303076576234
+    },
+    {
+      "model": "yolo11m_paper_recipe",
+      "cohort": "known_pair_excluded_473",
+      "images": 473,
+      "checkpoint_sha256": "d8123a0265e0c6c49120198c2057eecfcf0457b0531bbde62e0acb78ad444e0d",
+      "eval_imgsz": 960,
+      "metrics/precision(B)": 0.6100723254274005,
+      "metrics/recall(B)": 0.5068362986809811,
+      "metrics/mAP50(B)": 0.5150986159383886,
+      "metrics/mAP50-95(B)": 0.21032876904475964,
+      "fitness": 0.21032876904475964
+    }
+  ],
+  "interpretation_limits": [
+    "Validation was reused during model selection.",
+    "Patient independence is unverified because patient IDs are unavailable.",
+    "The 473-image set is secondary sensitivity analysis only; primary is the fixed full 477-image validation.",
+    "This transfers a paper-motivated recipe; it is not an exact paper reproduction."
+  ]
+}

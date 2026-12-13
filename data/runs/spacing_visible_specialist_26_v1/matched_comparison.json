@@ -1,0 +1,24 @@
+{
+  "source_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "validation_images": 477,
+  "validation_boxes": 215,
+  "baseline_yolo11s_checkpoint_sha256": "d238b1fa2496648c08e4aae42dce655df7087d55d1c4795fd3f51aaa130720a1",
+  "baseline_gap_or_spacing": {
+    "metrics/precision(B)": 0.6547630456456538,
+    "metrics/recall(B)": 0.5348837209302325,
+    "metrics/mAP50(B)": 0.5509742542830025,
+    "metrics/mAP50-95(B)": 0.22622272780566766,
+    "fitness": 0.22622272780566766
+  },
+  "specialist_yolo26s_checkpoint_sha256": "339f1ddcd097f5da1b71d6e785f17f420d7ec049884fdbdadc799a9a30c4d298",
+  "specialist_gap_or_spacing": {
+    "metrics/precision(B)": 0.7076991087146461,
+    "metrics/recall(B)": 0.5367056813940332,
+    "metrics/mAP50(B)": 0.5901742351443267,
+    "metrics/mAP50-95(B)": 0.24019832832823873,
+    "fitness": 0.24019832832823873
+  },
+  "same_evaluator_and_device": true,
+  "validation_reused": true,
+  "patient_independence_verified": false
+}

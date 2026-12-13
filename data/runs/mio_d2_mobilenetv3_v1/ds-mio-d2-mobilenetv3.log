@@ -1,0 +1,76 @@
+[{"stream_name":"stderr","time":6.633101459,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.633150145,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.633155513,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.63315907,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.205560223,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.205595438,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.20559938,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.205602421,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.178906201,"data":"Note: you may need to restart the kernel to use updated packages.\n"}
+,{"stream_name":"stdout","time":94.916296356,"data":"Images prepared in temporary storage: 535\n"}
+,{"stream_name":"stdout","time":146.408671732,"data":"Unique healthy training images: 176 positive images: 994\n"}
+,{"stream_name":"stdout","time":146.408728598,"data":"Balanced training entries: 994 994\n"}
+,{"stream_name":"stdout","time":146.408736862,"data":"Excluded D2 training images: 0\n"}
+,{"stream_name":"stdout","time":163.312535162,"data":"classes: ['gingivitis', 'healthy'] train entries: 1988 validation images: 112\n"}
+,{"stream_name":"stdout","time":163.312582276,"data":"Downloading: \"https://download.pytorch.org/models/mobilenet_v3_large-5c1a4163.pth\" to /root/.cache/torch/hub/checkpoints/mobilenet_v3_large-5c1a4163.pth\n"}
+,{"stream_name":"stderr","time":163.313475649,"data":"\r  0%|          | 0.00/21.1M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":163.414405239,"data":"\r  0%|          | 0.00/21.1M [00:00\u003c?, ?B/s]\r 70%|██████▉   | 14.8M/21.1M [00:00\u003c00:00, 155MB/s]\n"}
+,{"stream_name":"stderr","time":163.44693626,"data":"\r 70%|██████▉   | 14.8M/21.1M [00:00\u003c00:00, 155MB/s]\r100%|██████████| 21.1M/21.1M [00:00\u003c00:00, 166MB/s]\n"}
+,{"stream_name":"stderr","time":163.668800431,"data":"\r100%|██████████| 21.1M/21.1M [00:00\u003c00:00, 166MB/s]\n"}
+,{"stream_name":"stderr","time":163.668834566,"data":"\n"}
+,{"stream_name":"stderr","time":163.668840052,"data":"\n"}
+,{"stream_name":"stdout","time":241.727577666,"data":"epoch 1 loss 0.2746 val_macro_f1 0.3917\n"}
+,{"stream_name":"stdout","time":319.564489502,"data":"epoch 2 loss 0.0807 val_macro_f1 0.6536\n"}
+,{"stream_name":"stdout","time":398.686808276,"data":"epoch 3 loss 0.0302 val_macro_f1 0.6801\n"}
+,{"stream_name":"stdout","time":476.370071306,"data":"epoch 4 loss 0.0362 val_macro_f1 0.7048\n"}
+,{"stream_name":"stdout","time":554.50737841,"data":"epoch 5 loss 0.0279 val_macro_f1 0.7483\n"}
+,{"stream_name":"stdout","time":630.931347471,"data":"epoch 6 loss 0.0625 val_macro_f1 0.6354\n"}
+,{"stream_name":"stdout","time":708.190593557,"data":"epoch 7 loss 0.0122 val_macro_f1 0.6523\n"}
+,{"stream_name":"stdout","time":786.898887893,"data":"epoch 8 loss 0.0139 val_macro_f1 0.6368\n"}
+,{"stream_name":"stdout","time":863.004367124,"data":"epoch 9 loss 0.0418 val_macro_f1 0.7318\n"}
+,{"stream_name":"stdout","time":940.273413084,"data":"epoch 10 loss 0.0753 val_macro_f1 0.6693\n"}
+,{"stream_name":"stdout","time":1018.916865733,"data":"epoch 11 loss 0.0191 val_macro_f1 0.713\n"}
+,{"stream_name":"stdout","time":1093.146584023,"data":"epoch 12 loss 0.007 val_macro_f1 0.7165\n"}
+,{"stream_name":"stdout","time":1169.256990131,"data":"epoch 13 loss 0.0029 val_macro_f1 0.7005\n"}
+,{"stream_name":"stdout","time":1169.264729747,"data":"Early stop or five-hour guard\n"}
+,{"stream_name":"stdout","time":1169.267324879,"data":"Best epoch: 5 macro-F1: 0.7483146067415731\n"}
+,{"stream_name":"stdout","time":1180.649066402,"data":"              precision    recall  f1-score   support\n"}
+,{"stream_name":"stdout","time":1180.649115749,"data":"\n"}
+,{"stream_name":"stdout","time":1180.649121972,"data":"  gingivitis       0.77      0.83      0.80        65\n"}
+,{"stream_name":"stdout","time":1180.649126887,"data":"     healthy       0.74      0.66      0.70        47\n"}
+,{"stream_name":"stdout","time":1180.649131715,"data":"\n"}
+,{"stream_name":"stdout","time":1180.649136302,"data":"    accuracy                           0.76       112\n"}
+,{"stream_name":"stdout","time":1180.649141085,"data":"   macro avg       0.75      0.75      0.75       112\n"}
+,{"stream_name":"stdout","time":1180.649145877,"data":"weighted avg       0.76      0.76      0.76       112\n"}
+,{"stream_name":"stdout","time":1180.649150555,"data":"\n"}
+,{"stream_name":"stdout","time":1190.83319364,"data":"{\n"}
+,{"stream_name":"stdout","time":1190.833238901,"data":"  \"experiment\": \"mio_d2_mobilenetv3\",\n"}
+,{"stream_name":"stdout","time":1190.833245742,"data":"  \"manifest_sha256\": \"1cfc922049a915b03ff8b779ec94cf5ff987f762ee090efc0eae820379fdc6d8\",\n"}
+,{"stream_name":"stdout","time":1190.833251958,"data":"  \"checkpoint_sha256\": \"2c21e3fa664842324b63f92a89a2704943437f6e7cb931780e80362e71f1670b\",\n"}
+,{"stream_name":"stdout","time":1190.833256821,"data":"  \"best_epoch\": 5,\n"}
+,{"stream_name":"stdout","time":1190.833261244,"data":"  \"images\": 112,\n"}
+,{"stream_name":"stdout","time":1190.833265717,"data":"  \"groups\": 102,\n"}
+,{"stream_name":"stdout","time":1190.833270067,"data":"  \"image_macro_f1\": 0.7483146067415731,\n"}
+,{"stream_name":"stdout","time":1190.833274599,"data":"  \"group_macro_f1\": 0.739237140811944,\n"}
+,{"stream_name":"stdout","time":1190.833285113,"data":"  \"image_confusion\": {\n"}
+,{"stream_name":"stdout","time":1190.833288671,"data":"    \"gingivitis\": {\n"}
+,{"stream_name":"stdout","time":1190.833291633,"data":"      \"gingivitis\": 54,\n"}
+,{"stream_name":"stdout","time":1190.833294691,"data":"      \"healthy\": 16\n"}
+,{"stream_name":"stdout","time":1190.83329767,"data":"    },\n"}
+,{"stream_name":"stdout","time":1190.833300516,"data":"    \"healthy\": {\n"}
+,{"stream_name":"stdout","time":1190.833303432,"data":"      \"gingivitis\": 11,\n"}
+,{"stream_name":"stdout","time":1190.833306445,"data":"      \"healthy\": 31\n"}
+,{"stream_name":"stdout","time":1190.833309354,"data":"    }\n"}
+,{"stream_name":"stdout","time":1190.833312263,"data":"  },\n"}
+,{"stream_name":"stdout","time":1190.833315183,"data":"  \"d2_positive_images\": 160,\n"}
+,{"stream_name":"stdout","time":1190.833331862,"data":"  \"d2_predicted_positive\": 160\n"}
+,{"stream_name":"stdout","time":1190.833337605,"data":"}\n"}
+,{"stream_name":"stderr","time":1196.537923506,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1196.537957057,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1196.679771941,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1196.679800913,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1197.429888017,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1197.518784017,"data":"[NbConvertApp] Writing 179282 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1200.129489882,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1200.685778424,"data":"[NbConvertApp] Writing 558565 bytes to __results__.html\n"}
+]

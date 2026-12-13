@@ -1,0 +1,39 @@
+output_image,source_stem,visual_group_id,boxes,triage_status,visual_reason,changed_in_current_run
+bd06d36391c85111afdf.jpg,diastema-teeth_10_jpeg_jpg,20,6,quarantine_candidate,Repeated crowded frontal scene; boxes are tooth/contact-centered and target definition is unclear.,False
+caec436d8c3618de9819.jpg,diastema-teeth_10_jpeg_jpg,20,6,quarantine_candidate,Repeated crowded frontal scene; boxes are tooth/contact-centered and target definition is unclear.,False
+298d8c98cf55e711345b.jpg,crooked-teeth_195_jpeg_jpg,64,8,quarantine_candidate,Promotional braces/Invisalign scene; boxes visibly cover tooth regions rather than consistently isolating gap areas.,False
+830ff4fa639a46539a88.jpg,gap-between-molars_106_jpeg_jpg,64,4,quarantine_candidate,Promotional braces/Invisalign scene; boxes visibly cover tooth regions rather than consistently isolating gap areas.,False
+f4e2344a61e2df094000.jpg,crooked-teeth_195_jpeg_jpg,64,8,quarantine_candidate,Promotional braces/Invisalign scene; boxes visibly cover tooth regions rather than consistently isolating gap areas.,False
+3e7e825d6e284247b145.jpg,overcrowded-teeth-child_109_jpeg_jpg,110,3,quarantine_candidate,Repeated crowded/overlapping frontal scenes; several boxes extend across tooth surfaces rather than a compact gap.,False
+abe70b06465d42b7c650.jpg,overcrowded-teeth_147_jpeg_jpg,110,3,quarantine_candidate,Repeated crowded/overlapping frontal scenes; several boxes extend across tooth surfaces rather than a compact gap.,False
+adc50e04f449527cd9da.jpg,overcrowded-teeth-child_109_jpeg_jpg,110,3,quarantine_candidate,Repeated crowded/overlapping frontal scenes; several boxes extend across tooth surfaces rather than a compact gap.,False
+e6900c8c385057070880.jpg,overcrowded-teeth_147_jpeg_jpg,110,3,quarantine_candidate,Repeated crowded/overlapping frontal scenes; several boxes extend across tooth surfaces rather than a compact gap.,False
+ece72858cd0822ecfc28.jpg,extra-teeth-removal_151_jpeg_jpg,110,1,quarantine_candidate,Repeated crowded/overlapping frontal scenes; several boxes extend across tooth surfaces rather than a compact gap.,False
+2b16a6ee411a4bcaf5d1.jpg,diastema-teeth_105_jpeg_jpg,38,1,review_per_image,"Mixed poster/close-photo content; some images appear usable, so do not quarantine the whole transitive group.",False
+95befb2a82a9d63bc450.jpg,diastema-teeth_114_jpeg_jpg,38,1,review_per_image,"Mixed poster/close-photo content; some images appear usable, so do not quarantine the whole transitive group.",False
+c533b78efbf0cce5acdc.jpg,diastema-teeth_105_jpeg_jpg,38,1,review_per_image,"Mixed poster/close-photo content; some images appear usable, so do not quarantine the whole transitive group.",False
+d6a4f805ec7c758a5255.jpg,diastema-teeth_142_jpeg_jpg,38,3,review_per_image,"Mixed poster/close-photo content; some images appear usable, so do not quarantine the whole transitive group.",False
+da9a6318c509fbd63538.jpg,diastema-teeth_114_jpeg_jpg,38,1,review_per_image,"Mixed poster/close-photo content; some images appear usable, so do not quarantine the whole transitive group.",False
+ee146eaf13f30a1dab69.jpg,diastema-teeth_142_jpeg_jpg,38,3,review_per_image,"Mixed poster/close-photo content; some images appear usable, so do not quarantine the whole transitive group.",False
+1a957ef35b748b32215d.jpg,diastema-teeth_144_jpeg_jpg,100,1,review_per_image,Before/after panels and lower-arch images use different view/box conventions.,False
+3a9d01f6c66b2a6de155.jpg,overcrowded-teeth-child_132_jpeg_jpg,100,2,review_per_image,Before/after panels and lower-arch images use different view/box conventions.,False
+5ced0ddb8f52142d864d.jpg,diastema-teeth_144_jpeg_jpg,100,1,review_per_image,Before/after panels and lower-arch images use different view/box conventions.,False
+949ba42150f990f8daf1.jpg,overcrowded-teeth-child_132_jpeg_jpg,100,2,review_per_image,Before/after panels and lower-arch images use different view/box conventions.,False
+9b8b32ee93617c974dbc.jpg,gap-in-premolars_129_2_jpg,100,4,review_per_image,Before/after panels and lower-arch images use different view/box conventions.,False
+efa953dfb7120392010f.jpg,gap-in-premolars_129_2_jpg,100,4,review_per_image,Before/after panels and lower-arch images use different view/box conventions.,False
+1f1489c518e4da928ada.jpg,diastema-teeth_122_jpeg_jpg,125,2,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+20796dcf73ec8880982a.jpg,diastema-teeth_14_jpeg_jpg,125,2,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+42627f7e0e136496bbeb.jpg,diastema-teeth_143_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+57520255a4c21934f71c.jpg,space-between-premolars_12_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+612411ce316d4d504586.jpg,diastema-teeth_143_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+624bc7c41ae04e3947e3.jpg,diastema-teeth_14_jpeg_jpg,125,2,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+69677adc422aa799f5ed.jpg,misaligned-teeth_276_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+69bddc353da01ebc9141.jpg,crooked-teeth_208_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+80756d6fbc2844703813.jpg,premolar-gap_150_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+83dfcbee717d0928b5df.jpg,space-between-premolars_12_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+84cf0bdef654d8227165.jpg,gap-between-molars_237_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+8feec242956da23a8a4a.jpg,gap-between-molars_137_jpeg_jpg,125,6,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+9778f71f9bdaeecf4f78.jpg,gap-between-molars_237_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+99544ff30d0b6b669d7d.jpg,crooked-teeth_208_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+d50856f6b5c1f59df467.jpg,gap-between-molars_127_jpeg_jpg,125,2,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False
+e5c651d72589c78c1ec7.jpg,misaligned-teeth_276_jpeg_jpg,125,1,review_per_image,Broad SIFT-connected cluster spans multiple source stems; use strict duplicate components for any future dedup.,False

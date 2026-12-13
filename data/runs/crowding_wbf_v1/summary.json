@@ -1,0 +1,68 @@
+{
+  "task": "crowding",
+  "validation_images": 1357,
+  "validation_boxes": 1093,
+  "source_background_status": "unverified",
+  "conf_floor": 0.01,
+  "iou_wbf": 0.55,
+  "weights": {
+    "crowding_s_51324": "b6dd62a8b3593488323272c8abc9117ad9ad99e05cf0bb6e3c3ac7fcc6aa3834",
+    "crowding_s_42": "7588d25e77503b281e78a8ff468745f98e06618a1ee20ec7a5d62d875357e48c",
+    "crowding_m": "d1671f811e1b27917b5a08d5c7e3798ef8a8121f25d5ccfa689baab7c325d6f3"
+  },
+  "results": {
+    "single_a": {
+      "map50": 0.652363978883105,
+      "map50_95": 0.2986573367252354,
+      "model_inference_seconds": 93.23493666400009,
+      "fusion_seconds": 0.030820361999985835,
+      "predictions": 6265,
+      "members": [
+        "crowding_s_51324"
+      ]
+    },
+    "single_b": {
+      "map50": 0.6563837965708049,
+      "map50_95": 0.3004983933042912,
+      "model_inference_seconds": 26.267679023000028,
+      "fusion_seconds": 0.035349055999972734,
+      "predictions": 6716,
+      "members": [
+        "crowding_s_42"
+      ]
+    },
+    "single_c": {
+      "map50": 0.6613677593888577,
+      "map50_95": 0.2996238996395838,
+      "model_inference_seconds": 50.71099833700009,
+      "fusion_seconds": 0.03192630500006999,
+      "predictions": 7118,
+      "members": [
+        "crowding_m"
+      ]
+    },
+    "wbf_two_seeds": {
+      "map50": 0.6763954934651936,
+      "map50_95": 0.2909818400543185,
+      "model_inference_seconds": 119.50261568700012,
+      "fusion_seconds": 0.626975127000037,
+      "predictions": 5085,
+      "members": [
+        "crowding_s_51324",
+        "crowding_s_42"
+      ]
+    },
+    "wbf_diverse_three": {
+      "map50": 0.6866253120096827,
+      "map50_95": 0.29442820702297334,
+      "model_inference_seconds": 170.2136140240002,
+      "fusion_seconds": 1.0188209439999127,
+      "predictions": 6125,
+      "members": [
+        "crowding_s_51324",
+        "crowding_s_42",
+        "crowding_m"
+      ]
+    }
+  }
+}

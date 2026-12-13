@@ -1,0 +1,17 @@
+{
+  "model": "yolo11s-features",
+  "manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "completed_epochs": 25,
+  "best_sha256": "8cafb643548edcda1aba8ae43f78867ffc6fe42bf058d03e450f190c8be0a06f",
+  "metrics": {
+    "metrics/precision(B)": 1.0,
+    "metrics/recall(B)": 0.05714285714285714,
+    "metrics/mAP50(B)": 0.5285606060606061,
+    "metrics/mAP50-95(B)": 0.2099961229946524,
+    "fitness": 0.2099961229946524
+  },
+  "positive_only": true,
+  "validation_images": 22,
+  "validation_boxes": 35,
+  "validation_groups": 14
+}

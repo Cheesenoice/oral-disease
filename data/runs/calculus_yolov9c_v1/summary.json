@@ -1,0 +1,13 @@
+{
+  "model": "yolov9c",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "4a29e9571fb09ee50bf57394ccd5b927406b1b6eb96aefe677aff5e11408db19",
+  "metrics": {
+    "metrics/precision(B)": 0.5477663884606768,
+    "metrics/recall(B)": 0.5086782376502003,
+    "metrics/mAP50(B)": 0.5061487511198888,
+    "metrics/mAP50-95(B)": 0.22458895665112405,
+    "fitness": 0.22458895665112405
+  }
+}

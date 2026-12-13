@@ -1,0 +1,17 @@
+{
+  "method": "Cleanlab ObjectLab label-quality ranking on external train-only images",
+  "cleanlab_version": "2.7.1",
+  "project_checkpoint_sha256": "339f1ddcd097f5da1b71d6e785f17f420d7ec049884fdbdadc799a9a30c4d298",
+  "external_train_manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "images": 119,
+  "source_visual_groups_not_patient_ids": 57,
+  "images_flagged_by_default_issue_rule": 0,
+  "all_images_scored_and_ranked": 119,
+  "prediction_confidence_floor": 0.001,
+  "predictions_out_of_sample_for_external_images": true,
+  "source_validation_opened": false,
+  "source_test_opened": false,
+  "automatic_edits_or_exclusions": false,
+  "csv": "cleanlab_objectlab_train_review.csv",
+  "interpretation": "Ranked triage candidates only. Cross-domain disagreement is not proof of label error; image-level completeness is unverified, so empty annotations must be manually reviewed rather than treated as negatives."
+}

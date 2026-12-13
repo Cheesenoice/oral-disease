@@ -1,0 +1,22 @@
+{
+  "experiment": "mio_d2_mobilenetv3",
+  "manifest_sha256": "1cfc922049a915b03ff8b779ec94cf5ff987f762ee090efc0eae820379fdc6d8",
+  "checkpoint_sha256": "2c21e3fa664842324b63f92a89a2704943437f6e7cb931780e80362e71f1670b",
+  "best_epoch": 5,
+  "images": 112,
+  "groups": 102,
+  "image_macro_f1": 0.7483146067415731,
+  "group_macro_f1": 0.739237140811944,
+  "image_confusion": {
+    "gingivitis": {
+      "gingivitis": 54,
+      "healthy": 16
+    },
+    "healthy": {
+      "gingivitis": 11,
+      "healthy": 31
+    }
+  },
+  "d2_positive_images": 160,
+  "d2_predicted_positive": 160
+}

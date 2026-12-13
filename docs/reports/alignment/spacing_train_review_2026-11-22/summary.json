@@ -1,0 +1,19 @@
+{
+  "seed": 20261123,
+  "images": 48,
+  "groups": 48,
+  "positive_boxes": 82,
+  "source_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "image_width_height_verified_512": true,
+  "box_width_px_median": 15.0,
+  "box_width_px_p10": 7.55,
+  "box_width_px_p90": 31.900000000000006,
+  "box_area_pct_median": 0.09002685546875,
+  "box_area_pct_p10": 0.023775100708007812,
+  "box_area_pct_p90": 0.33336639404296875,
+  "box_width_under_8px": 9,
+  "box_width_under_16px": 44,
+  "all_files_hash_verified": true,
+  "source_test_opened": false,
+  "clinical_adjudication_performed": false
+}

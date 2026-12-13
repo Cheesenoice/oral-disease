@@ -1,0 +1,21 @@
+{
+  "addon_manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "addon_source_archive_sha256": "091923e87bbcd4aa5cd1eb93aa6ab0ee72ff3b522eb451c603ebb04d95abba98",
+  "base_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "base_source_archive_sha256": "5ba4fc0888d5ef007e3ae826ca7bbd12c254e77ddf7cf66babe48d1d4597e2b6",
+  "addon_train_images": 119,
+  "addon_train_groups": 57,
+  "addon_train_boxes": 216,
+  "base_train_valid_images_screened": 15511,
+  "base_source_test_opened": false,
+  "candidate_image_pairs_distance_le_5": 0,
+  "candidate_groups_distance_le_5": 0,
+  "candidate_groups_by_nearest_base_split": {},
+  "method": "exact SHA-256 provenance plus flip-aware 63-bit pHash nearest-neighbor screen; pHash <= 5 is a conservative review/exclusion candidate, not proof of duplication",
+  "limitations": [
+    "No source test was opened.",
+    "No patient IDs are verified.",
+    "No pHash match does not prove independence.",
+    "No label semantics or clinical correctness were reviewed by this script."
+  ]
+}

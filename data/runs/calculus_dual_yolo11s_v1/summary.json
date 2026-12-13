@@ -1,0 +1,35 @@
+{
+  "model": "yolo11s",
+  "source_test_used": false,
+  "patient_independence_verified": false,
+  "validations_reused_from_prior_development": true,
+  "validation_domains_may_overlap_each_other": true,
+  "selection_used_for_checkpoint": "closeup",
+  "selection_sha256": "2a28a3b6ce72421ae02a0b80b09ab1d7a7a17ce40ac3757715b276db92b6eab1",
+  "full_manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "crop_manifest_sha256": "4978269cc3b4d2ac98b874d79a7ea12b77a3bada795ba6df3d548d9cda00d7f4",
+  "best_sha256": "7a5e94badbb36e35046b64a0ff842283134d726fbb0f1e9a232dafd273ac91af",
+  "completed_epochs": 65,
+  "counts": {
+    "full_train": 97,
+    "crop_train": 30,
+    "full_val": 239,
+    "crop_val": 127
+  },
+  "metrics": {
+    "closeup": {
+      "metrics/precision(B)": 0.3988322965112777,
+      "metrics/recall(B)": 0.5590551181102362,
+      "metrics/mAP50(B)": 0.413989518151509,
+      "metrics/mAP50-95(B)": 0.1447100100933766,
+      "fitness": 0.1447100100933766
+    },
+    "full_image": {
+      "metrics/precision(B)": 0.45594513190718305,
+      "metrics/recall(B)": 0.41388518024032045,
+      "metrics/mAP50(B)": 0.36255677663700736,
+      "metrics/mAP50-95(B)": 0.15568170844694038,
+      "fitness": 0.15568170844694038
+    }
+  }
+}

@@ -1,0 +1,11 @@
+flowchart TD
+    A[Local crop] --> C[Shared ResNet18 encoder]
+    B[Context crop] --> C
+    C --> D[Local 512 features]
+    C --> E[Context 512 features]
+    D --> F[Concatenate and compute gate]
+    E --> F
+    D --> G[Feature-wise weighted mixture]
+    E --> G
+    F --> G
+    G --> H[Three-class head]

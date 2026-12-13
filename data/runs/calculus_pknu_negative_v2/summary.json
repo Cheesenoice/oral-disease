@@ -1,0 +1,56 @@
+{
+  "model": "calculus_pknu_negative",
+  "original_manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "pknu_manifest_sha256": "d48c5b975af0d1954d43488b172e00230020b3f534ab671a7a41ecb752b5119e",
+  "best_sha256": "8f5d9ade9fa9b2978242ca34ec13c7f8a2c9fba6d3e44c9fa3746d486b144d79",
+  "completed_epochs": 60,
+  "data_counts": {
+    "normal_train": 43,
+    "positive_train": 41,
+    "positive_with_pseudo": 0,
+    "pseudo_boxes": 0,
+    "validation": 21
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.5453099972140283,
+    "metrics/recall(B)": 0.5220293724966623,
+    "metrics/mAP50(B)": 0.5082251651489972,
+    "metrics/mAP50-95(B)": 0.2252625283489193,
+    "fitness": 0.2252625283489193
+  },
+  "pknu_image_flag_comparison": {
+    "teacher": {
+      "calculus": {
+        "images": 10,
+        "images_flagged": 10,
+        "groups": 9,
+        "groups_flagged": 9,
+        "total_boxes": 192
+      },
+      "normal": {
+        "images": 11,
+        "images_flagged": 11,
+        "groups": 10,
+        "groups_flagged": 10,
+        "total_boxes": 183
+      }
+    },
+    "candidate": {
+      "calculus": {
+        "images": 10,
+        "images_flagged": 1,
+        "groups": 9,
+        "groups_flagged": 1,
+        "total_boxes": 3
+      },
+      "normal": {
+        "images": 11,
+        "images_flagged": 1,
+        "groups": 10,
+        "groups_flagged": 1,
+        "total_boxes": 6
+      }
+    }
+  },
+  "confidence": 0.25
+}

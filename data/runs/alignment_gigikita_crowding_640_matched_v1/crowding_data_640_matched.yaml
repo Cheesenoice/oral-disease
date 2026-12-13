@@ -1,0 +1,6 @@
+names:
+- crowded
+nc: 1
+path: /kaggle/input/datasets/trihuynhviprovcl/dentalselfie-crowding-gigikita-v1/gigikita_crowding_train_valid
+train: train/images
+val: valid/images

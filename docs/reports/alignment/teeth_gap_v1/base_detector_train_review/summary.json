@@ -1,0 +1,22 @@
+{
+  "method": "project-only detector train-label disagreement queue (ObjectLab-inspired, not reproduced)",
+  "project_checkpoint_sha256": "339f1ddcd097f5da1b71d6e785f17f420d7ec049884fdbdadc799a9a30c4d298",
+  "project_train_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "external_train_manifest_sha256": "9c413bc2f2e811c22fb3e31f46f7ce584840fca75c5d6b99372ce17f1cb94036",
+  "external_train_images": 119,
+  "external_train_groups": 57,
+  "source_test_opened": false,
+  "external_validation_opened": false,
+  "confidence_threshold": 0.25,
+  "review_matching_iou": 0.5,
+  "images_with_any_disagreement": 102,
+  "disagreement_score_p50_p90_max": [
+    2,
+    3,
+    14
+  ],
+  "automatic_relabeling": false,
+  "caveat": "Cross-domain disagreement is only a review signal; do not treat it as proof that an annotation is wrong.",
+  "queue_csv": "disagreement_queue.csv",
+  "review_gallery": "top24_disagreement_gt_red_pred_blue.jpg"
+}

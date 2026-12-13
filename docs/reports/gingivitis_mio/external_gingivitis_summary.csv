@@ -1,0 +1,4 @@
+model,images,images_flagged,total_boxes,image_detection_rate
+adapt,313,13,53,0.04153354632587859
+baseline,313,313,3869,1.0
+mixed,313,1,7,0.003194888178913738

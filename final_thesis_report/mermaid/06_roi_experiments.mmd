@@ -1,0 +1,9 @@
+flowchart TD
+ A["Annotated gingival regions"] --> B["Extract paired local and contextual crops"]
+ B --> C["06.1 Custom CNN"]
+ B --> D["06.2 Scratch ResNet18"]
+ B --> E["06.3 Pretrained ResNet18"]
+ C & D & E --> F["07 Compare context fusion and ordinal supervision"]
+ F --> G["08-09 Revisit raw crops and class imbalance"]
+ G --> H["Balanced cross-entropy on raw crops<br/>57.40% validation macro-F1"]
+ G --> I["Probe pretrained representations<br/>and examine class-wise recall"]

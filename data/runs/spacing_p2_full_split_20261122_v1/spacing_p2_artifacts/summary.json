@@ -1,0 +1,79 @@
+{
+  "experiment": "matched_yolov8s_standard_vs_p2_architecture_comparison",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "source_test_opened": false,
+  "train_overlap_ids_removed": [
+    "2d317bf73290741503a7b773",
+    "84558726296547622c33c6cf",
+    "cdd4842bb15ff4a10286b1d2",
+    "d7f3e2f640c5c219cf0486d4"
+  ],
+  "train_images": 15030,
+  "train_target_boxes": 8223,
+  "primary_validation_images": 477,
+  "primary_validation_boxes": 215,
+  "sensitivity_images": 473,
+  "seed": 42,
+  "imgsz": 960,
+  "per_arm_epoch_cap": 50,
+  "batch_per_gpu": 8,
+  "parallel_training_wall_hours": 8.182,
+  "patient_independence_verified": false,
+  "negative_labels_clinically_verified": false,
+  "metrics": [
+    {
+      "arm": "YOLOv8s standard",
+      "cohort": "full_primary",
+      "images": 477,
+      "checkpoint_sha256": "1d459139d1ab88e8f1d98004a3da323ebe4fbbb871a8f1484b46765e72fc0cd2",
+      "metrics/precision(B)": 0.6653814695604674,
+      "metrics/recall(B)": 0.5162790697674419,
+      "metrics/mAP50(B)": 0.5348206571665368,
+      "metrics/mAP50-95(B)": 0.20951524724497794,
+      "fitness": 0.20951524724497794
+    },
+    {
+      "arm": "YOLOv8s standard",
+      "cohort": "known_pairs_excluded_secondary",
+      "images": 473,
+      "checkpoint_sha256": "1d459139d1ab88e8f1d98004a3da323ebe4fbbb871a8f1484b46765e72fc0cd2",
+      "metrics/precision(B)": 0.6581268854132457,
+      "metrics/recall(B)": 0.5117370892018779,
+      "metrics/mAP50(B)": 0.5302575007424639,
+      "metrics/mAP50-95(B)": 0.21053100276993084,
+      "fitness": 0.21053100276993084
+    },
+    {
+      "arm": "YOLOv8s-P2",
+      "cohort": "full_primary",
+      "images": 477,
+      "checkpoint_sha256": "7c6f42a1796d87f0fcf42db15c5e0b0666b8b81d2649b85c1795ac4d941911c8",
+      "metrics/precision(B)": 0.5901833724735388,
+      "metrics/recall(B)": 0.542560587235306,
+      "metrics/mAP50(B)": 0.491506466690254,
+      "metrics/mAP50-95(B)": 0.20101046247154306,
+      "fitness": 0.20101046247154306
+    },
+    {
+      "arm": "YOLOv8s-P2",
+      "cohort": "known_pairs_excluded_secondary",
+      "images": 473,
+      "checkpoint_sha256": "7c6f42a1796d87f0fcf42db15c5e0b0666b8b81d2649b85c1795ac4d941911c8",
+      "metrics/precision(B)": 0.5852663691034239,
+      "metrics/recall(B)": 0.539906103286385,
+      "metrics/mAP50(B)": 0.4871803369869251,
+      "metrics/mAP50-95(B)": 0.1995183884626187,
+      "fitness": 0.1995183884626187
+    }
+  ],
+  "p2_minus_standard_primary_delta": {
+    "metrics/mAP50(B)": -0.04331419047628282,
+    "metrics/mAP50-95(B)": -0.008504784773434887
+  },
+  "decision": "Do not promote P2; retain full-primary results as a negative/neutral method comparison",
+  "caveats": [
+    "Validation has been reused during development",
+    "Source labels are broad and not clinician adjudicated",
+    "No patient identifiers are available"
+  ]
+}

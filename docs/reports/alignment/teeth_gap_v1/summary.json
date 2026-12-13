@@ -1,0 +1,19 @@
+{
+  "source_sha256": "091923e87bbcd4aa5cd1eb93aa6ab0ee72ff3b522eb451c603ebb04d95abba98",
+  "source_test_opened": false,
+  "class_mapping": "source spaced (1) -> spacing (0); other source class ignored",
+  "scope": "positive-only image sampling; no confirmed image-level negatives",
+  "grouping": "source filename, exact bytes, pHash <=4, SIFT >=15 inliers and >=50% inlier ratio including flips; patient independence unknown",
+  "counts": {
+    "train": {
+      "images": 119,
+      "boxes": 216,
+      "groups": 57
+    },
+    "valid": {
+      "images": 22,
+      "boxes": 35,
+      "groups": 14
+    }
+  }
+}

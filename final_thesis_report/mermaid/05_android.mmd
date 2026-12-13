@@ -1,0 +1,8 @@
+flowchart LR
+ A[Camera or gallery] --> B{Patient choice}
+ B -->|Dental health| C[Caries calculus gingiva]
+ B -->|Smile alignment| D[Crowding spacing]
+ C --> E[On-device ONNX inference]
+ D --> E
+ E --> F[Boxes and local history]
+ F --> G[Optional local dentist review]

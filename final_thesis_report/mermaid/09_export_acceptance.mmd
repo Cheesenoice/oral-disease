@@ -1,0 +1,8 @@
+flowchart TD
+ A["Identify the selected checkpoint and record its hash"] --> B["Export a fixed-input FP32 ONNX graph"]
+ B --> C["Check output parity on approved examples"]
+ B --> D["Screen static INT8 quantization<br/>Calibrate with training images"]
+ D --> E["Compare size, counts and workstation CPU timing"]
+ C & E --> F["Retain FP32 for the five packaged models"]
+ F --> G["Exercise local routing and history on Android emulator"]
+ G --> H["Physical-device latency and independent phone accuracy<br/>require separate measurements"]

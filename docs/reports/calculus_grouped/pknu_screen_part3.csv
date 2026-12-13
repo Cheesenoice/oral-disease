@@ -1,0 +1,55 @@
+label,member,sha256,best_inliers,validation_match,mode
+calculus,dental calculus/Heavy/┐░┴⌡└╓└╜/13.jpg,36445e86f3c8e54d5f52b4085169f3a36e95e38107ccc8372d6b7b19a8941137,6,calculus_oral-disease.v1i.yolov8_calculus-884-_jpg.rf.0e209e9eab29ba34289cd7b458e273ca.jpg,flipped
+calculus,dental calculus/Heavy/┐░┴⌡└╓└╜/19.jpg,535c9077fd80e42cf22b62fe424dda03adecca45123b9b41edbca2329477f7ba,17,calculus_oral-disease.v1i.yolov8_calculus-994-_jpg.rf.5000c1a92538809f6be9beb487141d49.jpg,original
+calculus,dental calculus/Heavy/┐░┴⌡└╓└╜/6.jpg,89737f4c27c0e6efd4506ebb9c2bb1d5d85a85079dc57ce1331d38d15a54ccb1,7,calculus_oral-disease.v1i.yolov8_calculus-994-_jpg.rf.5000c1a92538809f6be9beb487141d49.jpg,original
+calculus,dental calculus/Heavy/┐░┴⌡└╓└╜/n00000003_000097.jpg,29af5b24e7188d9e168edbea03f8d6d130f11c6de54ab27dbffd6a7335274492,6,calculus_171_jpg.rf.c2df6d5d219b86140638073097330571.jpg,original
+calculus,dental calculus/Heavy/┐░┴⌡└╓└╜/n00000003_000165.jpg,ae3201cfc44a3f46f1748e642f312c660854f0f38c79d50661a41617052e2fc6,6,calculus_images-2-_jpeg_jpg.rf.e23298dc8ae817f8446de22411a5aa89.jpg,flipped
+calculus,dental calculus/Heavy/┐░┴⌡└╓└╜/n00000003_000176.jpg,ea9ee6392ab1e1cb4f57ed394498977779a3c576179ac3dc7e4ac7257e92e6b4,9,calculus_-1020-_jpg.rf.ce8aaabd9d58e71c70e2b3a3cc999ecf.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/8.jpg,16f57c33c9a58608549997c1ba5ede1df77cc3168be95270074224ea7ebccc39,6,calculus_images-2-_jpeg_jpg.rf.617ea4286a4de301ca496c2144ef3db0.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000021.jpg,3b4089fbcf409a831cc3e94abb0c80c7d229299afe6076f5feacf8991fa7e402,7,calculus_-1020-_jpg.rf.ce8aaabd9d58e71c70e2b3a3cc999ecf.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000031.jpg,7567a0854238fd79aa5d3fa700342c288121dc5d8f3424d7ea47afb31605e7f0,8,calculus_oral-disease.v1i.yolov8_calculus-1034-_jpg.rf.952787befa6cc8d8d1063fb950fafb35.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000046.jpg,63f0261fe09a819843e199f13f68c2d4f23bd6394cfbfabbda280783d36e0909,6,calculus_oral-disease.v1i.yolov8_calculus-67-_jpg.rf.7f4fb90f7a43672755d46ee45328e712.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000060.jpg,5cc8878ccd2356aa85ff61e054d01d4cdf4292c565fe30a8f46f65330f5553c0,7,calculus_oral-disease.v1i.yolov8_calculus-1189-_jpg.rf.316418b6ab087900e1e7f8eb511618df.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000077.jpg,45ca9670ad7636482d46f22391396e7054684170d5a667aa16e820af7ce87c1a,9,calculus_download_jpeg_jpg.rf.d7c6809a098b850d759a16c3cebc2cc9.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000087.jpg,450797f14f9ba3606c1e1a30bfc14b01ca8e3c6c160b153520b6d4232f44a799,7,calculus_-1040-_jpg.rf.f76ea89b1be5aac87cda8d0b71fb529a.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000099.jpg,f5c78e7e28ebe8514f3c1e338083cc62f75ce4e0222952579896b3b142d220e9,12,calculus_oral-disease.v1i.yolov8_calculus-955-_jpg.rf.5fd6fff73ad6f7d038f54d05fe0d542b.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000109.jpg,fb9f8bb7e7dd2a9589fb81f0ae62f520dd9720e22e77dc3b54969af8512fb542,7,calculus_oral-disease.v1i.yolov8_calculus-1178-_jpg.rf.e83c7d093c602bbca589a4ccd5c39591.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000126.jpg,5075d299602c05b4c71e840744b5884f099d31baeada7dafe7c03e8e289e60ec,4,calculus_oral-disease.v1i.yolov8_calculus-977-_jpg.rf.238b2bb56f00cb023f7cb401611a98e1.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000133.jpg,4aa422ff1de7ce93d146f6ac35afea21a57496bed3544d3e8e7433f1f895ba5a,16,calculus_-1137-_jpg.rf.53777d5e232bf050a63d83c565894cfc.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000138.jpg,9d0d8dc08e7de2212af9b05c04b734f4056831ac962b5f82def7672f0b98d738,6,calculus_images-4-_jpeg_jpg.rf.3a7cd9278d969b1e87ad1d6cb3d2d71e.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000148.jpg,fdad85867ac710d27c412e65ea37855a233bb8a10565ada0ab4acae3121b80be,6,calculus_download_jpeg_jpg.rf.fb28eafdf973c905d13f2d10f5ae0610.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000160.jpg,d8bef1b502d2bdff320d8275f15380785476130af8a0e8e89e6541ad0cdc182e,16,calculus_oral-disease.v1i.yolov8_calculus-955-_jpg.rf.5fd6fff73ad6f7d038f54d05fe0d542b.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000167.jpg,0e7d366b6dc4df91d9bc3d00b96dbcf129ae1ef4b3b4383ce2e5de48ddac6e18,7,calculus_oral-disease.v1i.yolov8_calculus-994-_jpg.rf.5000c1a92538809f6be9beb487141d49.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000180.jpg,82e7e83a7221051ebbbedd5c3e334d4b3abecf0337c0eff938810d2ab3c727ff,15,calculus_oral-disease.v1i.yolov8_calculus-308-_jpg.rf.d967638b3ef26509b86b27f47bf2c2fc.jpg,original
+calculus,dental calculus/Light/┐░┴⌡└╓└╜/n00000003_000188.jpg,6abba4b7a5a88af7822940fa968f86507c270e575d8245bea6f9f08b3f653201,6,calculus_171_jpg.rf.bec06215ca5d4c22aa5fbcf41298f5f4.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡╛°└╜/11.jpg,1eb50250eead41b5eea33a04afb2726bbd231f057cbd6744390eb0829ebe2f65,9,calculus_-1200-_jpg.rf.4e0a78835870c65f9c0e78b390a615a2.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000033.jpg,8999b71f5ee9a3c1a3e4e4d0160817465cc907c7c601de76eaf8eed8825e1261,8,calculus_-1189-_jpg.rf.7b09684537c3e76386359214f70c199f.jpg,original
+calculus,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000082.jpg,75ded5dcad6bad1b693f2429f28efa5954a93c756edd71a6686ad118cb46270c,7,calculus_-1076-_jpg.rf.6148266e8abbc6ac8e4c6006ea13dc16.jpg,original
+calculus,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000156.jpg,9a7f3c216008aa17e271d0250366a408b8dc9104b0dea93142439f11cd64e24f,11,calculus_20230328_133757_jpg.rf.79fbe8c9f3d13a1440b5bc355fb6a95c.jpg,flipped
+calculus,dental calculus/Light/┐░┴⌡╛°└╜/n00000003_000179.jpg,7ffd55e1d1986abe39690f1aea2d7495b92152820da22e28285552a518c5c78a,6,calculus_oral-disease.v1i.yolov8_calculus-994-_jpg.rf.5000c1a92538809f6be9beb487141d49.jpg,original
+normal,normal/┐░┴⌡└╓└╜/n00000003_000052.jpg,40bb0efcce8ee288c56b28027734216dc0bfb423bf9c33203f77daba3008b98a,5,calculus_-1259-_jpg.rf.792701ef2a66e7c1abb99583789d8e31.jpg,original
+normal,normal/┐░┴⌡└╓└╜/n00000003_000076.jpg,204319487a3bf060a2bd0990504ab9e716541626ea87acb0477dc12f4441fef4,6,calculus_images-2-_jpeg_jpg.rf.1b499816635d289f1701b7822a786536.jpg,original
+normal,normal/┐░┴⌡└╓└╜/n00000003_000106.jpg,ad86cfe11044082c0318b33e94c99956fed76a3c8e54391304023cbef1831f7b,9,calculus_oral-disease.v1i.yolov8_calculus-317-_jpg.rf.40e9fcb1636d81ff91696da90b70e5d7.jpg,original
+normal,normal/┐░┴⌡└╓└╜/n00000003_000125.jpg,9b3b70da760462ab6cd2b53a82ab6766966f5af658a6df543b4df50ce27205d6,5,calculus_oral-disease.v1i.yolov8_calculus-321-_jpg.rf.92fa3a9b5118c4457080b9cc8e1b7282.jpg,original
+normal,normal/┐░┴⌡└╓└╜/n00000003_000146.jpg,af19de2e8d9ae80792bcdec9552deff66bb50ab2aeb16dc5e64802c11ce65da8,9,calculus_oral-disease.v1i.yolov8_calculus-994-_jpg.rf.5000c1a92538809f6be9beb487141d49.jpg,flipped
+normal,normal/┐░┴⌡└╓└╜/n00000003_000177.jpg,3bed95ac96652df64a51d4cf00c3a6d7516318866a035577a91d999fd3a732a6,6,calculus_oral-disease.v1i.yolov8_calculus-475-_jpg.rf.56c2c7c1fd066d24271addc6d5e5ec11.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000002.jpg,57b2cd6478d2dff60b32768d93e37a9a02920198ba3cd144946873672966dab1,10,calculus_oral-disease.v1i.yolov8_calculus-321-_jpg.rf.92fa3a9b5118c4457080b9cc8e1b7282.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000010.jpg,1b23d50b84cc9656b40ea488f3535540b849d99a97a49eeea3678230ff1dc43c,9,calculus_-211-_jpg.rf.39900dd93598aa53b6cab1396f9c7426.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000015.jpg,f62f2a328b7246a85c9a13ef28b0fe13bc6c8fb6763a88974b6537c3b31ab685,17,calculus_oral-disease.v1i.yolov8_calculus-551-_jpg.rf.0dcfb2bd135ccad45401ca3aef00fd88.jpg,flipped
+normal,normal/┐░┴⌡╛°└╜/n00000003_000022.jpg,9d8448f499f37fa9f5b236ef241622653b69212d707965312f5364ab8b4fa46e,7,calculus_-118-_jpg.rf.c806e0fcd944ebcd58c97ae0e219b72d.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000027.jpg,52ee9d45ac80b4f3d54038d8c130359473f5ce8cc07cf67735bb93557c37dbfd,7,calculus_oral-disease.v1i.yolov8_calculus-1189-_jpg.rf.316418b6ab087900e1e7f8eb511618df.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000038.jpg,95193872847924c235c99ad8c336e22a1793bcfadb5f089e2a48a4d619d45ec7,9,calculus_oral-disease.v1i.yolov8_calculus-994-_jpg.rf.5000c1a92538809f6be9beb487141d49.jpg,flipped
+normal,normal/┐░┴⌡╛°└╜/n00000003_000042.jpg,c470ba07636e8573a84f4fe79ec4cc13b814b3836f699c0e228d6fdfd441aa30,6,calculus_-1210-_jpg.rf.791fc850a4814f6577b6adaf28f30e7e.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000050.jpg,f46886f61d8eb4a33e79f1ed70ba78740527abfc4b6a2bf09c06be8f638a24d3,8,calculus_oral-disease.v1i.yolov8_calculus-663-_jpg.rf.7158c08882cf086891e9f8f1cb43debf.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000058.jpg,62d8b113330bd216211cb77c6a27c9cf7fca1e50e59d798c69059b6ff5d06d69,15,calculus_images-2-_jpeg_jpg.rf.1b499816635d289f1701b7822a786536.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000063.jpg,49e78b439b07af7c3652daad0bac9d6388e7d28623bf2ae6aa02cd1a649394a6,0,,
+normal,normal/┐░┴⌡╛°└╜/n00000003_000075.jpg,4369477fbfad73dcb35222e2ae5cdbf437db7c77a5e42531e1d5cbed81540a2a,6,calculus_-640-_jpg.rf.86e70d8a1e0614c0eb6bdc86f31811b4.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000086.jpg,75fccacd3c0c52f44ca2dbeadf1f63dfc8df02aa706aadcb910c295825265ad8,7,calculus_images-2-_jpeg_jpg.rf.1b499816635d289f1701b7822a786536.jpg,flipped
+normal,normal/┐░┴⌡╛°└╜/n00000003_000104.jpg,a7d1a599a173d96262e673e3484a07c04399df960afe448525beb27c89a2f2e1,8,calculus_oral-disease.v1i.yolov8_calculus-1034-_jpg.rf.952787befa6cc8d8d1063fb950fafb35.jpg,flipped
+normal,normal/┐░┴⌡╛°└╜/n00000003_000113.jpg,99f614b56d288c5fa521674d6a9bc6da542f8e6f48750ad1c9c4ddc050b50991,8,calculus_oral-disease.v1i.yolov8_calculus-317-_jpg.rf.40e9fcb1636d81ff91696da90b70e5d7.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000119.jpg,4878fe93791adeea9cb3c6d60f1591a01c968e327511a2e7bcb3ed6eda640513,9,calculus_-29-_jpg.rf.7d0a3dc46fd00aef9d349b1629281153.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000130.jpg,10ec55ec09a67ae072b129b979a316f472ea089f29f54588d4b5eb01f7d39fd5,7,calculus_oral-disease.v1i.yolov8_calculus-590-_jpg.rf.26c7d9846db377adee6afb3220f47235.jpg,flipped
+normal,normal/┐░┴⌡╛°└╜/n00000003_000143.jpg,54345a186fa87e6712a3976c89faf96977edfd9ebb48b1dbaf57699e9a0ec0d5,8,calculus_images-2-_jpeg_jpg.rf.1b499816635d289f1701b7822a786536.jpg,flipped
+normal,normal/┐░┴⌡╛°└╜/n00000003_000175.jpg,2004c56969b66649e1c74de7dd7ff335fc70baa0ccc0f649ab14922d171d238b,10,calculus_oral-disease.v1i.yolov8_calculus-308-_jpg.rf.d967638b3ef26509b86b27f47bf2c2fc.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000190.jpg,04357207f1973221d3e273f8a30445f563ff8375de22ed96ada172ef6255e7d4,6,calculus_images-2-_jpeg_jpg.rf.1b499816635d289f1701b7822a786536.jpg,original
+normal,normal/┐░┴⌡╛°└╜/n00000003_000195.jpg,9ba42cfb2d30ff7334e2bafd7ab6437d46f53f33d4c18d47a84c1017217368d8,5,calculus_-1279-_jpg.rf.e56193bf64d26f0d7be7ec676d57810e.jpg,flipped

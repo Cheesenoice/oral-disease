@@ -1,0 +1,30 @@
+{
+  "model": "yolo26s",
+  "target": "source gap_or_spacing",
+  "source_manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "counts": {
+    "train": {
+      "images": 15034,
+      "positive_images": 4783,
+      "boxes": 8225
+    },
+    "valid": {
+      "images": 477,
+      "positive_images": 150,
+      "boxes": 215
+    }
+  },
+  "source_test_used": false,
+  "validation_reused": true,
+  "patient_independence_verified": false,
+  "source_negative_labels_clinically_verified": false,
+  "epochs_completed": 43,
+  "best_sha256": "339f1ddcd097f5da1b71d6e785f17f420d7ec049884fdbdadc799a9a30c4d298",
+  "metrics": {
+    "metrics/precision(B)": 0.7076991087146461,
+    "metrics/recall(B)": 0.5367056813940332,
+    "metrics/mAP50(B)": 0.5901742351443267,
+    "metrics/mAP50-95(B)": 0.24019832832823873,
+    "fitness": 0.24019832832823873
+  }
+}

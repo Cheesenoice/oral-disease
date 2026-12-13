@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,hashlib,nbformat
+root=Path.cwd();best=json.loads((root/'data/runs/calculus_mixed_dual_yolo26s_v1/summary.json').read_text())['best_sha256']
+for num,kind in [('14_45','balanced'),('14_46','balanced_transfer')]:
+ n=nbformat.read(root/'notebooks/calculus/14_43_calculus_mixed_dual_validation_yolo26s.ipynb',as_version=4)
+ n.cells[0].source=n.cells[0].source.replace('14.43',num.replace('_','.'))+'\n\nThis experiment balances training exposure across crop-domain visual groups by bounded replication. Replicated images are not new independent data. '+('The second stage continues from the mixed-domain YOLO26s checkpoint selected on this same close-up validation, so improvement is exploratory and affected by repeated validation selection.' if kind.endswith('transfer') else 'The comparison starts from generic COCO weights, matching the earlier mixed-domain initialization.')
+ insertion=nbformat.v4.new_markdown_cell('## 3b. Balance crop training groups\nSome visual groups contain only one training view, while others contain more than 20. Repeat existing crop training examples, up to four times each, until a group has at least 12 samples where possible. This changes training exposure, not validation images or the number of independent scenes.')
+ c=nbformat.v4.new_code_cell('''from collections import Counter, defaultdict\ngroup_rows=defaultdict(list)\nfor row in crop_frame[crop_frame.split=='train'].itertuples():group_rows[str(row.group)].append(row)\nassert len(group_rows)==20\nadded=0\nfor group,rows in sorted(group_rows.items()):\n    desired=min(12,len(rows)*4)\n    for i in range(max(0,desired-len(rows))):\n        row=rows[i % len(rows)];name='crop_'+row.output_image;src=target/'images/train'/name;label=target/'labels/train'/(Path(name).stem+'.txt')\n        extra_name=f'balanced_{group}_{i}_'+name\n        assert not (target/'images/train'/extra_name).exists()\n        shutil.copyfile(src,target/'images/train'/extra_name);shutil.copyfile(label,target/'labels/train'/(Path(extra_name).stem+'.txt'));added+=1\nprint('Crop groups:',len(group_rows),'replicas:',added,'unique crop photos:',156,'full-image photos:',97)\n''')
+ n.cells[8:8]=[insertion,c]
+ for cell in n.cells:
+  if cell.cell_type=='markdown' and '## 4. Train' in cell.source:cell.source+='\nTraining includes bounded visual-group balancing; evaluation uses the unchanged validations.'
+  if cell.cell_type=='code' and "model=YOLO('yolo26s.pt')" in cell.source and kind.endswith('transfer'):
+   cell.source=cell.source.replace("model=YOLO('yolo26s.pt')",f"expected_weight_sha='{best}'\ncandidates=[p for p in Path('/kaggle/input').rglob('best.pt') if hashlib.sha256(p.read_bytes()).hexdigest()==expected_weight_sha]\nassert len(candidates)==1,candidates\nprint('Using verified mixed-domain checkpoint',candidates[0]);model=YOLO(str(candidates[0]))")
+  if cell.cell_type=='code' and "'full_train_selection_sha256':" in cell.source:
+   cell.source=cell.source.replace("'model':'yolo26s'",f"'model':'yolo26s','method':'{kind}','balanced_replicas':added,'initial_checkpoint_sha256':{repr(best) if kind.endswith('transfer') else 'None'}")
+ name=f'{num}_calculus_{kind}_yolo26s.ipynb';stage=root/f'.venv/work/kaggle/calculus_{kind}_yolo26s';stage.mkdir(parents=True,exist_ok=True);nbformat.validate(n)
+ for cell in n.cells:
+  if cell.cell_type=='code' and not cell.source.startswith('%'):compile(cell.source,'notebook','exec')
+ nbformat.write(n,root/'notebooks/calculus'/name);nbformat.write(n,stage/name)
+ meta={'id':f'trihuynhviprovcl/ds-calculus-{kind.replace("_","-")}-26','title':f'DS Calculus {kind.replace("_"," ").title()} 26','code_file':name,'language':'python','kernel_type':'notebook','is_private':True,'enable_gpu':True,'enable_internet':True,'machine_shape':'NvidiaTeslaT4','dataset_sources':['singh868/multi-class-oral-disease-detection-dataset/1','trihuynhviprovcl/ds-calculus-crop-benchmark/1'],'competition_sources':[],'kernel_sources':['trihuynhviprovcl/ds-mixed-dual-yolo26s/1'] if kind.endswith('transfer') else []};(stage/'kernel-metadata.json').write_text(json.dumps(meta,indent=2),encoding='utf8');print(name)

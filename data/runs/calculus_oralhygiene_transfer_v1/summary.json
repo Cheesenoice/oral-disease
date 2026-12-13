@@ -1,0 +1,13 @@
+{
+  "model": "yolo11s-oralhygiene-transfer",
+  "manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "completed_epochs": 60,
+  "best_sha256": "ea04b15f466c59ba290962ea388a65039b60cced2170dd995dcdab0fa7128065",
+  "metrics": {
+    "metrics/precision(B)": 0.5483886515546705,
+    "metrics/recall(B)": 0.5350025172199785,
+    "metrics/mAP50(B)": 0.5180965811673375,
+    "metrics/mAP50-95(B)": 0.22546632697331156,
+    "fitness": 0.22546632697331156
+  }
+}

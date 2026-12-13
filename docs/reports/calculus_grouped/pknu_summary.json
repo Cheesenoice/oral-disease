@@ -1,0 +1,46 @@
+{
+  "source": "PKNU-PR-ML-Lab/calculus",
+  "image_level_labels_only": true,
+  "patient_identifiers_verified": false,
+  "cross_validation_filter": "whole groups excluded if any member >=8 SIFT/RANSAC inliers against frozen detector validation",
+  "grouping": "exact SHA256, flipped pHash <=4, SIFT>=15 inliers and >=0.5 inlier ratio",
+  "manifest_sha256": "d48c5b975af0d1954d43488b172e00230020b3f534ab671a7a41ecb752b5119e",
+  "counts": [
+    {
+      "split": "excluded_overlap_candidate",
+      "label": "calculus",
+      "images": 62,
+      "groups": 61
+    },
+    {
+      "split": "excluded_overlap_candidate",
+      "label": "normal",
+      "images": 53,
+      "groups": 47
+    },
+    {
+      "split": "train",
+      "label": "calculus",
+      "images": 41,
+      "groups": 38
+    },
+    {
+      "split": "train",
+      "label": "normal",
+      "images": 43,
+      "groups": 41
+    },
+    {
+      "split": "valid",
+      "label": "calculus",
+      "images": 10,
+      "groups": 9
+    },
+    {
+      "split": "valid",
+      "label": "normal",
+      "images": 11,
+      "groups": 10
+    }
+  ]
+}

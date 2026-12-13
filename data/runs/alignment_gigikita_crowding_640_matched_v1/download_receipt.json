@@ -1,0 +1,111 @@
+{
+  "run": "16.23 v1 - GigiKita YOLO11s 640 matched resolution control",
+  "kaggle_kernel": "trihuynhviprovcl/ds-crowding-yolo11s-640-matched-control-20261119",
+  "kaggle_kernel_version": 1,
+  "kaggle_kernel_url": "https://www.kaggle.com/code/trihuynhviprovcl/ds-crowding-yolo11s-640-matched-control-20261119/versions/1",
+  "retrieval": "Kaggle CLI kernels output after Kaggle browser download remained as .crdownload; browser partials hash-match best.pt",
+  "selected_artifact_file_count": 18,
+  "selected_artifact_total_bytes": 22684934,
+  "source_test_opened": false,
+  "manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "best_checkpoint_sha256": "b6dd62a8b3593488323272c8abc9117ad9ad99e05cf0bb6e3c3ac7fcc6aa3834",
+  "files": [
+    {
+      "path": "best.pt",
+      "bytes": 19175962,
+      "sha256": "b6dd62a8b3593488323272c8abc9117ad9ad99e05cf0bb6e3c3ac7fcc6aa3834"
+    },
+    {
+      "path": "BoxF1_curve.png",
+      "bytes": 104406,
+      "sha256": "f608f9490037b11e90ddd71790056c125440f20c939be7c561c0f8b5ed1e105c"
+    },
+    {
+      "path": "BoxP_curve.png",
+      "bytes": 111067,
+      "sha256": "1dd8f5e8f151bbd06c220b23a80e68a3d42287d78c3a210fd1fab1adb01c442a"
+    },
+    {
+      "path": "BoxPR_curve.png",
+      "bytes": 99201,
+      "sha256": "759dcc6da2c75f9e710c0cbccc98b708241e48ae42473f84628da36dff8bf8b9"
+    },
+    {
+      "path": "BoxR_curve.png",
+      "bytes": 102235,
+      "sha256": "8dc1783b003d5e88110187e57b496fa9e4234cb10a48d7ba5551b85817789374"
+    },
+    {
+      "path": "confusion_matrix.png",
+      "bytes": 106429,
+      "sha256": "0ff7ba93a47d541718bc806822b6baf8306525efbced0ca1dd0e34bddb5e26e4"
+    },
+    {
+      "path": "confusion_matrix_normalized.png",
+      "bytes": 103449,
+      "sha256": "7aa8157ec534ccdfd6f3789f9973e6d4280732a2c2f748b7bc8154d17d6d4487"
+    },
+    {
+      "path": "crowding_data_640_matched.yaml",
+      "bytes": 171,
+      "sha256": "07b9f53dc382b9a17c2c372fa0e2a97ebf017eef5e11140c2ed786105f831c4e"
+    },
+    {
+      "path": "resolution_comparison.json",
+      "bytes": 1763,
+      "sha256": "bc029ac82f959e55ac8ca673ba69bb93b5a8cc27fdd98f7451f1a3a4e3e7765e"
+    },
+    {
+      "path": "results.csv",
+      "bytes": 4832,
+      "sha256": "33033d6d115a2d6d5eb376a0cfcc39b1ded3983ed1e5a869c3e53e65aa9267b5"
+    },
+    {
+      "path": "results.png",
+      "bytes": 284821,
+      "sha256": "02893f847043ddafd4b607821a704373359bbedfb86246660ee5f866653eb0c4"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 1128,
+      "sha256": "28a4977644e1862fb9c5412a77b983b36b6ebdf0e67c8fe43a776255a023b5d3"
+    },
+    {
+      "path": "val_batch0_labels.jpg",
+      "bytes": 426596,
+      "sha256": "75b5684f7e43cd832102d7d19e0b3631265983e47650ea1b8e0d7bb2fef43735"
+    },
+    {
+      "path": "val_batch0_pred.jpg",
+      "bytes": 424700,
+      "sha256": "fbab642c148d40fdf5aa9e5f9a6b875c9725ed90c573610011e940d10587c2ee"
+    },
+    {
+      "path": "val_batch1_labels.jpg",
+      "bytes": 447357,
+      "sha256": "edebfd127fc8b0d2372e41ea60028030fe82b154ea9ca5a67285299847831185"
+    },
+    {
+      "path": "val_batch1_pred.jpg",
+      "bytes": 473780,
+      "sha256": "a1db4d80ff976442ad1c1681d9155e14419b2c8454d86ca52a41f64c2ff6e58c"
+    },
+    {
+      "path": "val_batch2_labels.jpg",
+      "bytes": 406693,
+      "sha256": "92f7d620ecb1392c290afe8c72ab6da128d0a02a8eaf3547301ca84cc81eac8e"
+    },
+    {
+      "path": "val_batch2_pred.jpg",
+      "bytes": 410344,
+      "sha256": "5cd748caae34451c850d394b2f60c2eeb35ce4ebd8e97cd3f782dcd3482d2383"
+    }
+  ],
+  "metrics": {
+    "precision": 0.6417654162376523,
+    "recall": 0.6506976478233882,
+    "mAP50": 0.6662866937995477,
+    "mAP50_95": 0.3070401886463051
+  },
+  "training_hours": 0.761
+}

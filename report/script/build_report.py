@@ -173,7 +173,7 @@ def main():
             notebook_rows.append([f"[{label}](../{path})",purpose,state])
     notebook_table=table(pd.DataFrame(notebook_rows,columns=["Notebook","Task and research role","Actual status"]))
 
-    write("README.md",f'''# DentalSelfie: Supervisor Progress Report
+    write("OCTOBER_PROGRESS.md",f'''# DentalSelfie: Supervisor Progress Report
 
 **Reporting date: 23 October 2026. Evidence cutoff: completed work through 22 October 2026.**
 

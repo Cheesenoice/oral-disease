@@ -1,0 +1,41 @@
+{
+  "experiment": "screened_positive_training_data_addition",
+  "model": "YOLO26s COCO pretrained",
+  "seed": 42,
+  "imgsz": 640,
+  "requested_epochs": 35,
+  "completed_epochs": 35,
+  "base_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "addon_manifest_sha256": "31612fb7b14d44bfb5c423b103a10c0e9ab304bf810c09eeecb6f9e2923c3782",
+  "base_train_images": 5516,
+  "addon_train_images": 267,
+  "addon_boxes": 451,
+  "primary_validation_images": 1357,
+  "source_test_used": false,
+  "patient_independence_verified": false,
+  "negative_labels_clinically_verified": false,
+  "candidate_checkpoint_sha256": "dadb715fa337c87093814733c5dd324e75306aeb52428c9536eec24460552753",
+  "metrics": {
+    "precision": 0.6845930730146765,
+    "recall": 0.6587374199451053,
+    "mAP50": 0.6976437242646572,
+    "mAP50_95": 0.32761327096568726
+  },
+  "reference_metrics": {
+    "precision": 0.7104,
+    "recall": 0.6552,
+    "mAP50": 0.6875,
+    "mAP50_95": 0.3133
+  },
+  "metric_delta": {
+    "precision": -0.025806926985323497,
+    "recall": 0.003537419945105258,
+    "mAP50": 0.01014372426465715,
+    "mAP50_95": 0.014313270965687241
+  },
+  "training_hours": 0.5832,
+  "gpus_visible": [
+    "Tesla T4",
+    "Tesla T4"
+  ]
+}

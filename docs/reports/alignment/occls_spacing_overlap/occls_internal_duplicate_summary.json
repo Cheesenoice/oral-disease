@@ -1,0 +1,20 @@
+{
+  "train_images": 834,
+  "valid_images": 42,
+  "test_opened": false,
+  "exact_pairs": 23,
+  "phash_pairs_le_6": 5834,
+  "pair_counts_by_split": {
+    "train_train": 5688,
+    "train_valid": 144,
+    "valid_valid": 25
+  },
+  "review_tier_counts": {
+    "within_train_phash_only": 5665,
+    "strong_visual_match_candidate": 165,
+    "exact_bytes": 23,
+    "pHash_candidate_only": 4
+  },
+  "sift_refinement_run": true,
+  "note": "SIFT is run for cross-split and validation-internal pHash candidates only. The many within-train pHash collisions are not treated as duplicates; exact hashes and source filename lineage are used for train de-duplication. This does not establish patient IDs or prove that no other visual overlap exists."
+}

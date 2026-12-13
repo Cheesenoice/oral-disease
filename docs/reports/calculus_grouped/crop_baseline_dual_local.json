@@ -1,0 +1,26 @@
+{
+  "checkpoint_sha256": "c90f551075d0c235b98459a67c8a62196d2923d56dbe0e8a15ead7bbcaf2210e",
+  "ultralytics": "8.4.183",
+  "device": "cpu",
+  "validation_counts": {
+    "pretty": 127,
+    "hard": 26
+  },
+  "metrics": {
+    "pretty": {
+      "metrics/precision(B)": 0.7632777727350223,
+      "metrics/recall(B)": 0.6850393700787402,
+      "metrics/mAP50(B)": 0.7243263250452678,
+      "metrics/mAP50-95(B)": 0.29147188692700304,
+      "fitness": 0.29147188692700304
+    },
+    "hard": {
+      "metrics/precision(B)": 0.019867549668874173,
+      "metrics/recall(B)": 0.020618556701030927,
+      "metrics/mAP50(B)": 0.002764957264957265,
+      "metrics/mAP50-95(B)": 0.000735739991003149,
+      "fitness": 0.000735739991003149
+    }
+  },
+  "note": "Exploratory repeatedly-used source validation; hard subset from overlap screen; no verified patient independence."
+}

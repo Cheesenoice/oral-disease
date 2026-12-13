@@ -1,0 +1,57 @@
+{
+  "experiment": "matched_checkpoint_full_vs_camera_ready_evaluation",
+  "manifest_sha256": "38cba07194707131b629b020ea9078d487dd397e13221d88075ca8d9cf7a3e9b",
+  "decision_file_sha256": "5f97eed124e05d0617f31e08819edf313105488cc26304e3109529a7e4c9e713",
+  "camera_ready_count": 167,
+  "camera_ready_positive_images": 56,
+  "camera_ready_boxes": 80,
+  "validation_reused": true,
+  "camera_ready_is_nested_posthoc_subgroup": true,
+  "patient_independence_verified": false,
+  "source_test_opened": false,
+  "protocol": {
+    "ultralytics": "8.4.183",
+    "imgsz": 640,
+    "batch": 16,
+    "conf": "Ultralytics default 0.001",
+    "iou": "Ultralytics default 0.7"
+  },
+  "checkpoint_sha256": {
+    "ciou_control": "9f2e23680d6c66995b6b754673dcac5adb9d6e44d12e05bf6cd67eed5c9328e9",
+    "ciou_nwd": "1acdcde12363e3e36a3f9cdb601923e1c0b01c59d04fa47db24095162f419197"
+  },
+  "metrics": {
+    "ciou_control": {
+      "full_477": {
+        "metrics/precision(B)": 0.6613897977960749,
+        "metrics/recall(B)": 0.5302325581395348,
+        "metrics/mAP50(B)": 0.5708992543122944,
+        "metrics/mAP50-95(B)": 0.22421179463038987,
+        "fitness": 0.22421179463038987
+      },
+      "camera_ready_167": {
+        "metrics/precision(B)": 0.6988074752434755,
+        "metrics/recall(B)": 0.5510471974879563,
+        "metrics/mAP50(B)": 0.5891566465843756,
+        "metrics/mAP50-95(B)": 0.22057448275676608,
+        "fitness": 0.22057448275676608
+      }
+    },
+    "ciou_nwd": {
+      "full_477": {
+        "metrics/precision(B)": 0.6634135528630999,
+        "metrics/recall(B)": 0.5953488372093023,
+        "metrics/mAP50(B)": 0.6067576111228782,
+        "metrics/mAP50-95(B)": 0.24289480491364338,
+        "fitness": 0.24289480491364338
+      },
+      "camera_ready_167": {
+        "metrics/precision(B)": 0.6860422144391424,
+        "metrics/recall(B)": 0.65,
+        "metrics/mAP50(B)": 0.630441586972153,
+        "metrics/mAP50-95(B)": 0.24919714056968711,
+        "fitness": 0.24919714056968711
+      }
+    }
+  }
+}

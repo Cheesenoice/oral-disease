@@ -1,0 +1,74 @@
+{
+  "balanced": {
+    "gingivitis": {
+      "images": 65,
+      "images_flagged": 59,
+      "groups": 62,
+      "groups_flagged": 57,
+      "group_flag_rate": 0.9193548387096774,
+      "group_bootstrap_95_percentile_interval": [
+        0.8387096774193549,
+        0.9838709677419355
+      ]
+    },
+    "healthy": {
+      "images": 47,
+      "images_flagged": 30,
+      "groups": 40,
+      "groups_flagged": 25,
+      "group_flag_rate": 0.625,
+      "group_bootstrap_95_percentile_interval": [
+        0.475,
+        0.775
+      ]
+    }
+  },
+  "consensus": {
+    "gingivitis": {
+      "images": 65,
+      "images_flagged": 59,
+      "groups": 62,
+      "groups_flagged": 56,
+      "group_flag_rate": 0.9032258064516129,
+      "group_bootstrap_95_percentile_interval": [
+        0.8225806451612904,
+        0.967741935483871
+      ]
+    },
+    "healthy": {
+      "images": 47,
+      "images_flagged": 33,
+      "groups": 40,
+      "groups_flagged": 30,
+      "group_flag_rate": 0.75,
+      "group_bootstrap_95_percentile_interval": [
+        0.6,
+        0.875
+      ]
+    }
+  },
+  "single_teacher": {
+    "gingivitis": {
+      "images": 65,
+      "images_flagged": 62,
+      "groups": 62,
+      "groups_flagged": 59,
+      "group_flag_rate": 0.9516129032258065,
+      "group_bootstrap_95_percentile_interval": [
+        0.8870967741935484,
+        1.0
+      ]
+    },
+    "healthy": {
+      "images": 47,
+      "images_flagged": 39,
+      "groups": 40,
+      "groups_flagged": 32,
+      "group_flag_rate": 0.8,
+      "group_bootstrap_95_percentile_interval": [
+        0.675,
+        0.925
+      ]
+    }
+  }
+}

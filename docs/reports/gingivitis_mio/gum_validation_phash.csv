@@ -1,0 +1,226 @@
+source,split,distance,match
+SANO/001 - SI.JPG,train,22,368d6c237b65536a9c19.jpg
+SANO/003- SI.JPG,train,22,6e27814f66cbc61f0700.jpg
+SANO/007 - SI.JPG,train,24,37d97ca04bf38985451f.jpg
+SANO/010 - SI.JPG,train,24,c1f40e79c80f12ecb7df.jpg
+SANO/011 - SI.JPG,train,20,02fb7b49cf799def649a.jpg
+SANO/012 - SI.JPG,train,24,5a6a593b0c8568c6f00c.jpg
+SANO/013 - SI.JPG,train,16,8871a2fc46d555f2ec04.jpg
+SANO/014 - SI.JPG,eval,20,654601c47d8ba6aa3fe0.jpg
+SANO/021 - SI.JPG,train,22,79937032b8d0d4e0aee3.jpg
+SANO/023 - SI.JPG,eval,22,6e27814f66cbc61f0700.jpg
+SANO/024 - SI.JPG,train,22,8871a2fc46d555f2ec04.jpg
+SANO/027 - SI.JPG,train,22,654601c47d8ba6aa3fe0.jpg
+SANO/028 - SI.JPG,train,22,825e3d87e5d158fe4b1b.jpg
+SANO/029 - SI.JPG,train,24,1dbe6c79589839310a65.jpg
+SANO/030 - SI.JPG,train,22,71da3ab5a69ba53ec2d8.jpg
+SANO/031 - SI.JPG,train,22,368d6c237b65536a9c19.jpg
+SANO/034 - SI.JPG,train,24,654601c47d8ba6aa3fe0.jpg
+SANO/036 - SI.JPG,train,22,79937032b8d0d4e0aee3.jpg
+SANO/037 - SI.JPG,train,20,20c556a28801dcbf0747.jpg
+SANO/040 - SI.JPG,train,20,48d00c6aa173fa1905d6.jpg
+SANO/044 - SI.JPG,eval,18,daab531c8832733ab93d.jpg
+SANO/045 - SI.JPG,train,14,b90994603e562fe9e321.jpg
+SANO/049 - SI.JPG,train,22,6e27814f66cbc61f0700.jpg
+SANO/055 - SI.JPG,train,22,51238b21984a8a9ec8a4.jpg
+SANO/058 - SI.JPG,eval,20,9f520806c39e9a850b1d.jpg
+SANO/060 - SI.JPG,eval,22,49d2930f5bb845e40223.jpg
+SANO/061 - SI.JPG,eval,20,022a437cfb8b02d08e59.jpg
+SANO/067 - SI.JPG,train,20,48d00c6aa173fa1905d6.jpg
+SANO/071 - SI.JPG,train,24,3119cf583535416eedd6.jpg
+SANO/072 - SI.JPG,train,20,f5ecdd4a4512e6a081e0.jpg
+SANO/073 - SI.JPG,train,20,825e3d87e5d158fe4b1b.jpg
+SANO/075 - SI.JPG,train,18,1e24505afba1ae100cb2.jpg
+SANO/079 - SI.JPG,train,22,66b1afec86dbfdf92df9.jpg
+SANO/080 - SI.JPG,train,20,77197b31b1b9ded48f15.jpg
+SANO/082 - SI.JPG,train,24,0115edb823d4b9eee24f.jpg
+SANO/084 - SI.JPG,train,20,3119cf583535416eedd6.jpg
+SANO/087 - SI.JPG,train,22,3b8afdcc3dcfc6bcc907.jpg
+SANO/088 - SI.JPG,eval,18,6e27814f66cbc61f0700.jpg
+SANO/089 - SI.JPG,eval,24,48d00c6aa173fa1905d6.jpg
+SANO/090 - SI.JPG,train,18,80c8c6f5c9a53e27b55c.jpg
+SANO/091 - SI.JPG,train,22,3e4254fcfaacf4f2794e.jpg
+SANO/093 - SI.JPG,train,24,1df65801c17b5f8fd106.jpg
+SANO/097 - SI.JPG,train,20,7bd470b51d71f3fff24d.jpg
+SANO/099 - SI.JPG,train,24,eacb80c76fa07d112daf.jpg
+SANO/101 - SI.JPG,train,20,8269e1c6e786eace2196.jpg
+SANO/106 - SI.JPG,train,20,01270917ae72f0b1002c.jpg
+SANO/107 - SI.JPG,eval,24,1db0c46bbe85ca644f3d.jpg
+SANO/108 - SI.JPG,train,22,20c556a28801dcbf0747.jpg
+SANO/109 - SI.JPG,train,18,1e24505afba1ae100cb2.jpg
+SANO/114 - SI.JPG,train,22,49d2930f5bb845e40223.jpg
+SANO/115 - SI.JPG,eval,20,3b8afdcc3dcfc6bcc907.jpg
+SANO/116 - SI.JPG,eval,24,1dbe6c79589839310a65.jpg
+SANO/118 - SI.JPG,train,20,c0a21652cb06ca1b62cc.jpg
+SANO/122 - SI.JPG,train,22,71da3ab5a69ba53ec2d8.jpg
+SANO/124 - SI.JPG,train,22,7bd470b51d71f3fff24d.jpg
+SANO/127 - SI.JPG,train,22,08e48887f8c9d9247b6c.jpg
+SANO/132 - SI.JPG,eval,16,e6f16f9095ed3a8772c5.jpg
+SANO/135 - SI.JPG,train,20,02fb7b49cf799def649a.jpg
+SANO/144 - SI.JPG,train,24,48d00c6aa173fa1905d6.jpg
+SANO/145 - SI.JPG,train,22,cd004186d6edef1ad17b.jpg
+SANO/147 - SI.JPG,train,24,47e8923dfaadc61ea42a.jpg
+SANO/149 - SI.JPG,train,20,01270917ae72f0b1002c.jpg
+SANO/152 - SI.JPG,train,22,01270917ae72f0b1002c.jpg
+SANO/153 - SI.JPG,train,20,d103ed72e25536edee4d.jpg
+SANO/157 - SI.JPG,train,22,3b8afdcc3dcfc6bcc907.jpg
+SANO/160 - SI.JPG,train,20,2a180987399c54b23f12.jpg
+SANO/162 - SI.JPG,train,18,8ecbc6c1f164afaa7aa7.jpg
+SANO/165 - SI.JPG,train,18,48d00c6aa173fa1905d6.jpg
+SANO/172 - SI.JPG,train,24,0115edb823d4b9eee24f.jpg
+SANO/173 - SI.JPG,train,20,968e7e7a7484de73e11b.jpg
+SANO/174 - SI.JPG,train,22,4bbf4a08d270b01e347f.jpg
+SANO/177 - SI.JPG,eval,18,404d0e6748984e97b40c.jpg
+SANO/180 - SI.JPG,eval,20,69ef6df6d799ceaa9b80.jpg
+SANO/181 - SI.JPG,train,20,c0a21652cb06ca1b62cc.jpg
+SANO/188 - SI.JPG,train,22,1dbe6c79589839310a65.jpg
+SANO/190 - SI.JPG,train,20,8871a2fc46d555f2ec04.jpg
+SANO/192 - SI.JPG,train,22,02fb7b49cf799def649a.jpg
+SANO/193 - SI.JPG,eval,22,6f17e1ad44f2c1eda35c.jpg
+SANO/194 - SI.JPG,train,20,ea050579132fe28d4d33.jpg
+SANO/195 - SI.JPG,train,24,49d2930f5bb845e40223.jpg
+SANO/198 - SI.JPG,train,22,7bd470b51d71f3fff24d.jpg
+SANO/206 - SI.JPG,train,20,47e8923dfaadc61ea42a.jpg
+SANO/207 - SI.JPG,eval,20,022a437cfb8b02d08e59.jpg
+SANO/213 - SI.JPG,train,20,77197b31b1b9ded48f15.jpg
+SANO/218 - SI.JPG,train,22,1f026bd30d181a2d2689.jpg
+SANO/223 - SI.JPG,train,22,13db1664c1d60e04f0ea.jpg
+SANO/225 - SI.JPG,train,20,2620144c16c4a74e08a1.jpg
+SANO/227 - SI.JPG,train,20,20c556a28801dcbf0747.jpg
+SANO/230 - SI.JPG,train,22,368d6c237b65536a9c19.jpg
+SANO/231 - SI.JPG,train,16,daab531c8832733ab93d.jpg
+SANO/234 - SI.JPG,train,20,80c8c6f5c9a53e27b55c.jpg
+SANO/236 - SI.JPG,train,18,b6519fdea297b135588d.jpg
+SANO/238 - SI.JPG,train,18,b6519fdea297b135588d.jpg
+SANO/242 - SI.JPG,train,24,7c3ead1be91daf023183.jpg
+SANO/244 - SI.JPG,train,20,02fb7b49cf799def649a.jpg
+SANO/245 - SI.JPG,train,24,0efbd65f57919f6d9541.jpg
+SANO/248 - SI.JPG,eval,16,d3fd01c7b1b6e9c79867.jpg
+SANO/255 - SI.JPG,train,20,1f659b8224c71c7f7c7f.jpg
+SANO/259 - SI.JPG,train,24,022a437cfb8b02d08e59.jpg
+SANO/264 - SI.JPG,train,22,1f659b8224c71c7f7c7f.jpg
+SANO/265 - SI.JPG,eval,18,80c8c6f5c9a53e27b55c.jpg
+SANO/274 - SI.JPG,train,20,1df8d2c7bae14c477af2.jpg
+SANO/283 - SI.JPG,train,22,6e27814f66cbc61f0700.jpg
+SANO/287 - SI.JPG,train,22,1f026bd30d181a2d2689.jpg
+SANO/293 - SI.JPG,train,20,4dc9db316b79f6b1aa11.jpg
+SANO/295 - SI.JPG,train,22,fa5efe3ae400f0ba6179.jpg
+SANO/314 - SI.JPG,train,20,77197b31b1b9ded48f15.jpg
+SANO/320 - SI.JPG,train,22,4cbbdee02016e1142a8e.jpg
+SANO/322 - SI.JPG,train,22,1dbe6c79589839310a65.jpg
+SANO/323 - SI.JPG,train,24,1dbe6c79589839310a65.jpg
+SANO/326 - SI.JPG,eval,20,c0a21652cb06ca1b62cc.jpg
+SANO/331 - SI.JPG,eval,22,0115edb823d4b9eee24f.jpg
+SANO/332 - SI.JPG,train,22,59b4e7630e245d6bc9ba.jpg
+SANO/336 - SI.JPG,train,22,79937032b8d0d4e0aee3.jpg
+SANO/337 - SI.JPG,train,22,4bbf4a08d270b01e347f.jpg
+SANO/338 - SI.JPG,train,16,1f659b8224c71c7f7c7f.jpg
+SANO/351 - SI.JPG,eval,22,49d2930f5bb845e40223.jpg
+SANO/352 - SI.JPG,train,22,1df8d2c7bae14c477af2.jpg
+SANO/364 - SI.JPG,eval,22,59b4e7630e245d6bc9ba.jpg
+SANO/368 - SI.JPG,train,18,654601c47d8ba6aa3fe0.jpg
+SANO/369 - SI.JPG,train,24,02fb7b49cf799def649a.jpg
+SANO/370 - SI.JPG,train,22,1df8d2c7bae14c477af2.jpg
+SANO/373 - SI.JPG,eval,22,d3fd01c7b1b6e9c79867.jpg
+SANO/381 - SI.JPG,train,18,48d00c6aa173fa1905d6.jpg
+SANO/383 - SI.JPG,train,16,99852a06d271ee5bd828.jpg
+SANO/387 - SI.JPG,train,18,368d6c237b65536a9c19.jpg
+SANO/390 - SI.JPG,train,22,d3fd01c7b1b6e9c79867.jpg
+SANO/396 - SI.JPG,train,22,d3fd01c7b1b6e9c79867.jpg
+SANO/397 - SI.JPG,train,24,2205bd8a87c6798c8627.jpg
+SANO/399 - SI.JPG,train,22,77197b31b1b9ded48f15.jpg
+SANO/404 - SI.JPG,train,20,79937032b8d0d4e0aee3.jpg
+SANO/406 - SI.JPG,train,20,7c3ead1be91daf023183.jpg
+SANO/411 - SI.JPG,train,20,02fb7b49cf799def649a.jpg
+SANO/412 - SI.JPG,train,20,02fb7b49cf799def649a.jpg
+SANO/413 - SI.JPG,train,22,7dbca7f066f0a2ff61d0.jpg
+SANO/415 - SI.JPG,train,20,e2727f68b00eb2be1d5b.jpg
+SANO/416 - SI.JPG,eval,18,7bd470b51d71f3fff24d.jpg
+SANO/418 - SI.JPG,train,18,e121fb6f476f67546781.jpg
+SANO/419 - SI.JPG,train,22,654601c47d8ba6aa3fe0.jpg
+SANO/420 - SI.JPG,train,24,08e48887f8c9d9247b6c.jpg
+SANO/426 - SI.JPG,train,22,022a437cfb8b02d08e59.jpg
+SANO/428 - SI.JPG,train,20,26da8f0d1406f492f46a.jpg
+SANO/429 - SI.JPG,train,22,4bbf4a08d270b01e347f.jpg
+SANO/433 - SI.JPG,train,20,0115edb823d4b9eee24f.jpg
+SANO/435 - SI.JPG,train,22,88e891cf2aa63c9f26eb.jpg
+SANO/438 - SI.JPG,train,22,7dbca7f066f0a2ff61d0.jpg
+SANO/439 - SI.JPG,train,24,01270917ae72f0b1002c.jpg
+SANO/440 - SI.JPG,train,20,5a6a593b0c8568c6f00c.jpg
+SANO/441 - SI.JPG,train,22,02fb7b49cf799def649a.jpg
+SANO/442 - SI.JPG,train,16,37d97ca04bf38985451f.jpg
+SANO/443 - SI.JPG,eval,14,6e27814f66cbc61f0700.jpg
+SANO/446 - SI.JPG,train,22,cd004186d6edef1ad17b.jpg
+SANO/449 - SI.JPG,eval,20,404d0e6748984e97b40c.jpg
+SANO/452 - SI.JPG,train,24,1505f51be2ecfa6103ba.jpg
+SANO/453 - SI.JPG,train,22,6e27814f66cbc61f0700.jpg
+SANO/454 - SI.JPG,eval,22,1df8d2c7bae14c477af2.jpg
+SANO/459 - SI.JPG,eval,20,d3fd01c7b1b6e9c79867.jpg
+SANO/469 - SI.JPG,train,22,2620144c16c4a74e08a1.jpg
+SANO/473 - SI.JPG,eval,20,b6519fdea297b135588d.jpg
+SANO/495 - SI.JPG,train,22,f1da836e627ac2173ea7.jpg
+SANO/499 - SI.JPG,eval,24,02fb7b49cf799def649a.jpg
+SANO/501 - SI.jpg,eval,18,30b0201b8c2c5f30da10.jpg
+SANO/502 - SI.jpg,train,18,1f659b8224c71c7f7c7f.jpg
+SANO/503.jpg,train,22,99effc4514fd7eb4a65b.jpg
+SANO/505 - SI.jpg,train,18,cc7ed595baacf406be54.jpg
+SANO/506 - SI.png,train,22,6e27814f66cbc61f0700.jpg
+SANO/507 - SI.jpg,eval,16,ab078320517d1e241d12.jpg
+SANO/508 SI.jpg,train,22,c0a21652cb06ca1b62cc.jpg
+SANO/509 - SI.jpg,train,20,99852a06d271ee5bd828.jpg
+SANO/510 - SI.jpg,train,20,2205bd8a87c6798c8627.jpg
+SANO/511 - SI.png,train,18,01270917ae72f0b1002c.jpg
+SANO/512 - SI.jpg,train,18,fe044bda1314142c6204.jpg
+SANO/513 - SI.png,train,18,01270917ae72f0b1002c.jpg
+SANO/514 - SI.png,eval,20,aa947be0a8a600557eee.jpg
+SANO/515 - SI.png,eval,18,80c8c6f5c9a53e27b55c.jpg
+SANO/516 - SI.png,train,20,022a437cfb8b02d08e59.jpg
+SANO/517.jpg,train,24,2a180987399c54b23f12.jpg
+SANO/518.jpg,train,22,99effc4514fd7eb4a65b.jpg
+SANO/519.jpg,train,20,30b0201b8c2c5f30da10.jpg
+SANO/520.jpg,train,22,1df65801c17b5f8fd106.jpg
+SANO/521.jpg,train,18,e245edf9fefdb46bda48.jpg
+SANO/522.jpg,train,22,4521dddefe9fa5856a8c.jpg
+SANO/523.jpg,train,24,02fb7b49cf799def649a.jpg
+SANO/524.png,train,24,1df65801c17b5f8fd106.jpg
+SANO/525.jpg,train,20,1f659b8224c71c7f7c7f.jpg
+SANO/526.jpg,eval,18,6f5e0231176cefb3e3ca.jpg
+SANO/527.jpg,eval,20,022a437cfb8b02d08e59.jpg
+SANO/528.jpg,train,22,ea050579132fe28d4d33.jpg
+SANO/529.jpg,eval,20,01270917ae72f0b1002c.jpg
+SANO/530.jpg,train,20,30b0201b8c2c5f30da10.jpg
+SANO/531.jpg,train,18,e245edf9fefdb46bda48.jpg
+SANO/532.jpg,train,22,4521dddefe9fa5856a8c.jpg
+SANO/533.jpg,train,24,02fb7b49cf799def649a.jpg
+SANO/534.jpg,train,20,1f659b8224c71c7f7c7f.jpg
+SANO/535.jpg,train,22,1df65801c17b5f8fd106.jpg
+SANO/536.jpg,eval,18,6f5e0231176cefb3e3ca.jpg
+SANO/537.jpg,eval,20,022a437cfb8b02d08e59.jpg
+SANO/538.jpg,train,22,ea050579132fe28d4d33.jpg
+SANO/539.jpg,eval,20,01270917ae72f0b1002c.jpg
+SANO/787.JPG,train,18,11ad2154a5c647d33df0.jpg
+SANO/788.JPG,train,16,26da8f0d1406f492f46a.jpg
+SANO/789.JPG,eval,20,9da5eafb1dd707d18428.jpg
+SANO/790.JPG,train,18,0115edb823d4b9eee24f.jpg
+SANO/791.JPG,eval,18,4521dddefe9fa5856a8c.jpg
+SANO/792.JPG,train,20,11ad2154a5c647d33df0.jpg
+SANO/793.JPG,train,20,2620144c16c4a74e08a1.jpg
+SANO/794.JPG,eval,16,49c261466a80d378bf78.jpg
+SANO/795.JPG,train,18,49c261466a80d378bf78.jpg
+SANO/796.JPG,train,18,7db2e62b93de0b5dc2e4.jpg
+SANO/797.JPG,train,20,4bbf4a08d270b01e347f.jpg
+SANO/798.JPG,train,18,4521dddefe9fa5856a8c.jpg
+SANO/799.JPG,train,18,52aa1c527ead62174fc6.jpg
+SANO/811.JPG,train,20,3119cf583535416eedd6.jpg
+SANO/812.JPG,train,22,4bbf4a08d270b01e347f.jpg
+SANO/813.JPG,eval,18,404d0e6748984e97b40c.jpg
+SANO/814.JPG,train,24,49d2930f5bb845e40223.jpg
+SANO/815.JPG,train,18,b6519fdea297b135588d.jpg
+SANO/816.JPG,train,22,7dbca7f066f0a2ff61d0.jpg
+SANO/817.JPG,train,22,88e891cf2aa63c9f26eb.jpg
+SANO/818.JPG,train,22,4bbf4a08d270b01e347f.jpg
+SANO/819.jpg,train,22,1df65801c17b5f8fd106.jpg
+SANO/820.jpg,eval,18,6f5e0231176cefb3e3ca.jpg
+SANO/821.jpg,eval,20,022a437cfb8b02d08e59.jpg
+SANO/822.jpg,train,22,ea050579132fe28d4d33.jpg
+SANO/823.jpg,eval,20,01270917ae72f0b1002c.jpg

@@ -1,0 +1,56 @@
+{
+  "model": "calculus_pknu_weak",
+  "original_manifest_sha256": "831e8768df7ed11d7608b008297380a2014be4a1badeb56c21a1d0f70e828a50",
+  "pknu_manifest_sha256": "d48c5b975af0d1954d43488b172e00230020b3f534ab671a7a41ecb752b5119e",
+  "best_sha256": "c8bf621fe963ed2b7a3ce44663110b61683ebd20206db2797f77fd05b7bda459",
+  "completed_epochs": 60,
+  "data_counts": {
+    "normal_train": 43,
+    "positive_train": 41,
+    "positive_with_pseudo": 40,
+    "pseudo_boxes": 337,
+    "validation": 21
+  },
+  "metrics": {
+    "metrics/precision(B)": 0.5401365987996563,
+    "metrics/recall(B)": 0.5269049730764903,
+    "metrics/mAP50(B)": 0.5067382102836926,
+    "metrics/mAP50-95(B)": 0.22261968945545538,
+    "fitness": 0.22261968945545538
+  },
+  "pknu_image_flag_comparison": {
+    "teacher": {
+      "calculus": {
+        "images": 10,
+        "images_flagged": 10,
+        "groups": 9,
+        "groups_flagged": 9,
+        "total_boxes": 100
+      },
+      "normal": {
+        "images": 11,
+        "images_flagged": 11,
+        "groups": 10,
+        "groups_flagged": 10,
+        "total_boxes": 109
+      }
+    },
+    "candidate": {
+      "calculus": {
+        "images": 10,
+        "images_flagged": 8,
+        "groups": 9,
+        "groups_flagged": 8,
+        "total_boxes": 77
+      },
+      "normal": {
+        "images": 11,
+        "images_flagged": 4,
+        "groups": 10,
+        "groups_flagged": 4,
+        "total_boxes": 18
+      }
+    }
+  },
+  "confidence": 0.25
+}

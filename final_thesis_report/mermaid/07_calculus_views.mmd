@@ -1,0 +1,8 @@
+flowchart TD
+ A["Choose the calculus evaluation view"] --> B["Close-up crops<br/>127 images"]
+ A --> C["Full images<br/>26 images"]
+ A --> D["Grouped full images<br/>239 images"]
+ B --> E["Extra-COCO YOLO26s<br/>81.11% mAP50"]
+ C --> F["Mixed dual-view YOLO26s<br/>54.50% mAP50"]
+ D --> G["YOLOv8s<br/>49.33% mAP50"]
+ E & F & G --> H["Report model and view together<br/>Cohorts and fields of view differ"]
