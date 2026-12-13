@@ -1,0 +1,454 @@
+{
+  "method": "Static post-training INT8 QDQ, signed symmetric S8S8, per-channel Conv weights, MinMax calibration",
+  "onnxruntime": "1.24.4",
+  "seed": 42,
+  "sample_limit_per_model": 128,
+  "calibration_scope": "Train partitions only; project test splits are not opened; approved demo photos are used only for output comparison and timing.",
+  "models": {
+    "caries": {
+      "source_fp32_sha256": "27ec4a7c2dd94a4973dc765c4082726e35f23e12b17d72db740a128f8ffab647",
+      "input_size": 640,
+      "calibration": {
+        "source_directory": "data/processed/caries/dataset/images/train",
+        "source_split": "train",
+        "available_images": 1522,
+        "available_positive_images": 1494,
+        "available_negative_images": 28,
+        "selected_images": 128,
+        "selected_positive_images": 100,
+        "selected_negative_images": 28,
+        "seed": 42
+      },
+      "quantized_file": "caries_int8_qdq.onnx",
+      "quantized_sha256": "b87a605fd0faec5c58df911f6ef2b9c5050c73119a9c45872b0079761ed48537",
+      "fp32_bytes": 9837435,
+      "int8_bytes": 3073926,
+      "size_reduction_ratio": 0.6875276939568089,
+      "quantization_seconds": 7.036656900003436,
+      "providers": {
+        "fp32": [
+          "CPUExecutionProvider"
+        ],
+        "int8": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "demo_output_comparison": {
+        "scope": "Approved demo output comparison only; not accuracy/AP validation.",
+        "images": [
+          {
+            "image": "01_visible_caries.jpg",
+            "fp32_detections": 1,
+            "int8_detections": 1,
+            "same_count": true,
+            "max_abs_box_error_px": 1.31524658203125,
+            "max_abs_score_delta": 0.08694469928741455
+          },
+          {
+            "image": "02_gum_inflammation.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "03_calculus.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "04_crowding.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "05_gap_or_spacing.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          }
+        ]
+      },
+      "workstation_timing_fp32": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 16.045500000473112,
+        "p95_ms": 21.141079993685704,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "workstation_timing_int8": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 39.16070000559557,
+        "p95_ms": 43.881580003653646,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "promotion": "Not promoted; requires fixed-validation AP comparison and Android device benchmark."
+    },
+    "gingiva": {
+      "source_fp32_sha256": "0391127cd35bb1ff4799f1d608d46016a05cdefc3b5c4b80e297c03e021d7821",
+      "input_size": 640,
+      "calibration": {
+        "source_directory": "data/processed/gum/dataset/images/train",
+        "source_split": "train",
+        "available_images": 747,
+        "available_positive_images": 747,
+        "available_negative_images": 0,
+        "selected_images": 128,
+        "selected_positive_images": 128,
+        "selected_negative_images": 0,
+        "seed": 42
+      },
+      "quantized_file": "gingiva_int8_qdq.onnx",
+      "quantized_sha256": "9807097755138edb2c5b4b839e103ecc67a50a858b345ef1323272d6ab6387e7",
+      "fp32_bytes": 12266082,
+      "int8_bytes": 3497898,
+      "size_reduction_ratio": 0.7148316797490837,
+      "quantization_seconds": 7.649398899986409,
+      "providers": {
+        "fp32": [
+          "CPUExecutionProvider"
+        ],
+        "int8": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "demo_output_comparison": {
+        "scope": "Approved demo output comparison only; not accuracy/AP validation.",
+        "images": [
+          {
+            "image": "01_visible_caries.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "02_gum_inflammation.jpg",
+            "fp32_detections": 12,
+            "int8_detections": 12,
+            "same_count": true,
+            "max_abs_box_error_px": 252.32325744628906,
+            "max_abs_score_delta": 0.0763559341430664
+          },
+          {
+            "image": "03_calculus.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "04_crowding.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "05_gap_or_spacing.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          }
+        ]
+      },
+      "workstation_timing_fp32": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 32.872499999939464,
+        "p95_ms": 65.15058999648316,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "workstation_timing_int8": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 51.47910000232514,
+        "p95_ms": 61.11798999772873,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "promotion": "Not promoted; requires fixed-validation AP comparison and Android device benchmark."
+    },
+    "calculus": {
+      "source_fp32_sha256": "4744ffa254265492586e3bd6328a453dba0517b5d5d4351e8a9dc350ffbd0483",
+      "input_size": 640,
+      "calibration": {
+        "source_directory": "data/processed/calculus_oralhygiene_benchmark_v3/train/images",
+        "source_split": "train",
+        "available_images": 156,
+        "available_positive_images": 156,
+        "available_negative_images": 0,
+        "selected_images": 128,
+        "selected_positive_images": 128,
+        "selected_negative_images": 0,
+        "seed": 42
+      },
+      "quantized_file": "calculus_int8_qdq.onnx",
+      "quantized_sha256": "d72d1290697f0f55c53534b2220c214fe5c31836090d7d58a17c16c6ced9a4e1",
+      "fp32_bytes": 38140883,
+      "int8_bytes": 10281935,
+      "size_reduction_ratio": 0.7304222086310901,
+      "quantization_seconds": 20.9594972999912,
+      "providers": {
+        "fp32": [
+          "CPUExecutionProvider"
+        ],
+        "int8": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "demo_output_comparison": {
+        "scope": "Approved demo output comparison only; not accuracy/AP validation.",
+        "images": [
+          {
+            "image": "01_visible_caries.jpg",
+            "fp32_detections": 1,
+            "int8_detections": 0,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "02_gum_inflammation.jpg",
+            "fp32_detections": 23,
+            "int8_detections": 24,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "03_calculus.jpg",
+            "fp32_detections": 4,
+            "int8_detections": 2,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "04_crowding.jpg",
+            "fp32_detections": 4,
+            "int8_detections": 2,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "05_gap_or_spacing.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          }
+        ]
+      },
+      "workstation_timing_fp32": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 51.071499998215586,
+        "p95_ms": 80.76495998975588,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "workstation_timing_int8": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 89.51799999340437,
+        "p95_ms": 153.8380899990443,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "promotion": "Not promoted; requires fixed-validation AP comparison and Android device benchmark."
+    },
+    "crowding": {
+      "source_fp32_sha256": "32806f856a438cce2f66ddbb7095b73e732e247a90919326dea65789547f88f0",
+      "input_size": 576,
+      "calibration": {
+        "source_directory": ".venv/work/kaggle/addon_wbf_input_check/crowding_fipdz_addon/train/images",
+        "source_split": "train",
+        "available_images": 5783,
+        "available_positive_images": 2491,
+        "available_negative_images": 3292,
+        "selected_images": 128,
+        "selected_positive_images": 64,
+        "selected_negative_images": 64,
+        "seed": 42
+      },
+      "quantized_file": "crowding_int8_qdq.onnx",
+      "quantized_sha256": "c544d9bd9a73ce22c7e775bc2c531ee1ba06ca5825e30a7a408740a8916f6fbc",
+      "fp32_bytes": 38108991,
+      "int8_bytes": 10250043,
+      "size_reduction_ratio": 0.7310334718649465,
+      "quantization_seconds": 17.674171099992236,
+      "providers": {
+        "fp32": [
+          "CPUExecutionProvider"
+        ],
+        "int8": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "demo_output_comparison": {
+        "scope": "Approved demo output comparison only; not accuracy/AP validation.",
+        "images": [
+          {
+            "image": "01_visible_caries.jpg",
+            "fp32_detections": 2,
+            "int8_detections": 0,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "02_gum_inflammation.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "03_calculus.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "04_crowding.jpg",
+            "fp32_detections": 3,
+            "int8_detections": 2,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "05_gap_or_spacing.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          }
+        ]
+      },
+      "workstation_timing_fp32": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 72.54280000051949,
+        "p95_ms": 132.07331000448903,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "workstation_timing_int8": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 72.43140001082793,
+        "p95_ms": 111.66406999836909,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "promotion": "Not promoted; requires fixed-validation AP comparison and Android device benchmark."
+    },
+    "spacing": {
+      "source_fp32_sha256": "f8482fa64402404b6a2fb54dd444a1fff17e007d23c14c678c556987adb81f8a",
+      "input_size": 640,
+      "calibration": {
+        "source_directory": "data/processed/teeth_gap_v1_screened2/train/images",
+        "source_split": "train",
+        "available_images": 119,
+        "available_positive_images": 119,
+        "available_negative_images": 0,
+        "selected_images": 119,
+        "selected_positive_images": 119,
+        "selected_negative_images": 0,
+        "seed": 42
+      },
+      "quantized_file": "spacing_int8_qdq.onnx",
+      "quantized_sha256": "ad53e12525c07db7f49a888d7deb74ff7affb29f21e960f827010252f52c65d7",
+      "fp32_bytes": 38140908,
+      "int8_bytes": 10281960,
+      "size_reduction_ratio": 0.7304217298654767,
+      "quantization_seconds": 18.75828090000141,
+      "providers": {
+        "fp32": [
+          "CPUExecutionProvider"
+        ],
+        "int8": [
+          "CPUExecutionProvider"
+        ]
+      },
+      "demo_output_comparison": {
+        "scope": "Approved demo output comparison only; not accuracy/AP validation.",
+        "images": [
+          {
+            "image": "01_visible_caries.jpg",
+            "fp32_detections": 2,
+            "int8_detections": 1,
+            "same_count": false,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "02_gum_inflammation.jpg",
+            "fp32_detections": 1,
+            "int8_detections": 1,
+            "same_count": true,
+            "max_abs_box_error_px": 0.979339599609375,
+            "max_abs_score_delta": 0.06288856267929077
+          },
+          {
+            "image": "03_calculus.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "04_crowding.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          },
+          {
+            "image": "05_gap_or_spacing.jpg",
+            "fp32_detections": 0,
+            "int8_detections": 0,
+            "same_count": true,
+            "max_abs_box_error_px": null,
+            "max_abs_score_delta": null
+          }
+        ]
+      },
+      "workstation_timing_fp32": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 67.95070000225678,
+        "p95_ms": 160.9535900002811,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "workstation_timing_int8": {
+        "provider": "CPUExecutionProvider",
+        "iterations": 15,
+        "median_ms": 107.95479999796953,
+        "p95_ms": 163.46006999228848,
+        "device_scope": "Developer workstation only; not Android performance evidence."
+      },
+      "promotion": "Not promoted; requires fixed-validation AP comparison and Android device benchmark."
+    }
+  }
+}
