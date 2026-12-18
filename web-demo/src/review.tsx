@@ -95,7 +95,8 @@ export function CaseReview({ entry, perform }: { entry: Case; perform: Perform }
           {showMap && <label className="opacity">Opacity <input type="range" min="0" max="1" step=".05" value={opacity}
             onChange={event => setOpacity(Number(event.target.value))}/></label>}
         </> : <p>Attribution unavailable for this finding.</p>}</details>
-        <ChatSheet key={active.id + ':' + active.box.join(',')} title="Ask AI about this finding" subject="finding"
+        <ChatSheet photo={media('mouth')} key={active.id + ':' + active.box.join(',')} title="Ask AI about this finding" subject="finding"
+          context={'Demo area ' + active.number + ': ' + active.label + ', model score ' + (active.score ?? 'unavailable')}
           prompts={[
             'Why is this region marked?',
             active.score === undefined ? 'What is the source of this box?' : 'What does the confidence score mean?',

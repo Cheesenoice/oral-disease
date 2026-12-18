@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ScanChat } from './photo-chat';
 import { Activity, ArrowRight, CalendarDays, Check, ClipboardList, Clock3, MessageSquare, Sparkles, UserRound, UserRoundCheck } from 'lucide-react';
 import { eventLabels, serviceInfo, slots, statusOf, taken, type Case, type State } from './model';
 import { findingsFor } from './findings';
@@ -117,6 +118,7 @@ function LocalScanCard({ scan }: { scan: LocalScan }) {
     <div style={{ position: 'relative', marginTop: 10 }}><img src={scan.image} alt="Locally analyzed patient photo" style={{ width: '100%', borderRadius: 12 }}/>
       {scan.boxes.map((box, i) => <span key={i} aria-label={`${box.label} ${Math.round(box.score*100)}%`} style={{ position: 'absolute', left: `${box.x*100}%`, top: `${box.y*100}%`, width: `${box.w*100}%`, height: `${box.h*100}%`, border: '2px solid #e86f5d', pointerEvents: 'none' }}/>)}</div>
     <ul>{scan.boxes.map((box, i) => <li key={i}>{box.label} · {Math.round(box.score*100)}% model score</li>)}</ul>
+    <ScanChat photo={scan.image} boxes={scan.boxes}/>
     <label>Dentist note<textarea rows={2} value={note} onChange={event => { setNote(event.target.value); setSaved(false); }}/></label>
     <button type="button" className="text-link" onClick={() => { try { const all = JSON.parse(localStorage.getItem(storageKey) || '{}'); all[scan.id] = note; localStorage.setItem(storageKey, JSON.stringify(all)); setSaved(true); } catch { setSaved(false); } }}>Save local note</button>
     {saved && <p role="status">Note saved on this device.</p>}

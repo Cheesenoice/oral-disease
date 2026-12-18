@@ -50,3 +50,17 @@ The demo API and portal are unauthenticated and are for synthetic or explicitly 
 ## Verified device and remaining deployment work
 
 The current arm64 APK was built and installed on the API 35 emulator. The launcher opens `ClinicActivity` with the new React interface; the legacy native scanner Activity and share alias have been removed. Emulator checks verified the patient home, persistent photo history, reopening a saved image with two ONNX boxes, and deleting one history item. Prior offline inference checks are in [the E2E report](../../docs/reports/android/ANDROID_EMULATOR_E2E_2026-11-25.md). Physical-camera behavior, OnePlus Ace 5 performance and a React-to-clinic API handoff remain unverified.
+## Optional AI chat
+
+Open the role menu, choose **AI chat settings**, paste your API key and tap **Save**. Replace or remove it in the same dialog. Clearing demo cases leaves this setting intact. All roles on the device share API usage.
+
+Open a result and tap **Ask AI**. Sending the first question or tapping a suggested question sends a JPEG (up to 1280 pixels on its longest side), detector results and question to Google Gemini over HTTPS. Opening the sheet alone sends nothing. A failed first analysis requires a manual retry that sends the image again.
+
+After a successful reply, the app keeps the original image and detector analyses in memory. Follow-ups send text only, including current focus, detector data, the latest ten exchanges and a rolling conversation summary. Closing and reopening the dialog on the same scan preserves the session. Leaving the result screen, restarting the app or opening another scan starts a fresh session. Keep identifiers out of free text. Browser previews use the offline guide.
+
+Ask for a reply in a specific language to set the preference for that conversation. The assistant otherwise follows the language of the latest question. The settings and status labels remain in English.
+
+The native dialog encrypts the key with AES-GCM using an Android Keystore key. The APK contains only the English prompt and model name. The desktop development environment is separate. No proxy or running PC is required. Device owners and compromised runtimes can still use the credential. For a shared service credential use server-side authorization.
+
+See [Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key) and [generateContent](https://ai.google.dev/api/generate-content).
+

@@ -70,6 +70,7 @@ class ClinicActivity : Activity() {
             allowContentAccess = false
         }
         clinic.addJavascriptInterface(LocalInferenceBridge(), "DentalSelfieNative")
+        clinic.addJavascriptInterface(GeminiChat(this, clinic), "DentalChat")
         clinic.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 return request.url.toString().substringBefore('#') != "$origin/"

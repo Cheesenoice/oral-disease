@@ -333,6 +333,10 @@ summary { cursor: pointer; min-height: 44px; padding: 12px 0; font-size: 12px; }
 .photo-chat h2 { font-size: 16px; }
 .photo-chat .sheet-head { margin-bottom: 0; }
 .chat-source { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; }
+.chat-disclosure { display: flex; align-items: center; gap: 10px; padding: 8px; background: var(--soft); border-radius: 12px; line-height: 1.4; }
+.chat-disclosure { font-size: 12px; }
+.chat-answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+button.role-choice { width: 100%; border: 1px solid var(--line); color: var(--green); background: var(--surface); margin-top: 8px; }
 .chat-source img { flex: none; width: 60px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
 .chat-source img.example-blur { filter: blur(3px); }
 .chat-source img.example-frame { object-position: left; object-fit: none; }

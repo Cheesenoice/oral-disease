@@ -13,12 +13,30 @@ export function PhotoChat({ scenario, selected, onAskDentist }: { scenario: Scen
     'How can I take a clearer photo?',
   ];
 
-  return <ChatSheet title="Photo AI assistant" subject="photo" prompts={prompts}
-    triggerDetail="Instant, private explanation" onAskDentist={onAskDentist}
+  return <ChatSheet photo={media('mouth')} title="Photo AI assistant" subject="photo" prompts={prompts}
+    context={'Demo photo: ' + (area?.label ?? findings.map(f => f.label).join(', '))}
+    triggerDetail="Explore this sample result" onAskDentist={onAskDentist}
     answerQuestion={query => answerAboutPhoto(query, scenario, findings, selected)}
     source={<>
       <img src={media('mouth')} alt="Current sample photo" className={'example-' + scenario}/>
       <div><strong>{area ? 'Area ' + area.number + ' selected' : 'Current photo result'}</strong>
-        <p>Instant demo replies. This chat stays on your device.</p></div>
+        <p>Sample result · {area?.label ?? findings.map(f => f.label).join(', ')}</p></div>
     </>}/>;
+}
+
+export function ScanChat({ photo, boxes, selected, onAskDentist }: {
+  photo: string; boxes: { label: string; score?: number; box?: readonly number[]; x?: number; y?: number; w?: number; h?: number }[]; selected?: number; onAskDentist?: (text: string) => void;
+}) {
+  const summary = selected !== undefined && boxes[selected]
+    ? 'Area ' + (selected + 1) + ' · ' + boxes[selected].label + ' · model score ' + Math.round((boxes[selected].score ?? 0) * 100) + '%'
+    : boxes.length ? boxes.length + ' marked regions · ' + [...new Set(boxes.map(box => box.label))].join(', ') : 'No regions marked';
+  const detections = boxes.map((b, i) => ({ area: i + 1, label: b.label, score: b.score,
+    normalizedXYWH: b.box ?? [b.x, b.y, b.w, b.h] }));
+  return <ChatSheet photo={photo} detections={detections} title="Ask about this scan" subject="photo" context={summary}
+    triggerDetail="Ask about the photo and marked areas" onAskDentist={onAskDentist}
+    source={<div><strong>{summary}</strong><p>For education only.</p></div>}
+    prompts={['What was marked?', 'What does the score mean?', 'What should I ask my dentist?']}
+    answerQuestion={q => /score|confidence/i.test(q) ? 'A score reflects detector confidence. It cannot confirm a diagnosis.'
+      : /dentist/i.test(q) ? 'Ask which areas need an examination and whether another view would help.'
+      : summary + '. A scan may miss findings. For a personal assessment, share the result with a dentist.'}/>;
 }

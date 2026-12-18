@@ -17,7 +17,8 @@ internal data class DentalModel(
     val guide: String,
     val inputSize: Int,
     val color: Int,
-    val limit: String
+    val limit: String,
+    val displayThreshold: Float = 0.25f
 )
 
 internal data class DentalFinding(
@@ -28,8 +29,8 @@ internal data class DentalFinding(
 
 internal object DentalModels {
     val caries = DentalModel("caries", "Sâu răng", "Bề mặt răng", "Chụp gần vùng răng cần xem, giữ thêm các răng bên cạnh.", 640, 0xFFEE6F61.toInt(), "Gợi ý vùng nghi ngờ; không xác định độ sâu hay loại sâu răng.")
-    val calculus = DentalModel("calculus", "Cao răng", "Vôi răng nhìn thấy", "Đưa máy gần viền nướu và vài mặt răng; ảnh cần đủ sáng, không rung.", 640, 0xFFFFB547.toInt(), "Model ưu tiên ảnh cận cảnh; ảnh toàn miệng có thể bỏ sót vùng nhỏ.")
-    val gingiva = DentalModel("gingiva", "Viêm nướu", "Dấu hiệu viêm nướu nhìn thấy", "Chụp rõ viền nướu cùng chân răng, tránh ánh đèn phản chiếu trực tiếp.", 640, 0xFFB889E8.toInt(), "Đây là gợi ý từ ảnh, model có thể báo nhầm; cần nha sĩ đánh giá.")
+    val calculus = DentalModel("calculus", "Possible calculus", "Vôi răng nhìn thấy", "Đưa máy gần viền nướu và vài mặt răng; ảnh cần đủ sáng, không rung.", 640, 0xFFFFB547.toInt(), "Model ưu tiên ảnh cận cảnh; ảnh toàn miệng có thể bỏ sót vùng nhỏ.", displayThreshold = 0.60f)
+    val gingiva = DentalModel("gingiva", "Gum area to review", "Dấu hiệu viêm nướu nhìn thấy", "Chụp rõ viền nướu cùng chân răng, tránh ánh đèn phản chiếu trực tiếp.", 640, 0xFFB889E8.toInt(), "Đây là gợi ý từ ảnh, model có thể báo nhầm; cần nha sĩ đánh giá.", displayThreshold = 0.30f)
     val crowding = DentalModel("crowding", "Chen chúc", "Răng chen chúc", "Chụp chính diện, thấy trọn nhóm răng trước và ranh giới từng răng.", 576, 0xFF52B8A8.toInt(), "Chỉ đánh dấu biểu hiện thấy được trong góc chụp; không đánh giá khớp cắn.")
     val spacing = DentalModel("spacing", "Khe thưa", "Khe hở giữa răng", "Chụp chính diện gần, lấy nét vào khe giữa các răng.", 640, 0xFF5E9CE6.toInt(), "Chỉ gợi ý khe nhìn thấy; không chẩn đoán nguyên nhân.")
     val all = listOf(caries, calculus, gingiva, crowding, spacing)
@@ -71,7 +72,7 @@ internal class DentalDetector(context: Context) : AutoCloseable {
                 val rows = (result[0].value as Array<*>).single() as Array<*>
                 return rows.mapNotNull { value ->
                     val row = value as FloatArray
-                    if (row.size != 6 || !row.all { it.isFinite() } || row[4] < 0.25f || row[5] != 0f) return@mapNotNull null
+                    if (row.size != 6 || !row.all { it.isFinite() } || row[4] < model.displayThreshold || row[5] != 0f) return@mapNotNull null
                     val box = RectF(
                         ((row[0] - left) / sx).coerceIn(0f, photo.width.toFloat()),
                         ((row[1] - top) / sy).coerceIn(0f, photo.height.toFloat()),

@@ -144,7 +144,8 @@ function App() {
           <button type="button" autoFocus className="icon-button" onClick={() => setMenu(false)} aria-label="Close"><X size={20}/></button></div>
         <div className="role-list">{roles.map(({ id, label, icon: Icon }) => <a key={id} href={'#' + id + '/' + (id === 'patient' ? 'home' : 'inbox')}
           className={'role-choice ' + (role === id ? 'selected' : '')} onClick={() => setMenu(false)}><Icon size={20}/>{label}{role === id && <span>Current role</span>}</a>)}</div>
-        {reset ? <div className="callout"><p>Clear the patient cases, appointments and saved examples on this device?</p><Primary onClick={() => {
+        {window.DentalChat && <button className="role-choice" type="button" onClick={() => { setMenu(false); window.DentalChat?.settings(); }}>AI chat settings</button>}
+        {reset ? <div className="callout"><p>Clear the patient cases, appointments and saved examples on this device? Manage your API key separately in AI chat settings.</p><Primary onClick={() => {
           try { sessionStorage.removeItem('dentalselfie.current-photo'); } catch { /* In-memory reset still works. */ }
           setState(initialState()); setResetVersion(version => version + 1); location.hash = 'patient/home'; setMenu(false);
           setLocalCases([]);

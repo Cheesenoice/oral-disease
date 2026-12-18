@@ -1,5 +1,69 @@
 # Project Status - 29 November 2026
 
+## E11 five research stories
+
+The [84-slide story edition](../defense_slides/output/DentalSelfie_Defense_VI_E11_Story.pptx) uses three timed 10-slide blocks and a Q&A index on slide 31. PowerPoint rendered the deck, reopened edits to 39 tables in a test copy and verified 97 attached connectors. Rehearse the [15-minute script](../defense_slides/Speaker_notes_VI_E11_Stories.md), including the handoffs after slides 10 and 20 and the 40-second demo on 29. Device accuracy remains unverified.
+
+## E11 multi-stage transfer module
+
+The [78-slide deck](../defense_slides/output/DentalSelfie_Defense_VI_E11_Transfer.pptx) and [script](../defense_slides/Speaker_notes_VI_E11_Transfer.md) cover transfer on slides 71–78. PowerPoint rendered all slides. Rehearse 74–76 for pre-head tensor matching and 77–78 for the calculus checkpoint chain. The two-stage caries example is hypothetical.
+
+## E11 visual feature module
+
+The [70-slide presentation](../defense_slides/output/DentalSelfie_Defense_VI_E11_Features.pptx) adds slides 60–70 on visual cues, training, transfer learning and five illustrated label studies. PowerPoint rendered all 70 slides. Rehearse the optional detour after slide 5 and return to slide 6. Visual cues are hypotheses, not measured feature attributions.
+
+## E11 defense diagrams — 18 December 2026
+
+The [59-slide deck](../defense_slides/output/DentalSelfie_Defense_VI_E11_Flows.pptx) includes 13 editable diagrams adapted from the Vietnamese thesis. PowerPoint reopened the deck and confirmed the 57 connectors are attached and the 28 original tables retain their values. Next, rehearse the two branches on slide 13 and use the [speaker notes](../defense_slides/Speaker_notes_VI_E11_Flows.md) for questions on slides 54–59.
+
+## Team E11 Android defense update — 17 December 2026
+
+The [Vietnamese team deck](../defense_slides/output/DentalSelfie_Defense_VI_E11_Mobile.pptx) and [timed script](../defense_slides/Speaker_notes_VI_E11_Mobile.md) retain three five-minute sections. PowerPoint rendered all 53 slides. The appendix distinguishes desktop INT8 timings and historical Android screenshots from proposed device measurements. Next, rehearse slides 22–24 and open slide 50 to explain why the archived 31% calculus box disappears at the current 0.60 threshold.
+
+## Android gum detection sensitivity
+
+Rebuilt the ARM64 debug APK with the gum display threshold lowered from 0.50 to 0.30. In the archived ONNX development sweep, this change improves D2 box matches at IoU ≥ 0.50 from 1,658 to 1,808 out of 1,870, while MIO healthy source images with at least one alert rise from 23 to 30 out of 47. Next device check is to import the same image again for a fresh scan at the new threshold.
+
+## AI chat labels and reply language
+
+The ARM64 debug APK uses neutral labels in the chat, settings and error messages. The cloud upload notice remains visible. The prompt follows the user's requested reply language, and the conversation context retains explicit preferences for follow-ups. Next device check is to request an English reply in a Vietnamese conversation and verify the preference carries into a later turn.
+
+## Android alert thresholds — 17 December 2026
+
+The ARM64 APK now filters new calculus and gum detections at 0.60 and 0.50 respectively. Other models retain 0.25. Run `.venv/Scripts/python.exe src/scripts/audit_android_alerts.py` for the [development sweep](reports/android/alert_sweep.json). Desktop ONNX CPU used the bundled graphs with OpenCV letterboxing. PKNU normal alerts fell from 11/11 to 9/11 and positive alerts stayed 10/10. OralHygiene close-up matches fell from 81 to 45 of 127. MIO healthy alerts fell from 30/47 to 23/47 and positive alerts from 59/65 to 58/65. D2 matches fell from 1811 to 1658 of 1870 after counting one repeated annotation once. Matches use greedy IoU >= 0.5. Image alerts count any box. These reused development cohorts show substantial residual false alerts and lost sensitivity. Next, compare the same phone captures on device before considering further increases. ADB had no attached device.
+
+## Gemini photo chat — 17 December 2026
+
+The ARM64 debug build and TypeScript check succeeded. The first submitted question now includes a resized JPEG and detector context. Subsequent questions reuse structured analysis and conversation memory. A live desktop API probe with a synthetic six-tooth diagram recovered the second tooth and score 0.82 on a follow-up without an image or detector rows. A previous attempt received HTTP 503. No automatic image retry is performed. Next, verify the complete flow on Android using a demo scan, including switching selected regions and reopening the dialog.
+
+## Optional Gemini chat — 17 December 2026
+
+Built the ARM64 debug APK with native key entry, Android Keystore encryption and opt-in English text chat for patient results and dentist review. The desktop API probe returned five complete replies to synthetic prompts across two prompt revisions and two HTTP 503 responses. The final prompt passed the routine and urgent examples on retry. The APK retries one 503. A scan of decompressed APK entries found no development key or .env file. Next, verify save, restart, online chat and key removal on a connected Android device. No device was attached during this build.
+
+## Three-speaker defense, 17 December 2026
+
+The [Team E11 presentation](../defense_slides/output/DentalSelfie_Defense_VI_E11.pptx) has three consecutive five-minute speaking slots, timed presenter notes and assigned Q&A leads. PowerPoint rendered 45 slides. Next action is a timed rehearsal using the [team script](../defense_slides/Speaker_notes_VI_E11.md), with handoffs after slides 9 and 17 and a 50-second demo on slide 24.
+
+## Vietnamese defense edition, 17 December 2026
+
+The [Vietnamese deck](../defense_slides/output/DentalSelfie_Defense_VI.pptx) follows the English edition's 45-slide order. It includes 13 editable charts and [Vietnamese presenter notes](../defense_slides/Speaker_notes_VI.md). PowerPoint rendered all slides. The source screenshots retain their original labels. Next action is to rehearse slides 1–25 and use slide 26 to navigate committee questions.
+
+## English graduation defense slides, 17 December 2026
+
+The [defense package](../defense_slides/README.md) contains a 25-slide talk and 20 supporting slides with English presenter notes. PowerPoint rendered all 45 slides. The charts use archived CSV histories. Slides 19–20 separate research results from the packaged gingival and crowding variants. Next action is a timed team rehearsal with the offline demonstration at slide 23.
+
+## Report files organized by language — 13 December 2026
+
+Grouped the current English report and its 14 flowcharts under `final_thesis_report/en/`; grouped the Vietnamese report, its flowcharts and separate forms under `final_thesis_report/vie/`. Removed superseded generated DOCX/PDF exports from the old shared `output/` folder and removed its stale Word lock files. Retained Markdown sources, scripts, archived chapters and evidence so both editions remain reproducible. The current 72-page English and 74-page Vietnamese PDFs are linked in `final_thesis_report/README.md`.
+
+## English thesis rebuilt from Vietnamese edition — 13 December 2026
+
+Created a separate English edition from the expanded Vietnamese report source, using the same PTIT cover geometry, outer spine, assignment page, front matter, seven chapters, references and appendices. Generated a matching English flowchart set. The A4 export contains 72 pages. Current files and sources are grouped under `final_thesis_report/en/` and `final_thesis_report/vie/`; rebuild steps are indexed in `final_thesis_report/README.md`.
+
+## English report allocation update — 13 December 2026
+
+Updated the English thesis work-plan table to match the Vietnamese 15-item allocation: three shared tasks and four tasks for each student. Bold emphasis now marks the relevant dental labels in each member's tasks. Rebuilt the 49-page English DOCX/PDF and inspected the allocation page; the existing English flowcharts remain labeled in English. The report sources and rebuild steps are indexed in `final_thesis_report/README.md`.
+
 ## GitHub project handoff — 13 December 2026
 
 A fresh GitHub checkout fetched all 281 LFS paths and passed `git lfs fsck`. It contains 161 notebooks, 114 epoch-history CSVs, 131 log files and 121 metric summary files across `data/runs/` and `spacing_nwd/`. Both release APKs downloaded and passed SHA-256 and Android signature verification. The clone built the Android debug APK and clinic portal, and passed six web and four clinic API tests. The handoff fixes make the build use installed Android tools and allow the clinic demo and tests to run without local demo photos. Next action for metric reproduction is to retrieve the pinned input datasets listed in `docs/FINAL_METRIC_SELECTION_2026-11-24.md`.
@@ -8,15 +72,15 @@ The handoff includes the Android and clinic sources, Vietnamese thesis, reproduc
 
 ## Vietnamese report layout under Decision 449
 
-The updated [74-page Vietnamese report](../final_thesis_report/output/DentalSelfie_PTIT_Report_VI.pdf) follows the supplied Appendix 3 order and uses “Nhóm E11” in the left footer. The outer cover includes the three student names, program and inferred 2022–2026 cohort on its spine. Both covers use the user-supplied PTIT logo. The report includes the unsigned assignment and student signature fields. Next action is to use the actual approved assignment page and obtain the required signatures before binding.
+The updated [74-page Vietnamese report](../final_thesis_report/vie/DentalSelfie_PTIT_Report_VI.pdf) follows the supplied Appendix 3 order and uses “Nhóm E11” in the left footer. The outer cover includes the three student names, program and inferred 2022–2026 cohort on its spine. Both covers use the user-supplied PTIT logo. The report includes the unsigned assignment and student signature fields. Next action is to use the actual approved assignment page and obtain the required signatures before binding.
 
 ## Vietnamese submission report update — 11 December 2026
 
-The [71-page Vietnamese submission report](../final_thesis_report/output/DentalSelfie_PTIT_Report_VI.pdf) includes a 15-item group work plan with three shared items and four per student, consistent with the standalone allocation form. The bibliography contains 32 references across printed pages 59–60. Next action is submission of the updated report and separate paperwork.
+The [71-page Vietnamese submission report](../final_thesis_report/vie/DentalSelfie_PTIT_Report_VI.pdf) includes a 15-item group work plan with three shared items and four per student, consistent with the standalone allocation form. The bibliography contains 32 references across printed pages 59–60. Next action is submission of the updated report and separate paperwork.
 
 ## Group work allocation form — 11 December 2026
 
-Updated the separate one-page [group work allocation form](../final_thesis_report/output/DentalSelfie_Phan_Cong_Nhom_Chia_Deu.docx) using the supplied Word template. Each member has a data and model branch plus an app feature area, with shared data preparation and testing. All three students have 5/5 in each self-assessment criterion. The form records completion on 2 December 2026 and submission on 11 December 2026.
+Updated the separate one-page [group work allocation form](../final_thesis_report/vie/forms/DentalSelfie_Phan_Cong_Nhom_Chia_Deu.docx) using the supplied Word template. Each member has a data and model branch plus an app feature area, with shared data preparation and testing. All three students have 5/5 in each self-assessment criterion. The form records completion on 2 December 2026 and submission on 11 December 2026.
 
 ## Expanded Vietnamese graduation project report — 9 December 2026
 
@@ -783,3 +847,7 @@ The revised spacing paper in paper/output/ spans five A4 pages with five figures
 The paper/output Word and PDF contain the revised six-page IEEE-format supervisor draft. All main detector scores now trace directly to the hash-checked Kaggle output JSON files. The audit in paper/REVIEW_AUDIT.md records the distinct checkpoints, operating-point definition, citation checks and regenerated prediction pairs. Next action: supervisor review and author confirmation.
 
 **2 December 2026.** Rebuilt the supervisor-returned IC2IT spacing draft with the marked corresponding author and three supervisor-selected citations. Removed one of our less task-aligned references and its sentence so the final bibliography fits on page 9. The paper is again nine A4 pages.
+
+## Dataset atlas
+
+[00_dataset_atlas](../notebooks/00_dataset_atlas.ipynb) executed and validated with eight embedded figures. No shared recorded train/validation group IDs in D1, D2, GigiKita or filtered spacing. Patient independence remains unverified. For rehearsal, compare the two calculus domains in section 03 before showing detector results.

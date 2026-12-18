@@ -4,7 +4,7 @@ import { ArrowRight, Bookmark, CalendarDays, Camera, Check, ClipboardList, Clock
 import { eventLabels, serviceInfo, scenarios, services, slots, statusOf, type Case, type Scenario, type State } from './model';
 import { Empty, Intro, media, Photo, Primary, Row, Secondary, Section, TextLink } from './ui';
 import { findingsFor, patientAreas, retakeGuides, type Area, type Finding } from './findings';
-import { PhotoChat } from './photo-chat';
+import { PhotoChat, ScanChat } from './photo-chat';
 import type { Go, LocalCase, LocalScan, Perform } from './main';
 
 const caseRoute = (id: string) => 'case-' + id;
@@ -294,7 +294,7 @@ export function Patient({ state, screen, go, perform, localScans, localCases, su
     }
     return <div className="patient-result">
       <Intro title={nativeScan?.result.ok ? 'On-device analysis complete' : 'Your photo check'}>{nativeScan?.result.ok
-        ? `${nativeScan.result.boxes?.length ?? 0} areas marked · The image stays on this device.`
+        ? `${nativeScan.result.boxes?.length ?? 0} areas marked · Analyzed on this device.`
         : areas.length ? areas.length + ' areas marked. Tap a box to ask about that spot.' : details.title}</Intro>
       {nativeScan?.result.ok ? <div className="photo-viewer"><NativeDetectionPhoto dataUrl={nativeScan.dataUrl} findings={findings}
         selected={area?.id} onSelect={selectArea}/><p>{nativeScan.result.message} · {findings.length} findings</p></div>
@@ -326,7 +326,8 @@ export function Patient({ state, screen, go, perform, localScans, localCases, su
       {!nativeScan?.result.ok && details.problem && <div className="callout"><p>{details.problem}</p>
         <Primary onClick={startScan}>{scenario === 'failed' ? 'Try again' : 'Retake photo'}</Primary></div>}
       <Section title={nativeScan?.result.ok ? 'Next step' : 'Who would you like to ask?'}><div className="help-options">
-        {!nativeScan?.result.ok && <PhotoChat key={attempt} scenario={scenario} selected={point} onAskDentist={askDentist}/>}
+        {nativeScan?.result.ok ? <ScanChat photo={nativeScan.dataUrl} key={attempt} boxes={findings} selected={area ? findings.indexOf(area) : undefined} onAskDentist={askDentist}/>
+          : <PhotoChat key={attempt + point} scenario={scenario} selected={point} onAskDentist={askDentist}/>}
         <button type="button" className="help-option dentist-option" onClick={() => askDentist('')}>
           <span className="help-symbol"><Stethoscope size={21}/></span><span><strong>{nativeScan?.result.ok ? 'Share with dentist' : 'Ask a dentist'}</strong><small>{nativeScan?.result.ok ? 'Choose to share this photo and ask a question.' : `Share ${area ? 'Area ' + area.number : 'your photo'} for a personal reply`}</small></span>
         </button>
@@ -556,13 +557,14 @@ function LocalCaseDetail({ entry, scan, go }: { entry: LocalCase; scan?: LocalSc
 function LocalScanDetail({ scan, go, onDelete, onShare, canDelete, canShare }: { scan: LocalScan; go: Go; onDelete: () => void; onShare: () => void; canDelete: boolean; canShare: boolean }) {
   return <>
     <Intro title={scan.group === 'disease' ? 'Dental health photo' : 'Smile alignment photo'}>
-      Saved only on this device · {new Date(scan.createdAt).toLocaleString()}
+      Saved on this device · {new Date(scan.createdAt).toLocaleString()}
     </Intro>
     <LocalPhotoWithBoxes scan={scan} alt="Your dental photo analyzed on this device"/>
+    <ScanChat key={scan.id} photo={scan.image} boxes={scan.boxes}/>
     <Section title="Model suggestions">
       {scan.boxes.length ? <ul>{scan.boxes.map((box, index) => <li key={index}>{box.label} · {Math.round(box.score*100)}% model score</li>)}</ul>
         : <p>No regions were marked in this photo.</p>}
-      <small>These visual suggestions are not a diagnosis. The image and results remain in this app's private storage.</small>
+      <small>These visual suggestions are not a diagnosis. This device stores the scan. Online AI chat is optional.</small>
     </Section>
     <div className="actions"><Secondary onClick={() => go('cases')}>Back to photo history</Secondary>
       {canShare && <Primary onClick={onShare}><Stethoscope size={18}/> Share with dentist</Primary>}
