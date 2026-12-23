@@ -1,0 +1,7 @@
+{
+  "compatible_tensors": 468,
+  "target_tensors": 468,
+  "representation_parameter_fraction": 1.0,
+  "seg_checkpoint_sha256": "e70739ddc2d48163d2aab75bc4116294189253c325e77f960dbe02aad4dd5337",
+  "detect_coco_checkpoint_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b"
+}

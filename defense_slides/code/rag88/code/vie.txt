@@ -1,0 +1,383 @@
+# 1 DentalSelfie
+Kính thưa quý thầy cô, nhóm E11 xin trình bày DentalSelfie. Ứng dụng Android đánh dấu các vùng cần chú ý trên ảnh răng miệng. Nhóm sẽ trình bày cách chọn năm mô hình, lý do chưa đưa phân độ viêm nướu vào ứng dụng và những gì nhóm đã kiểm chứng khi chạy ngoại tuyến.
+Học viện Công nghệ Bưu chính Viễn thông\nCơ sở tại Thành phố Hồ Chí Minh
+DentalSelfie
+Xây dựng ứng dụng di động tích hợp AI để sàng lọc các vấn đề răng miệng và theo dõi sức khỏe
+Bảo vệ đồ án tốt nghiệp năm 2026     /     Nhóm E11
+Huỳnh Hữu Trí, Nguyễn Việt Anh và Đinh Trí Tài\nGiảng viên hướng dẫn   TS. Nguyễn Minh Tuấn
+# 2 Ảnh điện thoại cho biết điều gì?
+Người dùng chọn mục đích kiểm tra và cung cấp một ảnh màu. Ứng dụng tự chạy các mô hình phù hợp. Một ảnh có thể có nhiều dấu hiệu cùng lúc. Khung đánh dấu cho biết vị trí có đặc điểm giống mẫu huấn luyện. Nếu không thấy khung, người dùng vẫn chưa thể loại trừ bệnh. Nha sĩ là người đánh giá kết quả.
+Sức khỏe răng miệng
+Ba mô hình tìm dấu hiệu sâu răng, cao răng và những vùng nướu cần xem xét.
+Thẩm mỹ răng
+Hai mô hình đánh dấu vùng răng chen chúc và khe thưa. Ứng dụng chưa đo chiều rộng khe theo milimét.
+Theo dõi sau khi chụp
+Người dùng có thể mở lại ảnh, xem từng vùng và gửi câu hỏi cho nha sĩ.
+Mỗi mô hình định vị dấu hiệu trên ảnh chính xác đến đâu?
+# 3 Vì sao nhóm dùng năm mô hình riêng?
+Mỗi nguồn có quy tắc gán nhãn khác nhau. Chẳng hạn, ảnh có nhãn sâu răng vẫn có thể chứa cao răng chưa được đánh dấu. Nếu coi mọi vùng thiếu nhãn là mẫu âm, mô hình có thể học sai. Tách mô hình giúp giữ đúng ý nghĩa nhãn, nhưng mỗi lần phân tích cần chạy nhiều mô hình. Muốn so sánh công bằng với một mô hình chung cần tập ảnh gán đủ năm nhãn.
+Khi một ảnh thiếu nhãn, có thể người gán nhãn chỉ được yêu cầu tìm một loại dấu hiệu.
+|Nhãn|Nguồn dữ liệu chính|Vùng cần đánh dấu
+|Sâu răng|Zenodo 14827784|Vùng sâu răng nhìn thấy trên ảnh
+|Vùng nướu|Mendeley 3253gj88rr v1|Vùng có biểu hiện nhẹ hoặc rõ
+|Cao răng|Singh868 D3 và Oral Hygiene|Cao răng trên ảnh toàn cảnh hoặc ảnh cận
+|Chen chúc|GigiKita v1 và FIPDZ v1|Vùng có răng mọc chen chúc
+|Khe thưa|Visible Alignment v2|Khoảng trống giữa hai răng liền kề
+Mỗi chế độ tự chạy hai hoặc ba mô hình theo đúng mục tiêu kiểm tra.
+# 4 Nhóm xử lý ảnh trùng như thế nào?
+Nhóm kiểm tra khả năng đọc ảnh, kích thước khung và mã lớp. Mã băm phát hiện tệp giống hệt nhau nhưng ảnh đổi sáng hoặc đổi kích thước có thể có mã khác. Vì vậy nhóm còn đối chiếu trực quan các cặp nghi trùng. Một nhóm ảnh có thể cùng cảnh chụp, nhưng chưa đủ bằng chứng để xác nhận cùng bệnh nhân. Các tập kiểm thử dành riêng vẫn được giữ lại.
+1. Kiểm tra dữ liệu nguồn
+Ghép ảnh với tệp nhãn, rà khung sai tọa độ, nhãn mâu thuẫn và tệp còn thiếu.
+2. Đối chiếu các cặp nghi trùng
+So mã băm và xem trực tiếp các ảnh có cùng cảnh chụp dù độ sáng khác nhau.
+3. Cố định cách chia tập
+Giữ các ảnh liên quan trong cùng một tập. Ghi mã ảnh và tên tập vào danh sách đối chiếu.
+Nhóm loại kết quả cao răng 78,03% vì phát hiện cảnh chụp lặp giữa tập huấn luyện và tập đánh giá.
+# 5 Từ khung chú thích đến mẫu huấn luyện
+Với nhãn YOLO, lấy tọa độ tâm theo chiều ngang cộng hoặc trừ nửa chiều rộng khung, rồi nhân với chiều rộng ảnh để thu được hai biên theo pixel. Mọi phép biến đổi hình học đều phải áp dụng cho cả ảnh và khung. Khi phân loại vùng quan tâm, gọi tắt là ROI, nhóm đã biết vị trí qua nhãn nguồn. Ảnh cận và ảnh ngữ cảnh luôn thuộc cùng tập với ảnh gốc.
+Tọa độ khung
+YOLO lưu mã lớp, tọa độ tâm, chiều rộng và chiều cao theo tỉ lệ ảnh.
+Đầu vào bộ phát hiện
+Đổi kích thước ảnh và biến đổi mọi khung theo cùng tỉ lệ và phần đệm.
+Đầu vào bộ phân loại
+Cắt vùng theo nhãn gốc rồi đưa về kích thước 224 × 224 pixel.
+Bộ phân loại nhận vùng đã biết vị trí. Bộ phát hiện phải tự tìm vùng đó trên ảnh.
+# 6 Mô hình tìm và chấm điểm từng vùng ra sao?
+Nhóm khởi tạo bộ phát hiện từ trọng số đã huấn luyện trước. Trong mỗi lô ảnh, mạng dự đoán vị trí và điểm lớp, tính sai số rồi cập nhật trọng số bằng lan truyền ngược. Khi đánh giá, trọng số giữ nguyên. Nhóm chạy YOLO trước, sau đó mới nghiên cứu sâu hơn bài toán phân loại nướu.
+Trích xuất đặc trưng
+Các lớp tích chập học đường biên, kết cấu và hình dạng lớn hơn.
+Kết hợp đặc trưng
+Mạng kết hợp chi tiết cục bộ với ngữ cảnh trên vùng rộng hơn.
+Đầu dự đoán
+Mỗi vùng đề xuất có tọa độ khung và điểm tin cậy.
+Ảnh trái là nhãn gốc. Hai ảnh bên phải là dự đoán của hai mô hình trên cùng ảnh đầu vào.
+# 7 Khi nào một khung dự đoán được tính đúng?
+IoU là diện tích giao chia cho diện tích hợp của hai khung. Với bộ phát hiện một lớp, AP50 và mAP50 có cùng giá trị. Precision là tỉ lệ dự đoán khớp trong số dự đoán đưa ra. Recall là tỉ lệ vùng tham chiếu mà mô hình tìm thấy. F1 là trung bình điều hòa của hai chỉ số này. Với ba lớp nướu, macro-F1 tính trung bình F1 của từng lớp với trọng số bằng nhau.
+0,50
+Ngưỡng IoU tối thiểu khi tính AP50
+IoU là tỉ số diện tích giao trên diện tích hợp. Mỗi khung tham chiếu chỉ được ghép một lần.
+AP50
+Xếp dự đoán theo điểm và tổng hợp đường precision–recall ở ngưỡng IoU 0,50.
+AP50–95
+Lấy trung bình AP ở 10 ngưỡng IoU từ 0,50 đến 0,95. Khung càng sát nhãn gốc càng có lợi.
+Recall tại ngưỡng cố định
+Chia số vùng khớp cho tổng số vùng tham chiếu tại ngưỡng điểm đã chọn.
+Mô hình có AP50 cao vẫn có thể bỏ sót nhiều vùng tại ngưỡng mà ứng dụng sử dụng.
+# 8 Phát hiện sâu răng có sự đánh đổi nào?
+Hai mô hình cùng chạy trên CPU với 327 ảnh và 1.054 khung. Ở ngưỡng 0,25, YOLO26n tìm thấy 906 vùng, còn YOLOv8n tìm thấy 1.002 vùng. YOLO26n đưa ra ít khung báo nhầm hơn. Khi chọn ngưỡng sàng lọc, cần cân nhắc hậu quả của báo nhầm và bỏ sót. Nhóm chưa đo được hậu quả này trong thực tế.
+Tập đánh giá Zenodo D1 gồm 327 ảnh với 1.054 khung chú thích.
+|Mô hình|AP50|AP50–95|Precision|Recall|Bỏ sót
+|YOLOv8n|93,54%|72,73%|78,71%|95,07%|52
+|YOLO26n|94,12%|73,01%|87,62%|85,96%|148
+Bỏ sót thêm 96 vùng
+Ở ngưỡng điểm 0,25 và IoU 0,50, precision tăng 8,91 điểm phần trăm nhưng recall giảm 9,11 điểm.
+Chỉ dựa vào mức tăng 0,58 điểm AP50 thì chưa đủ cơ sở để chọn ngưỡng sàng lọc.
+# 9 Định vị vùng nướu khác gì phân độ?
+Ban đầu nhóm phân loại mức biểu hiện từ khung có sẵn. Sau đó nhóm gộp hai mức nhẹ và rõ để huấn luyện bộ phát hiện nhị phân. Trong 1.920 vùng ban đầu có 49 vùng không biểu hiện. Sau khi loại 49 vùng này còn 1.871 khung dương. Trình nạp dữ liệu loại thêm một khung trùng, còn 1.870 khung cho bài toán phát hiện.
+Vùng cần chú ý nằm ở đâu?
+Bộ phát hiện đạt 95,45% AP50 trên 1.870 khung dương từ 160 ảnh.
+Vùng đó có biểu hiện ở mức nào?
+Bộ phân loại ba mức đạt 57,40% macro-F1 trên 1.920 vùng cắt theo nhãn gốc.
+Cả 160 ảnh đều có vùng dương tính. Nhóm chưa đo được độ đặc hiệu trên ảnh hoàn toàn âm tính.
+# 10 Điều gì giúp phân loại nướu tốt hơn?
+CNN đạt độ chính xác 71,61% nhưng bỏ sót cả 49 vùng không biểu hiện. ResNet18 tự huấn luyện tăng 7,10 điểm macro-F1. Khởi tạo từ ImageNet chỉ tăng thêm 0,34 điểm. R2 dùng ảnh cắt từ nguồn gốc và hàm mất mát có trọng số lớp. R2 hơn R1 đúng 0,14 điểm, chưa đủ để khẳng định ưu thế ổn định.
+Nhóm giữ nguyên các vùng đánh giá khi so sánh kiến trúc, cách khởi tạo và chất lượng ảnh cắt.
+|Thí nghiệm|Mô hình và đầu vào|Độ chính xác|Macro-F1|Recall lớp không biểu hiện
+|6.1|CNN tự xây dựng|71,61%|48,32%|0,00%
+|6.2|ResNet18 tự huấn luyện từ đầu|69,79%|55,42%|20,41%
+|6.3|ResNet18 khởi tạo từ ImageNet|69,58%|55,76%|22,45%
+|09.1 R1|Ảnh cắt từ ảnh gốc|68,70%|57,26%|36,73%
+|09.2 R2|Ảnh cắt gốc và trọng số lớp|69,11%|57,40%|40,82%
+CNN có độ chính xác cao nhất trong bảng nhưng bỏ sót cả 49 vùng không có biểu hiện.
+# 11 Góc chụp ảnh hưởng đến kết quả cao răng
+Hai dòng đầu dùng cùng trọng số YOLO26s extra-COCO. Bộ 26 ảnh toàn khung chỉ là đối chiếu bổ sung. Dòng 239 ảnh dùng cả mô hình và tập ảnh khác. Nhóm chọn trọng số theo kết quả ảnh cận nên góc nhìn này có lợi thế. Khi người dùng nhập ảnh toàn miệng, chưa có cơ sở để kỳ vọng mức 81,11%.
+Cùng một mô hình YOLO26s đạt 81,11% AP50 trên ảnh cận và 52,26% trên 26 ảnh toàn khung.
+|Loại ảnh|Bộ phát hiện|Số ảnh|AP50|AP50–95
+|Ảnh cận|YOLO26s extra-COCO|127|81,11%|33,80%
+|Ảnh toàn khung|YOLO26s extra-COCO|26|52,26%|24,93%
+|Ảnh đã nhóm theo cảnh|YOLOv8s|239|49,33%|22,15%
+Vì sao có chênh lệch?
+Trên ảnh cận, cao răng chiếm nhiều pixel hơn. Hai tập ảnh cũng khác nhau nên chưa thể tách riêng tác động của việc phóng to.
+Với ảnh toàn khung, kết quả trên 239 ảnh đã nhóm theo cảnh là mốc đối chiếu phù hợp hơn.
+# 12 Bổ sung ảnh giúp phát hiện răng chen chúc
+Nhóm thêm 267 ảnh FIPDZ với 451 khung vào 5.516 ảnh GigiKita. YOLO26s dùng ảnh đầu vào 640 pixel, seed 42 và 35 epoch. Precision giảm từ 71,04% xuống 68,46%. Recall tăng từ 65,52% lên 65,87%. Lần đánh giá lại trên CPU cho kết quả khớp với Kaggle.
+Nhóm thêm 267 ảnh FIPDZ vào tập huấn luyện và giữ nguyên 1.357 ảnh đánh giá GigiKita.
+|YOLO26s|AP50|AP50–95
+|Dữ liệu gốc|68,75%|31,33%
+|Thêm FIPDZ|69,76%|32,76%
+AP50 tăng 1,01 điểm phần trăm. Precision giảm 2,58 điểm.
+Nhóm loại mức 72,57% trên FIPDZ vì 78 trong 147 ảnh có nguy cơ trùng với tập huấn luyện.
+# 13 Vì sao khe hẹp khó định vị?
+Xét hai khung cùng chiều cao và chiều rộng w, lệch nhau bốn pixel theo chiều ngang. IoU bằng (w − 4) chia cho (w + 4). Cùng một độ lệch, khung hẹp hơn sẽ không đạt ngưỡng 0,50. Ví dụ này giải thích vì sao nhóm thử thêm thành phần khoảng cách. Muốn biết khe hẹp có thực sự hưởng lợi nhiều nhất hay không, cần phân tích theo kích thước khung.
+Chỉ cần lệch ngang bốn pixel, một khung có thể chuyển từ khớp sang không khớp.
+|Chiều rộng|Giao / Hợp|IoU
+|16 pixel|12 / 20|0,60
+|8 pixel|4 / 12|0,33
+Hai ví dụ có cùng chiều cao và không lệch theo chiều dọc. Chỉ khung rộng hơn đạt ngưỡng IoU 0,50.
+Nhóm thử thêm thành phần khoảng cách để mô hình vẫn nhận tín hiệu khi hai khung ít chồng lấp.
+# 14 Thí nghiệm khe thưa thay đổi thành phần nào?
+CIoU xét độ chồng lấp, khoảng cách tâm và tỉ lệ cạnh. NWD so sánh tâm và nửa kích thước khung theo pixel. Nhóm giữ cách gán mẫu, thành phần phân loại và L1. Chen và cộng sự đã dùng cách kết hợp 50/50 trong phát hiện thiết bị bay. Đóng góp của nhóm là thử nghiệm có đối chứng trên ảnh nha khoa, mỗi cấu hình chạy một lần.
+Hàm mất mát = 50% CIoU + 50% NWD
+Nhóm so sánh CIoU gốc với hàm mất mát kết hợp thêm khoảng cách Wasserstein chuẩn hóa (NWD).
+Thành phần thay đổi
+Nhóm thêm mức phạt theo tâm và kích thước khung. Hệ số 17,79 pixel lấy từ 8.223 khung huấn luyện.
+Các yếu tố giữ nguyên
+Hai mô hình YOLO26s dùng cùng trọng số đầu, dữ liệu, seed, cách gán mẫu và lịch học. Mỗi mô hình chạy trên một GPU T4.
+Thay đổi chỉ áp dụng lúc huấn luyện. Trên Android, một mô hình duy nhất phát hiện khe thưa.
+# 15 AP50 của khe thưa tăng 3,59 điểm
+Bộ đánh giá chọn điểm vận hành để báo precision và recall cho mỗi mô hình. Ngưỡng này có thể khác ngưỡng 0,25 trên ứng dụng. Với các trọng số đã chọn, cả hai chỉ số AP đều tăng. Tập 473 ảnh là tập con dùng để kiểm tra độ nhạy. Hai phiên dừng ở các epoch khác nhau nên cần đối chiếu thêm trong cùng khoảng huấn luyện.
+Nhóm đánh giá hai bộ trọng số đã chọn trên 477 ảnh với 215 khe thưa có chú thích.
+|Hàm mất mát khung|Precision|Recall|AP50|AP50–95
+|CIoU|66,14%|53,02%|57,09%|22,42%
+|CIoU và NWD|66,34%|59,53%|60,68%|24,29%
+|Chênh lệch (điểm)|+0,20|+6,51|+3,59|+1,87
+Kiểm tra độ nhạy
+Trên 473 ảnh thuộc tập trên, AP50 tăng từ 56,81% lên 60,33%. Hai phép đo dùng chung phần lớn dữ liệu.
+Mỗi cấu hình mới chạy một lần. Cần lặp với nhiều seed để ước lượng độ ổn định của mức tăng.
+# 16 Nếu so sánh tại cùng epoch thì sao?
+Đồ thị dừng ở epoch 36 vì đây là mốc cuối cùng cả hai phiên cùng có dữ liệu. Mô hình kết hợp tiếp tục đến epoch 59. Tại epoch 36, mô hình kết hợp hơn 2,35 điểm AP50 nhưng thấp hơn 2,57 điểm recall. Vì vậy chưa thể quy toàn bộ mức tăng recall ở hai bộ trọng số đã chọn cho việc thay đổi hàm mất mát.
+AP50 ở epoch 36
+Mô hình kết hợp đạt 59,18%, cao hơn mức 56,83% của CIoU.
+Recall ở epoch 36
+Mô hình kết hợp đạt 56,28%, thấp hơn mức 58,85% của CIoU.
+CIoU chạy 36 epoch, mô hình kết hợp chạy 59. Tại epoch 36, chỉ AP50 còn giữ lợi thế.
+# 17 Cả hai mô hình vẫn bỏ sót khe thưa
+Mỗi hàng dùng cùng một vùng ảnh để đối chiếu. Khung xanh là nhãn gốc, khung cam là dự đoán. Nhóm đặt ngưỡng điểm 0,25 và IoU 0,50. Ba ví dụ cho thấy có ca chỉ mô hình kết hợp tìm được, có ca chỉ CIoU tìm được và có ca cả hai cùng bỏ sót. Không thể suy ra tần suất từng lỗi từ ba ví dụ này.
+Hàng trên
+Chỉ mô hình kết hợp tìm thấy khe thưa. Khung dự đoán đạt IoU 0,81.
+Hàng giữa
+Chỉ CIoU gốc tìm được vùng khớp. Khung dự đoán đạt IoU 0,76.
+Hàng dưới
+Ở ngưỡng điểm 0,25, cả hai mô hình đều bỏ sót khe thưa đã có nhãn.
+# 18 Vì sao nhóm giữ mô hình đạt 60,68% AP50?
+Từ 572 ảnh GHQWDO chỉ dùng cho huấn luyện, nhóm loại 13 vùng cắt làm mất một phần mục tiêu và 23 bản trùng. Còn lại 536 ảnh cắt chứa 662 khung. Nhóm đặt từng ảnh cắt 320 × 320 vào giữa nền 640 × 640 để giữ nguyên tỉ lệ. Tiêu chí đặt trước cho phép recall giảm tối đa 1,50 điểm. Trên tập con 473 ảnh, recall cũng giảm 1,87 điểm.
+Nhóm bổ sung 536 ảnh cắt quanh khe thưa vào tập huấn luyện và giữ nguyên 477 ảnh đánh giá.
+|Tập huấn luyện|Precision|Recall|AP50|AP50–95
+|Dữ liệu gốc|66,34%|59,53%|60,68%|24,29%
+|Thêm ảnh cắt|70,82%|57,67%|62,29%|24,75%
+1,86 điểm
+Mức giảm recall
+Nhóm đặt trước mức giảm tối đa là 1,50 điểm. Phương án thêm ảnh cắt tăng 1,61 điểm AP50 nhưng mức giảm recall vượt giới hạn.
+Nhóm giữ mô hình kết hợp CIoU và NWD huấn luyện trên dữ liệu gốc của dự án.
+# 19 Kết quả của năm bộ phát hiện
+Mỗi hàng ứng với một mô hình một lớp. AP50 phản ánh khả năng tìm đúng vùng ở ngưỡng IoU 0,50. AP50–95 đòi hỏi khung sát nhãn hơn. Vì các nguồn khác nhau về cách chụp, mật độ chú thích và số ảnh âm, nhóm không lấy trung bình năm hàng. Bảng này chưa cho biết độ chính xác trên ảnh mới do người dùng tự chụp.
+Mỗi nhãn có nguồn ảnh hoặc góc nhìn riêng. Các chỉ số dưới đây lấy từ tập đánh giá trong quá trình phát triển.
+|Nhãn|Mô hình nghiên cứu|Tập đánh giá|AP50|AP50–95
+|Sâu răng|YOLO26n|327 ảnh gốc|94,12%|73,01%
+|Vùng nướu|YOLOv8n|160 ảnh có vùng dương|95,45%|55,78%
+|Cao răng|YOLO26s extra-COCO|127 ảnh cận|81,11%|33,80%
+|Chen chúc|YOLO26s và FIPDZ|1.357 ảnh GigiKita|69,76%|32,76%
+|Khe thưa|YOLO26s với CIoU và NWD|477 ảnh tập chính|60,68%|24,29%
+Khi tăng yêu cầu về độ khớp, điểm giảm rõ rệt. Khe thưa là một trong các vùng khó định vị sát nhất.
+# 20 Android thực sự đang dùng bộ trọng số nào?
+Cần phân biệt kết quả nghiên cứu với tệp mô hình trong APK. Nhánh nướu đóng gói bản cân bằng nhãn yếu. Nhánh chen chúc dùng bản huấn luyện đa tỉ lệ. Với khe thưa, nhánh đối chứng của thí nghiệm ảnh cắt chính là mô hình kết hợp CIoU và NWD. Trước khi báo điểm cho một tệp ONNX cụ thể, nhóm cần đánh giá đúng tệp đó.
+Ba nhãn dùng phương pháp nhóm đã chọn. Hai nhãn dùng biến thể huấn luyện khác.
+|Nhãn|Bản nghiên cứu|Bản FP32 trên Android|Cạnh đầu vào
+|Sâu răng|YOLO26n|E1 sâu răng, seed 42|640 px
+|Vùng nướu|YOLOv8n nhị phân|Cân bằng nhãn yếu|640 px
+|Cao răng|Extra-COCO|Extra-COCO|640 px
+|Chen chúc|Bổ sung FIPDZ|Huấn luyện đa tỉ lệ|576 px
+|Khe thưa|CIoU và NWD|Đối chứng của thử nghiệm cắt ảnh|640 px
+Cần đánh giá riêng hai bản nướu và chen chúc trong APK trước khi công bố điểm trên ứng dụng.
+# 21 Từ camera đến khung trên màn hình
+WebView chuyển ảnh và chế độ đã chọn sang Kotlin. Ứng dụng giữ cùng hướng với ảnh xem trước khi chụp bằng camera trước. Sau khi thêm đệm và chuẩn hóa, ONNX Runtime xử lý ảnh. Ứng dụng trừ phần đệm và đưa tọa độ về ảnh gốc. Các mảng màu trong ảnh là tín hiệu của camera giả lập. Cần kiểm tra riêng camera thật.
+1. Chụp hoặc nhập ảnh
+Người dùng chọn chế độ. Khi chụp, ứng dụng giữ nguyên khung hình và chiều ảnh xem trước của camera trước.
+2. Chạy các mô hình tương ứng
+Kotlin đưa giá trị RGB về khoảng 0–1, đệm ảnh thành hình vuông và chạy hai hoặc ba mô hình ONNX trên thiết bị.
+3. Khôi phục tọa độ
+Ứng dụng trừ phần đệm, quy đổi tọa độ và lưu ảnh cùng khung dự đoán và điểm số trên máy.
+# 22 Vì sao ứng dụng Android vẫn dùng FP32?
+Tổng dung lượng của năm mô hình giảm từ khoảng 136,5 MB xuống 37,4 MB. Tuy vậy, trên CPU máy phát triển, bốn mô hình có thời gian trung vị tăng. Với cao răng, bốn trong năm ảnh thay đổi số khung. Thay đổi này chưa cho biết khung nào đúng. Trước khi chuyển sang INT8, cần đo lại AP và tốc độ trên điện thoại mục tiêu.
+INT8 giảm khoảng 73% tổng dung lượng, nhưng bốn mô hình chạy chậm hơn trên CPU máy phát triển.
+|Nhãn|Cỡ FP32|Cỡ INT8|Thời gian FP32|Thời gian INT8|Ảnh đổi số khung
+|Sâu răng|9,84 MB|3,07 MB|16,0 ms|39,2 ms|0/5
+|Vùng nướu|12,27 MB|3,50 MB|32,9 ms|51,5 ms|0/5
+|Cao răng|38,14 MB|10,28 MB|51,1 ms|89,5 ms|4/5
+|Chen chúc|38,11 MB|10,25 MB|72,5 ms|72,4 ms|2/5
+|Khe thưa|38,14 MB|10,28 MB|68,0 ms|108,0 ms|1/5
+Bảng ghi thời gian trung vị. Cột cuối đếm số ảnh có số khung dự đoán thay đổi sau lượng tử hóa.
+# 23 Hai lượt phân tích ngoại tuyến trên Android 15
+Nhóm bật chế độ máy bay và tắt Wi-Fi trên giả lập rồi nhập hai ảnh mẫu 01_visible_caries.jpg và 07_midline_diastema.jpg. Các phần trăm là điểm mô hình, không thể diễn giải thành xác suất mắc bệnh. Hai mốc thời gian chỉ thuộc hai lượt chạy minh họa, chưa đại diện cho hiệu năng trên điện thoại thật.
+Sức khỏe răng miệng, 935 ms
+Ứng dụng đánh dấu một vùng nghi sâu răng với điểm 87% và một vùng nghi cao răng với điểm 31%.
+Thẩm mỹ răng, 1.178 ms
+Ứng dụng đánh dấu một khe thưa với điểm mô hình 34%.
+Kết quả kiểm chứng
+Khi đã tắt Wi-Fi, giả lập vẫn nạp được mô hình, vẽ khung trên ảnh và lưu cả hai lượt phân tích.
+# 24 Sau khi bệnh nhân đồng ý chia sẻ ảnh
+Bản APK minh họa các vai trò trên cùng thiết bị. Bản chạy qua mạng nội bộ có API nhận ảnh khi bệnh nhân đồng ý, SQLite lưu hồ sơ và cổng web phục vụ nhân viên. Dịch vụ mã hóa lại ảnh JPEG để loại bỏ siêu dữ liệu EXIF. Bệnh nhân có thể nhận hoặc từ chối lịch hẹn. Đây là môi trường trình diễn trong mạng tin cậy.
+Bệnh nhân
+Mở kết quả đã lưu, chọn ảnh và xác nhận chia sẻ trước khi gửi câu hỏi.
+Nha sĩ
+Xem vùng đã đánh dấu, phản hồi, yêu cầu chụp góc khác hoặc đề nghị đến khám.
+Lễ tân
+Đề xuất thời gian khám để bệnh nhân xác nhận hoặc từ chối.
+Ảnh minh họa các vai trò trên cùng thiết bị. Cổng phòng khám chạy riêng qua API nội bộ và SQLite.
+# 25 Kết luận và hướng phát triển
+Kết quả thực nghiệm nổi bật là so sánh có đối chứng hai hàm mất mát cho khe thưa. Nhóm cũng đã tích hợp năm bộ phát hiện để chạy cục bộ. Bước tiếp theo là cố định đúng các tệp ONNX, thu ảnh có sự đồng ý, chia tập theo bệnh nhân và nhờ người có chuyên môn gán nhãn. Nhóm sẽ đánh giá riêng từng góc chụp và đo độ trễ trên thiết bị thật. Nhóm xin cảm ơn và kính mời quý thầy cô đặt câu hỏi.
+Ứng dụng đã đánh dấu được vùng cần chú ý khi ngoại tuyến. Độ chính xác trên ảnh điện thoại mới vẫn cần kiểm chứng.
+Kết quả đã đo
+Hàm mất mát kết hợp tăng 3,59 điểm AP50 cho khe thưa. Năm mô hình FP32 đã chạy theo hai chế độ trên giả lập Android.
+Bước tiếp theo
+Cố định mô hình và ngưỡng. Thu ảnh điện thoại độc lập có nhãn chuyên môn và đo độ trễ trên thiết bị thật.
+Cảm ơn thầy cô. Nhóm xin nhận câu hỏi.
+# 26 Phụ lục kỹ thuật
+Khi hội đồng đặt câu hỏi, có thể nhập số trang rồi nhấn Enter trong chế độ trình chiếu để chuyển thẳng đến phần tương ứng. Ghi chú từng trang có đường dẫn đến dữ liệu đối chiếu.
+Tra cứu theo câu hỏi phản biện
+|Trang|Chủ đề|Câu hỏi
+|27–29|Dữ liệu và tiền xử lý|Nhóm chia tập và khôi phục tọa độ khung ra sao?
+|30–32|Phân loại vùng nướu|Vì sao độ chính xác và macro-F1 khác nhau?
+|33–38|Diễn biến huấn luyện|Hàm mất mát và chỉ số đánh giá thay đổi ra sao?
+|39–40|Chen chúc và khe thưa|Nhóm kiểm soát độ phân giải và cách tính điểm thế nào?
+|41–42|Triển khai|Nhóm kiểm tra mô hình và bảo vệ ảnh ra sao?
+|43–45|Hồ sơ nghiên cứu|Ai phụ trách phần nào và tái lập kết quả bằng cách nào?
+# 27 Nhóm đã dùng bao nhiêu ảnh và vùng?
+Nguồn sâu răng có số ảnh lớn hơn số nhóm cảnh chụp. Với nướu, mỗi ảnh có nhiều vùng quan tâm. Nhóm chia tập trước khi cắt ảnh. Cả hai góc nhìn của một vùng luôn đi cùng ảnh gốc. Có 1.920 vùng đánh giá nhưng chỉ có 160 ảnh gốc. Nhóm ảnh không thay thế được mã định danh bệnh nhân. Số mẫu kiểm thử lấy từ danh sách phân hoạch.
+Nhóm thống kê riêng số ảnh, nhóm ảnh liên quan và khung chú thích ban đầu.
+|Nguồn|Phân hoạch|Ảnh|Nhóm|Khung
+|Sâu răng D1|Huấn luyện|1.522|887|4.651
+|Sâu răng D1|Đánh giá|327|189|1.054
+|Sâu răng D1|Kiểm thử riêng|326|188|952
+|Nướu D2|Huấn luyện|747|747|8.969
+|Nướu D2|Đánh giá|160|160|1.920
+|Nướu D2|Kiểm thử riêng|160|160|1.920
+Từ 10.889 vùng nướu, nhóm tạo 21.778 ảnh cắt. Nhiều ảnh cắt có chung một ảnh gốc.
+# 28 Khi nào nên biến đổi ảnh?
+Đây là những biến đổi minh họa trên cùng một vùng nướu. Lật ngang hoặc xoay nhẹ giúp tạo biến thể mà vẫn giữ ý nghĩa nhãn. Với bộ phát hiện, mọi biến đổi hình học đều phải áp dụng cho khung. Khi đánh giá, nhóm cố định tiền xử lý để khác biệt về điểm không đến từ phép biến đổi ngẫu nhiên.
+Huấn luyện
+Lật, xoay hoặc thay đổi độ sáng theo cấu hình của từng thí nghiệm.
+Đánh giá
+Cố định kích thước và cách chuẩn hóa. Đánh giá riêng ảnh mờ và ảnh nén JPEG.
+Đầu vào mô hình
+Bộ phân loại chuẩn hóa từng kênh. Bộ phát hiện Android chia giá trị RGB cho 255.
+Khi huấn luyện bộ phát hiện, ảnh và khung nhãn phải trải qua cùng phép biến đổi hình học.
+# 29 Đưa khung dự đoán về ảnh gốc thế nào?
+Đây là ví dụ tính toán. Trong mã thật, nhóm dùng kích thước sau làm tròn theo từng trục. Sau khi đổi ngược tọa độ, giới hạn khung trong biên ảnh, bỏ khung rỗng và chuẩn hóa theo chiều rộng và chiều cao. Nhờ đó giao diện có thể thay đổi kích thước hiển thị mà khung vẫn bám đúng vị trí.
+Ví dụ với ảnh 1.280 × 960 pixel và đầu vào mô hình 640 × 640 pixel
+Thu nhỏ và thêm đệm
+Ảnh còn 640 × 480 pixel. Thêm 80 pixel vào cả mép trên và dưới.
+Khung mô hình trả về
+Hai góc của khung có tọa độ (300, 230) và (356, 300).
+Khung trên ảnh gốc
+Trừ 80 ở trục y rồi chia cả hai trục cho 0,5. Kết quả là (600, 300) và (712, 440).
+Ứng dụng lưu tọa độ chuẩn hóa để khung giữ đúng vị trí trên các kích thước màn hình.
+# 30 Nhóm đã tự xây dựng phần nào?
+CNN có bốn khối với bộ lọc 3 × 3, chuẩn hóa theo lô, ReLU, gộp cực đại và gộp trung bình toàn cục. Đầu phân loại dùng dropout 0,25. Với ResNet18, nhóm tự triển khai bốn tầng, mỗi tầng có hai khối cơ bản và đường nối tắt. Phép chiếu 1 × 1 giúp khớp kích thước khi cần. Sau đó nhóm nạp trọng số ImageNet vào cùng kiến trúc để so sánh.
+Nhóm tự xây CNN và ResNet18 cho vùng nướu. Năm bộ phát hiện trên ảnh đầy đủ sử dụng học chuyển giao.
+|Thành phần CNN|Phép xử lý|Đầu ra
+|Đầu vào|Đổi kích thước vùng ảnh RGB|3 × 224 × 224
+|Khối 1|Tích chập, chuẩn hóa, ReLU và gộp cực đại|32 × 112 × 112
+|Khối 2 và 3|Gấp đôi số kênh, giảm một nửa mỗi chiều|64 × 56 × 56 rồi 128 × 28 × 28
+|Khối 4|Lặp lại chuỗi tích chập và gộp|256 × 14 × 14
+|Đầu phân loại|Gộp trung bình toàn cục, dropout và lớp tuyến tính|256 đặc trưng rồi 3 giá trị logit
+Trên cùng kiến trúc ResNet18, khởi tạo từ ImageNet giúp tăng 0,34 điểm macro-F1 so với học từ đầu.
+# 31 Bộ phân loại nướu thường nhầm ở đâu?
+Hàng là nhãn gốc, cột là dự đoán. Tổng đường chéo bằng 1.327 vùng đúng trên 1.920 vùng. Mô hình bỏ sót 29 trong 49 vùng không biểu hiện. F1 của từng lớp xấp xỉ 31,75%, 66,78% và 73,66%. Trung bình ba lớp bằng 57,40%. Độ chính xác lại tính đều theo từng vùng. Đây là kết quả phân loại khi đã biết vị trí vùng cần xét.
+Ma trận nhầm lẫn của R2 trên 1.920 vùng tham chiếu. Hàng là nhãn gốc, cột là nhãn dự đoán.
+|Nhãn gốc|Không có|Nhẹ|Rõ|Tổng|Recall
+|Không biểu hiện|20|26|3|49|40,82%
+|Nhẹ|55|591|286|932|63,41%
+|Rõ|2|221|716|939|76,25%
+Độ chính xác 69,11%
+Macro-F1 57,40%
+Trong 49 vùng không biểu hiện, mô hình chỉ nhận đúng 20 vùng.
+# 32 DINOv3 có cải thiện phân độ nướu?
+DINOv3 ViT-S/16 biến mỗi mảnh ảnh 16 × 16 thành một vectơ 384 chiều. Chỉ dùng token CLS cho 47,83% macro-F1. Thêm đặc trưng trung bình các mảnh ảnh giúp đạt 52,21%. Trong cặp thí nghiệm khác, cập nhật hai khối cuối tăng điểm từ 44,16% lên 47,64% nhưng vẫn bỏ sót cả lớp không biểu hiện. CE là hàm mất mát entropy chéo.
+|Biến thể DINOv3|Macro-F1
+|Chỉ dùng token CLS|47,83%
+|CLS và đặc trưng trung bình các mảnh|52,21%
+|Giữ cố định bộ mã hóa, dùng CE|44,16%
+|Cập nhật hai khối cuối|47,64%
+Bộ mã hóa đọc 196 mảnh ảnh, mỗi mảnh có kích thước 16 × 16 pixel.
+Hai cấu hình cuối bỏ sót cả 49 vùng không biểu hiện. ResNet18 vẫn dẫn đầu với 57,40% macro-F1.
+# 33 Diễn biến huấn luyện mô hình sâu răng
+Chênh lệch nhỏ trong quy trình đánh giá có thể ảnh hưởng các chữ số cuối. Nhóm tách kết quả huấn luyện trên Kaggle khỏi lần đo lại trên CPU. Ở ngưỡng 0,25, làm mờ nhân tạo giảm số khung khớp từ 906 xuống 845. Mỗi điểm trên đồ thị ứng với một epoch.
+YOLO26n, 21 epoch
+Kaggle ghi nhận 94,16% AP50. Khi đánh giá lại cùng trọng số trên ảnh gốc bằng CPU, nhóm thu được 94,12%.
+# 34 Diễn biến huấn luyện bộ phát hiện vùng nướu
+Khoảng cách giữa hai ngưỡng định vị tồn tại trong suốt quá trình học. Mô hình nhỏ hơn dẫn đầu ở AP50. Cả hai phiên đều không đo được tỉ lệ báo nhầm trên ảnh hoàn toàn âm tính. Kích thước trọng số không cho biết trực tiếp độ trễ trên thiết bị.
+YOLOv8n, 60 epoch
+Nhóm chọn epoch 50. YOLOv8s hơn 0,55 điểm AP50–95 nhưng cần 22,50 MB để lưu trọng số so với 6,23 MB của YOLOv8n.
+# 35 Diễn biến huấn luyện mô hình cao răng
+Bản extra-transfer đạt 79,83% AP50 và 35,39% AP50–95. Bản này tốt hơn khi đòi hỏi khung khớp chặt nhưng thấp hơn ở AP50. Lựa chọn phụ thuộc vào mục tiêu đánh giá. Quan sát đường mất mát huấn luyện đi xuống trong khi đường đánh giá dao động mạnh hơn.
+YOLO26s extra-COCO, 80 epoch
+Đồ thị dùng 127 ảnh cận để đánh giá. Sau khi chọn trọng số, nhóm đo riêng kết quả trên ảnh toàn khung.
+# 36 Diễn biến huấn luyện mô hình chen chúc
+Tập con 765 ảnh lọc theo chất lượng đạt 68,45% AP50 và 33,82% AP50–95. Nhóm giữ toàn bộ 1.357 ảnh cho so sánh chính. Đây là phiên có bổ sung FIPDZ, khác phiên đa tỉ lệ trong APK.
+YOLO26s bổ sung FIPDZ, 35 epoch
+Trên 1.357 ảnh GigiKita, kết quả CPU khớp với Kaggle ở mức 69,76% AP50 và 32,76% AP50–95.
+# 37 Diễn biến huấn luyện mô hình khe thưa
+Hai hàm mục tiêu có thang đo khác nhau. Không thể chỉ so giá trị mất mát tuyệt đối rồi kết luận mô hình nào định vị tốt hơn. Nhóm dùng cùng bộ đánh giá để đối chiếu hai mô hình. Đường học ở đây là toàn bộ phiên kết hợp.
+YOLO26s kết hợp CIoU và NWD, 59 epoch
+Phiên kết hợp kéo dài 59 epoch. Chỉ 36 epoch đầu có dữ liệu tương ứng từ phiên đối chứng.
+# 38 Diễn biến huấn luyện bộ phân loại nướu
+Nhóm chọn epoch 5 theo macro-F1. Ở mốc này mất mát huấn luyện là 0,646 và mất mát đánh giá là 0,733. Học tiếp tục làm giảm sai số huấn luyện nhưng sai số đánh giá lại tăng. Đó là lý do nhóm không mặc định lấy trọng số ở epoch cuối.
+ResNet18 có trọng số lớp, 13 epoch
+Macro-F1 cao nhất ở epoch 5. Đến epoch 13, mất mát huấn luyện giảm còn 0,40 nhưng mất mát đánh giá tăng lên 0,98.
+# 39 Tăng độ phân giải hay kết hợp mô hình?
+Phiên 640 pixel cũ chỉ chạy 25 epoch. Để so sánh công bằng hơn, nhóm chạy lại 37 epoch cùng lịch tốc độ học. Cặp thứ hai so một bộ phát hiện với phép hợp nhất khung có trọng số trên cùng bộ đánh giá COCO. Cách tính này khác kết quả Ultralytics trước đây nên phải lấy 68,69% làm mốc cho phép hợp nhất.
+Hai phép so sánh cho nhãn chen chúc. Chỉ đối chiếu trực tiếp hai dòng trong cùng một thí nghiệm.
+|Thí nghiệm|Cấu hình|AP50|AP50–95
+|Cùng 37 epoch|Đầu vào 640 px|66,63%|30,70%
+|Cùng 37 epoch|Đầu vào 960 px|65,95%|30,69%
+|Cùng bộ đánh giá COCO|Một bộ phát hiện|68,69%|32,87%
+|Cùng bộ đánh giá COCO|Hợp nhất khung có trọng số|69,73%|31,31%
+Tăng độ phân giải không cải thiện hai chỉ số. Hợp nhất khung giúp tăng 1,04 điểm AP50 nhưng làm giảm 1,56 điểm AP50–95.
+# 40 Cách tính mức phạt theo khoảng cách
+Ở chiều rộng ảnh 640 pixel, trung vị chiều rộng khe trong tập đánh giá khoảng 15,6 pixel. Nhóm quy đổi tọa độ về pixel trước khi tính khoảng cách. Giá trị epsilon bằng 10 mũ âm 9 giúp ổn định phép lấy căn. Hệ số C là trung vị căn bậc hai diện tích khung huấn luyện. Các tác giả trước đã thử phối hợp hai hàm mất mát. Nhóm kiểm chứng cách kết hợp này trên dữ liệu nha khoa.
+Tập 477 ảnh có 215 khe thưa. Khi quy về ảnh rộng 640 pixel, trung vị chiều rộng khe là 15,6 pixel.
+D² = Δx² + Δy² + (Δw² + Δh²) / 4 + ε
+Công thức dùng trực tiếp độ lệch tâm. Chênh lệch chiều rộng và chiều cao được chia đôi trước khi bình phương.
+Mất mát NWD = 1 − exp(−D / C)
+Nhóm lấy trung vị của √(rộng × cao) trên 8.223 khung huấn luyện và thu được C bằng 17,79 pixel.
+Nhóm lấy trung bình mức phạt này với mất mát CIoU và giữ nguyên cách gán mẫu.
+# 41 Kết quả ONNX khớp mô hình gốc đến đâu?
+Tệp exports.json lưu mã băm và sai lệch tọa độ theo từng ảnh. Nhóm so số khung và tọa độ giữa hai môi trường trên năm ảnh mẫu cho mỗi mô hình. Cả hai môi trường có thể cùng dự đoán sai hoặc cùng trả về rỗng. Để đánh giá độ chính xác thực tế, cần chạy đúng tệp mô hình và môi trường suy luận trên ảnh có nhãn.
+25
+cặp mô hình và ảnh
+Sai lệch tọa độ lớn nhất dưới {error} pixel trên năm mô hình và năm ảnh mẫu.
+Định danh trọng số
+Nhóm lưu riêng mã SHA-256 của trọng số gốc và của tệp ONNX FP32 sau khi xuất.
+Định dạng đầu ra
+Mỗi dòng gồm bốn tọa độ góc, điểm số và mã lớp. Đầu ra có tối đa 300 dòng.
+Lọc khung
+Bản xuất dùng ngưỡng điểm 0,25 và ngưỡng IoU 0,70 để xử lý khung trùng.
+Đối chiếu đầu ra giúp kiểm tra bước chuyển đổi. Đo độ chính xác cần ảnh có nhãn tham chiếu.
+# 42 Dữ liệu nào rời khỏi thiết bị?
+Hồ sơ cục bộ chứa ảnh và các khung dự đoán. API nhận ảnh khi người dùng đồng ý, có khóa để tránh tạo ca trùng. Kênh theo dõi trả về trạng thái, phản hồi và lịch hẹn mà không gửi lại ảnh gốc. Trước khi dùng ngoài môi trường thử nghiệm, cần đánh giá bảo mật, xác thực, phân quyền và chính sách lưu trữ.
+Phân tích trên máy
+Ứng dụng lưu ảnh, thời điểm chụp, mã mô hình, điểm và khung trong bộ nhớ riêng.
+Khi người dùng đồng ý gửi
+API giới hạn ảnh 8 MB, chỉnh hướng rồi mã hóa lại JPEG để loại thông tin EXIF và vị trí GPS.
+Theo dõi
+Bệnh nhân nhận trạng thái ca, phản hồi của nha sĩ và lịch hẹn mà không phải tải toàn bộ hồ sơ.
+Dịch vụ chạy trong mạng nội bộ tin cậy. Nhóm chưa đánh giá bảo mật cho môi trường vận hành thực tế.
+# 43 Truy từ kết quả về phiên huấn luyện
+Trước tiên, tra nhãn trong bảng chọn kết quả cuối. Lấy đúng phiên bản dữ liệu, danh sách ảnh, mã băm trọng số và cấu hình đánh giá rồi so với tệp JSON. Với cao răng, nhóm còn giữ trọng số và bản tổng hợp tại máy, nhưng chưa xác minh được đường dẫn và phiên bản gốc trên Kaggle. Đổi góc nhìn hay bộ đánh giá sẽ làm thay đổi ý nghĩa kết quả.
+|Nhiệm vụ|Notebook hoặc phiên|Nội dung cần đối chiếu
+|Sâu răng|04 v4 và 10.2|Đánh giá lại 327 ảnh gốc trên CPU
+|Vùng nướu|15.2n v4|Chỉ số phát hiện nhị phân trên 1.870 khung
+|Cao răng|14.47|Mã băm trọng số, ảnh cận và ảnh toàn khung
+|Chen chúc|16.42 và 16.44|Toàn tập GigiKita, chỉ thêm FIPDZ khi huấn luyện
+|Khe thưa|16.64 v2 và 16.70 v1|Đối chiếu hàm mất mát và thử nghiệm ảnh cắt
+|Phân độ nướu|09.2 R2 v1|Mã vùng, số mẫu mỗi lớp và ma trận nhầm lẫn
+Kiểm tra phiên bản dữ liệu, cách chia tập, mã băm trọng số và cấu hình đánh giá trước khi so điểm.
+# 44 Phân công công việc trong nhóm
+Cả ba thành viên cùng rà dữ liệu, xác minh kết quả và chuẩn bị phần minh họa trên giả lập. Mỗi thành viên phụ trách một nhánh mô hình và một nhóm tính năng. Bảng kế hoạch trong báo cáo liệt kê chi tiết 15 đầu việc.
+Cả ba thành viên cùng rà nhãn nguồn, kiểm tra kết quả và chuẩn bị trình diễn trên giả lập.
+|Thành viên|Dữ liệu và mô hình|Chức năng ứng dụng
+|Huỳnh Hữu Trí|Chen chúc, khe thưa, bổ sung dữ liệu và so sánh CIoU với CIoU kết hợp NWD|Điều khiển camera, nhập ảnh và chọn chế độ
+|Nguyễn Việt Anh|Sâu răng, cao răng, phân tích ngưỡng và đánh giá trên ảnh cận|Suy luận ngoại tuyến, quy đổi tọa độ và lưu lịch sử
+|Đinh Trí Tài|Định vị vùng nướu, phân loại, cân bằng lớp và DINOv3|Đồng ý chia sẻ, phản hồi của nha sĩ và lịch hẹn
+Nhóm kiểm tra chéo quy tắc gán nhãn, trọng số mô hình và biên bản đánh giá.
+# 45 Nguồn dữ liệu và tài liệu tham khảo
+Các tài liệu này mô tả phương pháp và bộ ảnh mà nhóm đã sử dụng. Các chỉ số trình bày đến từ phiên thực nghiệm của nhóm. Cách kết hợp hàm mất mát đã xuất hiện trong lĩnh vực ảnh khác. Đóng góp ở đây là kiểm chứng có đối chứng trên ảnh răng và triển khai nguyên mẫu ngoại tuyến.
+|Chủ đề|Tài liệu hoặc nguồn dữ liệu
+|Ảnh trong miệng|Ahmed và cộng sự, Zenodo 14827784. Bao, Mendeley 3253gj88rr v1.
+|Chỉnh nha và cao răng|GigiKita v1, FIPDZ v1, Visible Alignment v2, GHQWDO v2 và Singh868 D3.
+|Học phần dư|He và cộng sự (2016). Deep Residual Learning for Image Recognition.
+|Trọng số lớp|Cui và cộng sự (2019). Class-Balanced Loss Based on Effective Number of Samples.
+|Học biểu diễn|Siméoni và cộng sự (2025). DINOv3. arXiv 2508.10104.
+|Hồi quy khung|Zheng và cộng sự (2020), AAAI, DOI 10.1609/aaai.v34i07.6999. Wang và cộng sự (2021), arXiv 2110.13389.
+Kho dự án     github.com/Cheesenoice/oral-disease

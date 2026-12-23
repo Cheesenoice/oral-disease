@@ -1,0 +1,376 @@
+{
+  "cover": {
+    "school": "Học viện Công nghệ Bưu chính Viễn thông\nCơ sở tại Thành phố Hồ Chí Minh",
+    "title": "DentalSelfie",
+    "project": "Xây dựng ứng dụng di động tích hợp AI để sàng lọc các vấn đề răng miệng và theo dõi sức khỏe",
+    "team": "Bảo vệ đồ án tốt nghiệp năm 2026     /     Nhóm E11",
+    "supervisor": "Huỳnh Hữu Trí, Nguyễn Việt Anh và Đinh Trí Tài\nGiảng viên hướng dẫn   TS. Nguyễn Minh Tuấn",
+    "notes": "Kính thưa quý thầy cô, nhóm E11 xin giới thiệu DentalSelfie. Chúng em bắt đầu từ một bức ảnh tự chụp và theo dõi cách bệnh nhân dùng ảnh để trao đổi với nha sĩ."
+  },
+  "research": {
+    "section": "BẢN THẢO NGHIÊN CỨU",
+    "title": "Vì sao khe thưa khó định vị?",
+    "example": "Cùng lệch 4 pixel, một khung rộng 16 pixel vẫn đạt IoU 0,60. Với khung rộng 8 pixel, IoU chỉ còn 0,33 và dự đoán bị tính sai ở ngưỡng 0,50.",
+    "contribution": "Nhóm đã làm gì?",
+    "flow": ["Đo 8.223 khung\nhuấn luyện", "Hiệu chỉnh NWD\ntheo cỡ khung", "So sánh trên\ncùng 477 ảnh"],
+    "description": "NWD đo độ lệch tâm và kích thước khung theo thang 17,79 pixel. Trong ví dụ trên, NWD phạt hai khung như nhau vì cả hai cùng lệch 4 pixel và giữ nguyên kích thước.",
+    "conference": "IC2IT 2027",
+    "caption": "Thông báo mời gửi bài",
+    "notes": "Trong bản thảo này, nhóm em đặt câu hỏi vì sao cùng lệch 4 pixel mà khung rộng vẫn đạt, còn khung hẹp lại trượt. IoU tính theo tỉ lệ chồng lấp nên rất nhạy với khe hẹp. Nhóm em đo 8.223 khung huấn luyện để hiệu chỉnh NWD, một cách đo sai lệch theo khoảng cách. Sau đó nhóm so sánh hai cách huấn luyện trên cùng 477 ảnh.",
+    "extra": "Nếu hội đồng hỏi về đóng góp, cách kết hợp CIoU và NWD đã có trong nghiên cứu trước. Nhóm hiệu chỉnh thang khoảng cách cho ảnh răng và kiểm tra bằng thí nghiệm đối chứng. C là trung vị của căn bậc hai diện tích 8.223 khung huấn luyện, xấp xỉ 17,79 pixel. Ví dụ lệch ngang giả định hai khung cùng kích thước, không lệch theo chiều dọc.",
+    "resultsSection": "THÍ NGHIỆM ĐỐI CHỨNG",
+    "resultsTitle": "Thêm NWD giúp định vị khe thưa tốt hơn",
+    "control": "Nhóm giữ nguyên mô hình YOLO26s, trọng số khởi tạo và tập đánh giá gồm 477 ảnh với 215 khe thưa.",
+    "baseline": "50% CIoU\nĐộ khớp của khung",
+    "added": "50% NWD\nSai lệch tâm và kích thước",
+    "combined": "Hàm mất mát kết hợp\ncho khung khe thưa",
+    "labels": ["CIoU", "CIoU + NWD"],
+    "categories": ["AP50", "AP50–95"],
+    "points": "điểm phần trăm",
+    "before": "từ",
+    "after": "lên",
+    "tradeoff": "Thêm 536 ảnh cắt giúp AP50 đạt 62,29% nhưng recall giảm 1,86 điểm, vượt mức cho phép 1,5 điểm.",
+    "scope": "Nhóm chạy mỗi phương pháp một lần và đánh giá trên tập validation đã dùng trong quá trình phát triển.",
+    "talk": "Ban đầu YOLO26s dùng CIoU để học vị trí khung. Nhóm em giữ nguyên mô hình, chỉ thay phần mất mát định vị bằng 50% CIoU cộng 50% NWD. Với cùng 477 ảnh, AP50 tăng từ 57,09% lên 60,68%. Nhóm giữ phương án kết hợp vì khi thêm ảnh cắt, recall giảm từ 59,53% xuống 57,67%, vượt mức giảm cho phép là 1,5 điểm phần trăm. Để hiểu nguồn gốc của những ảnh này, em xin chuyển sang phần dữ liệu của năm nhãn.",
+    "qa": "Bảng 2 so sánh các bộ trọng số đã lưu. Hai lần huấn luyện dừng ở vòng 36 và 59. Khi cùng xét vòng 36, AP50 vẫn tăng từ 56,83% lên 59,18%, nhưng recall giảm. Chưa thể suy rộng sang ảnh tự chụp của người dùng mới.",
+    "reference": "Bản thảo Spacing_IC2IT.pdf, phần mở đầu, phương pháp và Bảng 2. Ảnh hội nghị là thông báo mời gửi bài."
+  },
+  "common": {
+    "dataset": "DỮ LIỆU ẢNH NHA KHOA",
+    "from": "Nguồn dữ liệu từ ",
+    "units": "Mỗi ô ghi số ảnh / số khung",
+    "sources": "Nguồn đối chiếu",
+    "web": "Giao diện web thử nghiệm dùng chung mã nguồn với APK, không gọi Gemini.",
+    "android": "Ảnh chụp từ bản debug trên DentalSelfie_API35."
+  },
+  "app": [
+    {
+      "image": "home",
+      "section": "BỆNH NHÂN",
+      "title": "Từ một bức ảnh, người dùng biết hỏi nha sĩ về vùng nào?",
+      "lead": "Khi tự chụp răng, người dùng có thể nhìn thấy một điểm lạ nhưng khó mô tả chính xác vị trí của nó.",
+      "steps": [
+        "Chụp hoặc\nchọn ảnh",
+        "AI đánh dấu\ntrên máy",
+        "Tra cứu hoặc\nhỏi nha sĩ"
+      ],
+      "topic": "Hai chế độ kiểm tra trên điện thoại",
+      "detail": "Người dùng chọn sức khỏe răng miệng hoặc thẩm mỹ. Sau khi xem kết quả, họ có thể hỏi AI, gửi ảnh cho nha sĩ hoặc đặt lịch riêng.",
+      "notes": "Chỉ vào Start photo check trên màn hình. Hai lối đi khác là Ask a dentist và Book a visit. Người dùng không cần chọn tên bệnh trước khi chụp."
+    },
+    {
+      "image": "health",
+      "section": "PHÂN TÍCH ẢNH TRÊN ANDROID",
+      "title": "Sức khỏe răng miệng",
+      "lead": "Chỉ cần chọn Dental health. Ứng dụng tự chạy ba mô hình để tìm dấu hiệu sâu răng, cao răng và vùng nướu cần xem lại.",
+      "steps": [
+        "Ảnh từ camera\nhoặc thư viện",
+        "Ba mô hình\nYOLO",
+        "Khung trên\nảnh gốc"
+      ],
+      "topic": "ONNX Runtime chạy ngay trên điện thoại",
+      "detail": "Kotlin chuyển ảnh cho mô hình rồi vẽ khung lên ảnh gốc. Điểm 87% ở vùng nghi sâu răng thể hiện mức tin cậy của mô hình.",
+      "notes": "Trên giả lập, nhóm chọn ảnh mẫu từ thư viện và chạy lại mô hình. Không cần mạng để phân tích ảnh. Điểm này chưa được hiệu chuẩn thành xác suất mắc bệnh."
+    },
+    {
+      "image": "smile",
+      "section": "PHÂN TÍCH ẢNH TRÊN ANDROID",
+      "title": "Thẩm mỹ răng và vị trí các răng",
+      "lead": "Chế độ Smile alignment tìm hai dấu hiệu nhìn thấy trên ảnh là răng chen chúc và khe thưa.",
+      "steps": [
+        "Ảnh chụp\nnụ cười",
+        "Hai mô hình\nYOLO",
+        "Vị trí cần\nxem lại"
+      ],
+      "topic": "Một khe thưa giữa hai răng cửa",
+      "detail": "Trên ảnh mẫu, người dùng chạm vào vùng số 1 để hỏi về khe thưa. Ảnh này chưa cho biết độ rộng của khe theo milimét.",
+      "notes": "Màu xanh ứng với vùng thẩm mỹ. Ứng dụng chạy cả hai mô hình theo chế độ đã chọn. Bác sĩ cần thêm thông tin để đánh giá khớp cắn."
+    },
+    {
+      "image": "chat",
+      "section": "HỎI AI",
+      "title": "Hỏi AI về vùng đang chọn",
+      "lead": "Khi chọn vùng số 1, người dùng có thể hỏi “Sâu răng có cần trám?” mà không phải mô tả lại vị trí chiếc răng.",
+      "steps": [
+        "Chọn vùng\ntrên ảnh",
+        "Tìm tài liệu\ntrên máy",
+        "Gemini tạo\ncâu trả lời"
+      ],
+      "topic": "Khi nào ảnh rời điện thoại?",
+      "detail": "Ở lượt hỏi đầu tiên có ảnh, ứng dụng gửi ảnh và ngữ cảnh đến Gemini qua Internet. Người dùng có thể xem tài liệu trên máy khi mất mạng.",
+      "notes": "Hình chụp màn hình Ask AI trước khi gửi. Các lượt tiếp theo dùng bộ nhớ ảnh và thông tin vùng đã lưu. Ứng dụng cần khóa API để tạo câu trả lời mới."
+    },
+    {
+      "image": "library",
+      "section": "KHO TÀI LIỆU NGOẠI TUYẾN",
+      "title": "Kho tài liệu nha khoa ngoại tuyến",
+      "lead": "Nhóm biên soạn 33 đoạn Anh–Việt từ 8 nguồn có hồ sơ trên PubMed và 6 trang thông tin sức khỏe. Mỗi nguồn có một bản PDF tóm tắt.",
+      "steps": [
+        "14 nguồn\ntham khảo",
+        "33 đoạn\nsong ngữ",
+        "Tra theo\n5 nhãn"
+      ],
+      "topic": "Người dùng có thể tìm hiểu những gì?",
+      "detail": "Kho giải thích sâu răng, cao răng, biểu hiện ở nướu, chen chúc và khe thưa. Một mục riêng nêu dấu hiệu cần hỗ trợ khẩn cấp.",
+      "notes": "Mở Evidence rồi chọn nhãn. Ví dụ NIDCR cung cấp thông tin về sâu răng và nướu, Cleveland Clinic về cao răng và khe thưa. Một số đoạn dùng chung cho hai chủ đề chỉnh nha."
+    },
+    {
+      "image": "ranking",
+      "section": "TRUY XUẤT TÀI LIỆU TRÊN BẢN WEB",
+      "title": "“Sâu răng có cần trám?”",
+      "lead": "Ứng dụng lọc các đoạn về sâu răng rồi ưu tiên đoạn khớp với từ “trám”. Trong ví dụ này, đoạn từ tài liệu đồng thuận Delphi đứng đầu.",
+      "steps": [
+        "Xét 33 đoạn\ntrong kho",
+        "7 đoạn\ncùng chủ đề",
+        "Giữ 6 đoạn\ntừ 3 nguồn"
+      ],
+      "topic": "RAG bổ sung tài liệu cho câu trả lời",
+      "detail": "Ứng dụng xếp hạng theo cụm từ có trọng số. Tài liệu Delphi đạt 4 điểm, hai nguồn còn lại cùng đạt 1 điểm. Điểm này đo mức khớp với câu hỏi.",
+      "notes": "Nhóm chạy truy vấn trên giao diện web dùng chung mã với APK. Đây là kết quả của hàm truy xuất. Một điểm theo chủ đề cộng ba điểm cho từ trám. Khi gửi tới Gemini, tối đa sáu đoạn cung cấp ngữ cảnh."
+    },
+    {
+      "image": "reader",
+      "section": "ĐỐI CHIẾU NGUỒN TRÊN BẢN WEB",
+      "title": "Từ trích dẫn đến trang PDF song ngữ",
+      "lead": "Người dùng chạm vào trích dẫn để xem đoạn liên quan bằng cả tiếng Anh và tiếng Việt, sau đó có thể mở bài gốc.",
+      "steps": [
+        "Chọn\ntrích dẫn",
+        "Đọc bản\ntóm tắt PDF",
+        "Mở nguồn gốc\nkhi có mạng"
+      ],
+      "topic": "Ví dụ từ tài liệu Delphi năm 2019",
+      "detail": "Bản tóm tắt giải thích vì sao nha sĩ còn xem xét mức độ hoạt động của tổn thương, sự hình thành lỗ sâu và khả năng làm sạch vùng đó.",
+      "notes": "Đây là giao diện đọc tài liệu, không phải một quyết định điều trị. Mã đoạn giúp truy về nguồn. Phiên bản tóm tắt đã có sẵn trên máy. Nguồn gốc https://pubmed.ncbi.nlm.nih.gov/31444695/"
+    },
+    {
+      "image": "saved",
+      "section": "GÓC NHÌN CỦA NHA SĨ",
+      "title": "Nha sĩ xem từng vùng trên ảnh",
+      "lead": "Ở chế độ Saved, nha sĩ xem ảnh gốc, bật hoặc tắt khung và phóng to vùng cần kiểm tra. Mỗi vùng có một điểm riêng.",
+      "steps": [
+        "Mở ảnh\nđã lưu",
+        "Chọn khung\ntrên ảnh",
+        "Xem điểm\nvà vị trí"
+      ],
+      "topic": "Cùng một vùng, hai cách hiển thị",
+      "detail": "Bệnh nhân thấy điểm làm tròn 87%. Nha sĩ thấy 87,3% cùng vị trí cụ thể trên ảnh và có thể ghi chú riêng.",
+      "notes": "Hình minh họa là ảnh lưu trên máy trong On-device scans. Bác sĩ có thể xem ngay trên thiết bị demo. Để lưu phản hồi cho bệnh nhân cần có yêu cầu chia sẻ."
+    },
+    {
+      "image": "lower",
+      "section": "CÔNG CỤ AI REVIEW",
+      "title": "Kiểm tra thêm vùng có điểm thấp",
+      "lead": "AI review chạy lại mô hình đã chọn trên ảnh lưu. Trong ví dụ này, khi nha sĩ hạ ngưỡng sâu răng từ 25% xuống 7%, màn hình hiện thêm vùng R2.",
+      "steps": [
+        "Chọn mô hình\nsâu răng",
+        "Hạ ngưỡng\nhiển thị",
+        "So sánh\nR1 và R2"
+      ],
+      "topic": "Kết quả ban đầu vẫn giữ nguyên",
+      "detail": "Ngưỡng thấp hơn có thể làm tăng cảnh báo sai. Nha sĩ dùng khung bổ sung để xem lại ảnh và tự đánh giá.",
+      "notes": "Khi thử trên giả lập, ở 25% chỉ có R1. Ở 7% cả R1 và R2 cùng xuất hiện. Đây là ví dụ về ngưỡng hiển thị, không chứng minh có thêm một tổn thương thật."
+    },
+    {
+      "image": "reception",
+      "section": "HỆ SINH THÁI PHÒNG KHÁM",
+      "title": "Đặt lịch khám sau khi xem ảnh",
+      "lead": "Sau khi xem ảnh, bệnh nhân có thể gửi câu hỏi cho nha sĩ. Nếu muốn đến khám, người dùng chọn Book a visit để tạo yêu cầu riêng.",
+      "steps": [
+        "Bệnh nhân\nchọn dịch vụ",
+        "Lễ tân\nđề xuất giờ",
+        "Bệnh nhân\nxác nhận"
+      ],
+      "topic": "Hai loại hồ sơ trong ứng dụng",
+      "detail": "Yêu cầu xem ảnh lưu câu hỏi và phản hồi của nha sĩ. Hồ sơ đặt lịch giúp lễ tân theo dõi giờ hẹn và lần tái khám.",
+      "notes": "Phiếu LC chứa câu hỏi kèm ảnh. Hồ sơ DS phục vụ phòng khám. Chia sẻ ảnh không tự tạo lịch. Giao diện dùng hồ sơ minh họa trên cùng thiết bị."
+    },
+    {
+      "image": "calendar",
+      "section": "HỆ SINH THÁI PHÒNG KHÁM",
+      "title": "Lịch tuần dùng chung cho phòng khám",
+      "lead": "Nha sĩ, lễ tân và quản lý có thể chọn ngày để xem các khung giờ còn trống hoặc mở hồ sơ đã có lịch.",
+      "steps": [
+        "Chọn ngày\ntrong tuần",
+        "Xem giờ trống\nvà lịch hẹn",
+        "Mở hồ sơ\nđã đặt lịch"
+      ],
+      "topic": "Lưu trạng thái trên cùng thiết bị",
+      "detail": "Giao diện React trong WebView lưu lịch trên máy. Khi đổi vai trò, nha sĩ, lễ tân và quản lý cùng xem một lịch.",
+      "notes": "Đây là ngày không có lịch hẹn. Bốn khung giờ trong ảnh là các giờ còn trống. Các vai trò trong bản trình diễn dùng chung một thiết bị."
+    },
+    {
+      "image": "manager",
+      "section": "HỆ SINH THÁI PHÒNG KHÁM",
+      "title": "Quản lý theo dõi phản hồi và lượt khám",
+      "lead": "Màn hình Clinic overview tổng hợp số ca đang chờ, thời gian phản hồi đầu tiên và số lượt khám đã hoàn thành.",
+      "steps": [
+        "Bệnh nhân\ngửi yêu cầu",
+        "Nha sĩ và lễ tân\nxử lý",
+        "Quản lý\ntheo dõi"
+      ],
+      "topic": "Bốn vai trò trong bản trình diễn",
+      "detail": "Bệnh nhân gửi yêu cầu, nha sĩ xem ảnh, lễ tân xếp lịch và quản lý theo dõi tiến độ. Nhóm minh họa cả quy trình trên một thiết bị Android.",
+      "notes": "Quản lý có thể phân công và mở hoặc đóng khung giờ. Số 0/0 trong ảnh nghĩa là chưa có ca ảnh phù hợp để tính tỷ lệ. Không diễn giải thành chỉ số hiệu quả lâm sàng."
+    }
+  ],
+  "datasets": [
+    {
+      "title": "Sâu răng",
+      "source": "Zenodo 14827784, bộ ảnh răng miệng D1",
+      "lead": "Một ảnh có thể chứa nhiều vùng sâu răng. Nhóm giữ từng vùng riêng để người xem biết vị trí cần chú ý.",
+      "image": 1,
+      "caption": "Ảnh hàm trên với một khung tham chiếu",
+      "rows": [
+        [
+          "Tập D1",
+          "Số ảnh",
+          "Số khung"
+        ],
+        [
+          "Train",
+          "1.522",
+          "4.651"
+        ],
+        [
+          "Validation",
+          "327",
+          "1.054"
+        ]
+      ],
+      "method": "Nhóm chuyển từng vùng trong LabelMe thành khung chữ nhật và gom các ảnh có cùng mã ca trước khi chia tập.",
+      "notes": "Tọa độ tâm, chiều rộng và chiều cao được chuẩn hóa theo kích thước ảnh. Mã ca giúp hạn chế trùng cảnh nhưng chưa xác nhận từng bệnh nhân.",
+      "ref": "https://zenodo.org/records/14827784"
+    },
+    {
+      "title": "Vùng nướu",
+      "source": "Mendeley Data 3253gj88rr v1 và MIO trên Zenodo",
+      "lead": "D2 có ba mức biểu hiện trên từng vùng nướu. Nhóm gộp mức nhẹ và rõ, bỏ khung của vùng không có biểu hiện.",
+      "image": 2,
+      "caption": "Các khung tham chiếu dọc viền nướu",
+      "rows": [
+        [
+          "Tập D2",
+          "Số ảnh",
+          "Số khung"
+        ],
+        [
+          "Train",
+          "747",
+          "8.759"
+        ],
+        [
+          "Validation",
+          "160",
+          "1.871"
+        ]
+      ],
+      "method": "Cả 160 ảnh validation D2 đều có vùng được đánh dấu. Nhóm dùng thêm MIO để kiểm tra cảnh báo trên ảnh nướu khỏe.",
+      "notes": "D2 ban đầu có 8.969 vùng train và 1.920 vùng validation. Bỏ 210 và 49 vùng không biểu hiện. MIO bổ sung 247 ảnh với 1.231 khung giả và 176 ảnh khỏe trong train. Tập kiểm tra bổ sung có 112 ảnh cấp ảnh. Các khung giả không cộng vào bảng D2.",
+      "ref": "https://data.mendeley.com/datasets/3253gj88rr/1 và https://zenodo.org/records/22047269"
+    },
+    {
+      "title": "Cao răng",
+      "source": "Oral Hygiene, Singh868 trên Kaggle, Dental App và GigiKita",
+      "lead": "Ảnh cận thường chỉ có một khung. Trên ảnh toàn cảnh, nhiều vùng cao răng có thể xuất hiện cùng lúc.",
+      "image": 4,
+      "caption": "Ảnh cận có khung và ảnh toàn cảnh từ nguồn dữ liệu",
+      "rows": [
+        [
+          "Loại ảnh",
+          "Train",
+          "Validation"
+        ],
+        [
+          "Cận cảnh",
+          "156 / 156",
+          "127 / 127"
+        ],
+        [
+          "Toàn cảnh",
+          "97 / 1.073",
+          "26 / 291"
+        ],
+        [
+          "Bổ sung",
+          "34 / 115",
+          "Không dùng"
+        ]
+      ],
+      "method": "Sau lọc, train có 287 ảnh và 1.344 khung, chưa tính lượt lặp. Nhóm tách hai tập validation vì 127 ảnh cận chỉ đại diện cho 12 nhóm hình ảnh.",
+      "notes": "Mỗi ô ghi số ảnh rồi đến số khung. Nhóm giữ nhãn cao răng, có 287 ảnh train trước khi lặp với 1.344 khung. 89 lượt lặp để cân bằng không tạo ảnh mới. Hai tập validation có thể chồng lấn. Số khung toàn cảnh lấy từ danh sách sau lọc, khung bổ sung đối chiếu bằng SHA-256.",
+      "ref": "notebooks/calculus/14_47_calculus_extra_coco_yolo26s.ipynb và data/processed/calculus_additional_sources_v1/manifest.json"
+    },
+    {
+      "title": "Răng chen chúc",
+      "source": "GigiKita v1 và Crowded Teeth FIPDZ v1 trên Roboflow",
+      "lead": "GigiKita trộn bảy loại nhãn và nhiều góc chụp. Một cảnh có thể lặp lại với khung khác nhau.",
+      "image": 5,
+      "caption": "Ảnh validation có góc chụp và số khung khác nhau",
+      "rows": [
+        [
+          "Nguồn",
+          "Số ảnh",
+          "Số khung"
+        ],
+        [
+          "GigiKita train",
+          "5.516",
+          "4.165"
+        ],
+        [
+          "Thêm FIPDZ",
+          "267",
+          "451"
+        ],
+        [
+          "Tổng train",
+          "5.783",
+          "4.616"
+        ],
+        [
+          "Validation",
+          "1.357",
+          "1.093"
+        ]
+      ],
+      "method": "Nhóm chỉ giữ nhãn crowded, loại 265 ảnh lặp và 5 nhóm có nhãn mâu thuẫn. FIPDZ chỉ bổ sung cho train.",
+      "notes": "GigiKita có 7.143 ảnh trước lọc. Nhóm gom các cảnh gần trùng bằng pHash và ORB rồi chia theo nhóm. Validation có 571 ảnh mang nhãn đích, 786 ảnh còn lại không có box chen chúc. Một ảnh không có nhãn đích vẫn có thể mang nhãn khác.",
+      "ref": "data/processed/alignment_crowding_gigikita_v1/split_summary.json và docs/reports/alignment/CROWDING_FIPDZ_ADDON_DUAL_VALIDATION_2026-11-21.md"
+    },
+    {
+      "title": "Khe thưa",
+      "source": "Dental v1, bản chuẩn hóa Visible Alignment v2",
+      "lead": "Nguồn có cả ảnh khuôn mặt và ảnh cận miệng. Nhãn khe thưa bao gồm nhiều vị trí trên cung răng, kể cả khe giữa hai răng cửa.",
+      "image": 6,
+      "caption": "Kích thước vùng miệng thay đổi theo khoảng cách chụp",
+      "rows": [
+        [
+          "Tập dữ liệu",
+          "Số ảnh",
+          "Số khung"
+        ],
+        [
+          "Train ban đầu",
+          "15.034",
+          "8.225"
+        ],
+        [
+          "Train sau lọc",
+          "15.030",
+          "8.223"
+        ],
+        [
+          "Validation",
+          "477",
+          "215"
+        ]
+      ],
+      "method": "Nhóm giữ gap_or_spacing, tách nhãn sai vị trí răng và loại 4 ảnh train gần trùng với validation. Chỉ 150 trong 477 ảnh validation có khung khe thưa.",
+      "notes": "Không dùng nhãn malposition_present thay cho chen chúc. Nhãn khoảng thưa rộng hơn khe giữa hai răng cửa. Nhóm giữ nguyên validation và bỏ bốn ảnh train có hai khung đích tổng cộng. IOP-Compass là nguồn mặt nạ giải phẫu riêng, không cộng vào số ảnh có nhãn khe.",
+      "ref": "data/manifests/alignment_visible_v2_manifest.csv và notebooks/alignment/16_64_spacing_ciou_nwd_ablation.ipynb"
+    }
+  ]
+}
+
+
+

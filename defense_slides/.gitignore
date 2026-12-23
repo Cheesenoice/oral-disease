@@ -1,0 +1,6 @@
+.build/
+.chart-data-*/
+/output/
+/archive/
+/assets/
+Speaker_notes*.md

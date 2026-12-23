@@ -1,0 +1,20 @@
+# DentalSelfie defense slides
+
+Keep both editions. Close only the target presentation before rebuilding. Run either command from the repository root in Windows PowerShell 7.
+
+| Edition | Command | File under defense_slides/output |
+|---|---|---|
+| Full RAG defense | ./defense_slides/code/rag88/build.ps1 | DentalSelfie_Defense_VI_E11_RAG.pptx |
+| Introduction, manuscript and data | ./defense_slides/code/intro20/build.ps1 | E11_Intro_IC2IT_2027.pptx |
+
+Both need the installed Codex Primary Runtime and presentation skill. Tested with runtime 26.1221 and skill 26.1221.11919. These supply Node, artifact-tool, sharp, Python, openpyxl and validators. No Kaggle or model weights are needed.
+
+## Full defense
+
+Edit rag88/code/vie.txt for base slides and stories.mjs for the E11 order, additional slides and RAG. Other modules cover mobile inference, transfer, features and diagrams. The builder combines build.mjs and export.mjs. The inputs directory freezes files read during export, including figures, metrics and model receipts. The 13 Excel sources in assets/legacy-chart-data supply editable chart data. If you change chart values, update the corresponding workbook too. Generated notes and validation receipts live in rag88/.build.
+
+## Introduction
+
+Edit intro20/code/vi.json for slide copy, table cells and notes. deck.mjs controls the layout, research.mjs generates slides 14 and 15 from manuscript Table 2, and diagram.mjs draws connectors. A future English edition needs en.json and -Language en. Both locales share the same output filename.
+
+Git preserves sources and input data. PowerPoint files are generated locally. Check redistribution rights before sharing these materials.

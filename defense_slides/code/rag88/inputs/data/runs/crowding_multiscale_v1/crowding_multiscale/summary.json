@@ -1,0 +1,60 @@
+{
+  "model": "YOLO26s",
+  "seed": 42,
+  "ultralytics": "8.4.183",
+  "base_manifest_sha256": "44d39f856f80508da95eafcaecd49c362f3e34b9d8b2b0f8729281c54229c488",
+  "addon_manifest_sha256": "31612fb7b14d44bfb5c423b103a10c0e9ab304bf810c09eeecb6f9e2923c3782",
+  "quality_selection_sha256": "4b722db70ca898369a175564d9936af31bfad37e09e6623468fa8ae6bc99613e",
+  "initialization_sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+  "source_test_used": false,
+  "patient_independence_verified": false,
+  "primary_delta_ap50": 0.014897611849727488,
+  "primary_delta_ap50_95": 0.008754492465548935,
+  "qualifies_for_seed_repeat": false,
+  "results": [
+    {
+      "arm": "fixed_640",
+      "cohort": "primary",
+      "images": 1357,
+      "epochs_completed": 35,
+      "best_sha256": "95c0302b808f05b5293c505f66129049df100e9001f293098f9f7d4c44f50c42",
+      "precision": 0.6859920320645119,
+      "recall": 0.6415985768274448,
+      "ap50": 0.6831466428939938,
+      "ap50_95": 0.3204209560275503
+    },
+    {
+      "arm": "fixed_640",
+      "cohort": "quality_subset",
+      "images": 765,
+      "epochs_completed": 35,
+      "best_sha256": "95c0302b808f05b5293c505f66129049df100e9001f293098f9f7d4c44f50c42",
+      "precision": 0.6760252431934569,
+      "recall": 0.6189591078066915,
+      "ap50": 0.6556803317928783,
+      "ap50_95": 0.3263478268743159
+    },
+    {
+      "arm": "multi_scale",
+      "cohort": "primary",
+      "images": 1357,
+      "epochs_completed": 35,
+      "best_sha256": "25cc982833dadb7550ffa43199eec77e2315ab846ab59460a2dc77337a65fe51",
+      "precision": 0.7046852186310797,
+      "recall": 0.6541628545288197,
+      "ap50": 0.6980442547437213,
+      "ap50_95": 0.3291754484930992
+    },
+    {
+      "arm": "multi_scale",
+      "cohort": "quality_subset",
+      "images": 765,
+      "epochs_completed": 35,
+      "best_sha256": "25cc982833dadb7550ffa43199eec77e2315ab846ab59460a2dc77337a65fe51",
+      "precision": 0.6742972425777018,
+      "recall": 0.6728624535315985,
+      "ap50": 0.6888654145523484,
+      "ap50_95": 0.33761832154315025
+    }
+  ]
+}

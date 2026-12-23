@@ -1,0 +1,4 @@
+code/**/inputs/** -text
+code/**/*.mjs text eol=lf
+code/**/*.ps1 text eol=lf
+code/**/*.txt text eol=lf
