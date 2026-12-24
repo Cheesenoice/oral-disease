@@ -26,3 +26,4 @@ Current edition has 48 slides. The five feature probes appear on slides 27, 31, 
 Current deck has 53 slides. Source diagrams for initialization and fine-tuning live in weights.mjs and weights.vi.json, keyed by the original speaker-section indices.
 The 58-slide edition adds Android deployment on slides 54–58. Edit mobile.vi.json and mobile.mjs. Archived Android screenshots and preprocessing figures are in assets/mobile.
 The 70-slide edition inserts 12 title-only dividers. Edit sections.vi.json using the original 58-slide indices. Page numbers and validation indices update during export.
+The 77-slide edition adds RAG for Đinh Trí Tài on slides 71–77. Edit rag.vi.json and rag.mjs. Validate retrieval from web-demo with node --test tests/chat.test.ts.

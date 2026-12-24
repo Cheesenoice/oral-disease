@@ -1,14 +1,15 @@
 {
-  "2":"DentalSelfie và người dùng",
-  "5":"Trợ lý AI và kho tài liệu nha khoa",
-  "9":"Hệ sinh thái phòng khám",
-  "14":"Nghiên cứu về phát hiện khe thưa",
-  "16":"Dữ liệu của năm nhãn",
-  "24":"Cách YOLO học từ ảnh nha khoa",
-  "27":"Phát hiện sâu răng",
-  "31":"Phát hiện cao răng",
-  "38":"Phân tích vùng nướu",
-  "44":"Phát hiện răng chen chúc",
-  "48":"Phát hiện khe thưa",
-  "54":"Tối ưu mô hình trên Android"
+  "2": "DentalSelfie và người dùng",
+  "5": "Trợ lý AI và kho tài liệu nha khoa",
+  "9": "Hệ sinh thái phòng khám",
+  "14": "Nghiên cứu về phát hiện khe thưa",
+  "16": "Dữ liệu của năm nhãn",
+  "24": "Cách YOLO học từ ảnh nha khoa",
+  "27": "Phát hiện sâu răng",
+  "31": "Phát hiện cao răng",
+  "38": "Phân tích vùng nướu",
+  "44": "Phát hiện răng chen chúc",
+  "48": "Phát hiện khe thưa",
+  "54": "Tối ưu mô hình trên Android",
+  "59": "Truy xuất tài liệu và hỏi đáp với LLM"
 }

@@ -67,7 +67,7 @@
     "from": "Nguồn dữ liệu từ ",
     "units": "Mỗi ô ghi số ảnh / số khung",
     "sources": "Nguồn đối chiếu",
-    "web": "Giao diện web thử nghiệm dùng chung mã nguồn với APK, không gọi Gemini.",
+    "web": "Giao diện web thử nghiệm dùng chung mã nguồn với APK, không gọi LLM.",
     "android": "Ảnh chụp từ bản debug trên DentalSelfie_API35."
   },
   "app": [
@@ -121,10 +121,10 @@
       "steps": [
         "Chọn vùng\ntrên ảnh",
         "Tìm tài liệu\ntrên máy",
-        "Gemini tạo\ncâu trả lời"
+        "LLM tạo\ncâu trả lời"
       ],
       "topic": "Khi nào ảnh rời điện thoại?",
-      "detail": "Ở lượt hỏi đầu tiên có ảnh, ứng dụng gửi ảnh và ngữ cảnh đến Gemini qua Internet. Người dùng có thể xem tài liệu trên máy khi mất mạng.",
+      "detail": "Ở lượt hỏi đầu tiên có ảnh, ứng dụng gửi ảnh và ngữ cảnh đến LLM qua Internet. Người dùng có thể xem tài liệu trên máy khi mất mạng.",
       "notes": "Hình chụp màn hình Ask AI trước khi gửi. Các lượt tiếp theo dùng bộ nhớ ảnh và thông tin vùng đã lưu. Ứng dụng cần khóa API để tạo câu trả lời mới."
     },
     {
@@ -153,7 +153,7 @@
       ],
       "topic": "RAG bổ sung tài liệu cho câu trả lời",
       "detail": "Ứng dụng xếp hạng theo cụm từ có trọng số. Tài liệu Delphi đạt 4 điểm, hai nguồn còn lại cùng đạt 1 điểm. Điểm này đo mức khớp với câu hỏi.",
-      "notes": "Nhóm chạy truy vấn trên giao diện web dùng chung mã với APK. Đây là kết quả của hàm truy xuất. Một điểm theo chủ đề cộng ba điểm cho từ trám. Khi gửi tới Gemini, tối đa sáu đoạn cung cấp ngữ cảnh."
+      "notes": "Nhóm chạy truy vấn trên giao diện web dùng chung mã với APK. Đây là kết quả của hàm truy xuất. Một điểm theo chủ đề cộng ba điểm cho từ trám. Khi gửi tới LLM, tối đa sáu đoạn cung cấp ngữ cảnh."
     },
     {
       "image": "reader",

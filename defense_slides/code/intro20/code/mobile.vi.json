@@ -23,7 +23,7 @@
 "FP32 lưu số thực 32 bit. Với INT8, nhóm dùng số nguyên 8 bit có dấu cho các phép tích chập được chọn. Nhóm hiệu chuẩn tĩnh bằng MinMax trên ảnh train, 119 ảnh khe thưa và 128 ảnh cho mỗi nhãn còn lại. Các nút Quantize và Dequantize chuyển đổi giữa hai dạng biểu diễn. Nhóm đo trên CPU máy phát triển, khởi động ba lần rồi lấy trung vị 15 lượt chạy với đầu vào đã xử lý. INT8 nhỏ hơn nhưng chỉ chen chúc nhanh hơn 0,1 mili giây. Số khung thay đổi chưa cho biết AP giảm bao nhiêu. Vì vậy nhóm giữ FP32."],
 ["KIỂM THỬ NGOẠI TUYẾN","Cả hai chế độ đều trả về khung khi tắt mạng","Nhóm tắt Wi-Fi trên giả lập Android 15, dừng API phòng khám và gỡ kết nối chuyển tiếp ADB.",
 ["Bệnh răng · 3 mô hình","Thẩm mỹ · 2 mô hình"],
-"Phát hiện trên ảnh chạy ngoại tuyến. Trợ lý Gemini cần kết nối mạng.",
+"Phát hiện trên ảnh chạy ngoại tuyến. Trợ lý LLM cần kết nối mạng.",
 "Đây là hai lượt thử riêng trên giả lập x86_64. Nhóm cần đo lại trên điện thoại ARM64 trước khi so sánh tốc độ.",
 "Đây là ảnh chụp từ phiên thử Android 15 ngày 25 tháng 11. Nhóm chạy một ảnh cho mỗi chế độ, nhận khung và lưu kết quả cục bộ khi tắt mạng. Hai số thời gian là hai lượt đơn trên hai ảnh khác nhau nên không thể suy ra chế độ nào nhanh hơn. Bản thử cũ có khung cao răng khoảng 31%. Ngưỡng hiển thị hiện tại là 60% nên khung này sẽ bị ẩn. Bước tiếp theo là đo trên máy thật với cùng bộ ảnh, tách lần chạy đầu, thời gian trung vị, p95 và RAM đỉnh." ]],
 "input":[["Mô hình","Cạnh ảnh","Bộ nhớ đầu vào"],["Chen chúc","576 px","3,80 MiB"],["Bốn nhãn còn lại","640 px","4,69 MiB"]],
