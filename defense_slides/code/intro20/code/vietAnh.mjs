@@ -1,3 +1,4 @@
+import {probe} from './probe.mjs'
 import fs from 'node:fs'
 import {draw} from './diagram.mjs'
 export function vietAnh(p,lang,folder,img){
@@ -5,7 +6,9 @@ export function vietAnh(p,lang,folder,img){
  const ink='#102F36',teal='#006D60',body='#27444A'
  const refs=['21, 57','4, 5','5, 25','23, 57','22, 57','24, 58','24','25, 26','26, 63','23, 26, 60']
  for(const [i,[section,title,lead,v,main,detail,note]] of r.pages.entries()){
-  const s=p.slides.add(),n=24+i
+  const n=24+i
+  probe(p,n,lang,folder,img,r.author)
+  const s=p.slides.add()
   s.background.fill='#F5F9F7'
   const {box,arrow,line}=draw(s)
   function text(name,value,left,top,width,height,size=24,bold=false,color=ink,alignment='left'){
@@ -45,7 +48,7 @@ export function vietAnh(p,lang,folder,img){
    })
   }
   text('Section',section+'     /     '+r.author,56,19,1100,36,21,true,teal)
-  text('Page',String(n),1200,19,48,36,20,true,teal,'center')
+  text('Page',String(p.slides.items.length),1200,19,48,36,20,true,teal,'center')
   text('Title',title,54,57,1176,66,title.length>51?40:45,true)
   text('Lead',lead,56,123,1168,65,24,false,body)
   if(n===24){flow(214,65);strip(['original','gray','mask','rule'],306,208)}

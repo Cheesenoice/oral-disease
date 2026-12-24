@@ -1,0 +1,62 @@
+{
+  "caries": {
+    "image": "01_visible_caries.jpg",
+    "size": 640,
+    "shape": [
+      1280,
+      960
+    ],
+    "count": 1,
+    "changed": 1,
+    "confidence": 0.8732590079307556,
+    "other": 0.8532449007034302
+  },
+  "calculus": {
+    "image": "03_calculus.jpg",
+    "size": 640,
+    "shape": [
+      640,
+      640
+    ],
+    "count": 4,
+    "changed": 4,
+    "confidence": 0.684600293636322,
+    "other": 0.6914895176887512
+  },
+  "gingiva": {
+    "image": "02_gum_inflammation.jpg",
+    "size": 640,
+    "shape": [
+      1280,
+      854
+    ],
+    "count": 12,
+    "changed": 12,
+    "confidence": 0.8169366121292114,
+    "other": 0.7775627374649048
+  },
+  "crowding": {
+    "image": "04_crowding.jpg",
+    "size": 576,
+    "shape": [
+      640,
+      640
+    ],
+    "count": 3,
+    "changed": 1,
+    "confidence": 0.6796050667762756,
+    "other": 0.5844501256942749
+  },
+  "spacing": {
+    "image": "07_midline_diastema.jpg",
+    "size": 640,
+    "shape": [
+      279,
+      181
+    ],
+    "count": 1,
+    "changed": 3,
+    "confidence": 0.33481305837631226,
+    "other": 0.45413050055503845
+  }
+}

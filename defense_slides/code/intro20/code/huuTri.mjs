@@ -1,3 +1,4 @@
+import {probe} from './probe.mjs'
 import fs from 'node:fs'
 import {draw} from './diagram.mjs'
 export function huuTri(p,lang,folder,img){
@@ -5,7 +6,9 @@ export function huuTri(p,lang,folder,img){
  const ink='#102F36',teal='#006D60',body='#27444A'
  const refs=['11–12','13','15','16, 18','17–18','19–20']
  for(const [i,[section,title,lead,v,main,detail,note]] of r.pages.entries()){
-  const s=p.slides.add(),n=38+i
+  const n=38+i
+  probe(p,n,lang,folder,img,r.author)
+  const s=p.slides.add()
   s.background.fill='#F5F9F7'
   const {box,arrow,line}=draw(s)
   function text(name,value,left,top,width,height,size=24,bold=false,color=ink,alignment='left'){
@@ -37,7 +40,7 @@ export function huuTri(p,lang,folder,img){
    else line(...a)
   }
   text('Section',section+'     /     '+r.author,56,19,1100,36,21,true,teal)
-  text('Page',String(n),1200,19,48,36,20,true,teal,'center')
+  text('Page',String(p.slides.items.length),1200,19,48,36,20,true,teal,'center')
   text('Title',title,54,57,1176,66,title.length>51?40:45,true)
   text('Lead',lead,56,123,1168,65,24,false,body)
   if(n===38){
