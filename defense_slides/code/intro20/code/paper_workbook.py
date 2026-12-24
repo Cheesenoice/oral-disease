@@ -8,7 +8,8 @@ with zipfile.ZipFile(p) as z,zipfile.ZipFile(p.with_suffix('.fixed.pptx'),'w',zi
         if key.endswith('.xlsx'):
             w=openpyxl.load_workbook(io.BytesIO(raw))
             t=w.active
-            t['A5']='Source: Spacing_IC2IT.pdf, Table 2, n = 477, saved checkpoints'
+            if t.max_row>=5: t['A7']='Source: notebooks/00_dataset_atlas.ipynb, cell 13'
+            else: t['A5']='Source: Spacing_IC2IT.pdf, Table 2, n = 477, saved checkpoints'
             for row in t:
                 for c in row:
                     c.font=Font(name='Calibri',size=11,bold=c.row==1)
@@ -16,5 +17,13 @@ with zipfile.ZipFile(p) as z,zipfile.ZipFile(p.with_suffix('.fixed.pptx'),'w',zi
             for col in 'ABCD': t.column_dimensions[col].width=19
             buf=io.BytesIO()
             w.save(buf)
-            raw=buf.getvalue()
+            result=io.BytesIO()
+            with zipfile.ZipFile(buf) as src, zipfile.ZipFile(result,'w',zipfile.ZIP_DEFLATED) as dst:
+                for item in src.namelist():
+                    data=src.read(item)
+                    if item.startswith('xl/worksheets/'):
+                        import re
+                        data=re.sub(rb'<v>(0\.\d+)</v>',lambda m: b'<v>'+str(float(m[1])).encode()+b'</v>',data)
+                    dst.writestr(item,data)
+            raw=result.getvalue()
         target.writestr(key,raw)

@@ -9,31 +9,58 @@
   },
   "research": {
     "section": "BẢN THẢO NGHIÊN CỨU",
-    "title": "Vì sao khe thưa khó định vị?",
+    "title": "Định vị khe thưa chỉ rộng vài pixel",
     "example": "Cùng lệch 4 pixel, một khung rộng 16 pixel vẫn đạt IoU 0,60. Với khung rộng 8 pixel, IoU chỉ còn 0,33 và dự đoán bị tính sai ở ngưỡng 0,50.",
-    "contribution": "Nhóm đã làm gì?",
-    "flow": ["Đo 8.223 khung\nhuấn luyện", "Hiệu chỉnh NWD\ntheo cỡ khung", "So sánh trên\ncùng 477 ảnh"],
-    "description": "NWD đo độ lệch tâm và kích thước khung theo thang 17,79 pixel. Trong ví dụ trên, NWD phạt hai khung như nhau vì cả hai cùng lệch 4 pixel và giữ nguyên kích thước.",
+    "contribution": "Nhóm hiệu chỉnh NWD theo kích thước khe thưa",
+    "flow": [
+      "Đo 8.223 khung\nhuấn luyện",
+      "Tính thang đo\nC = 17,79 pixel",
+      "So sánh trên\ncùng 477 ảnh"
+    ],
+    "description": "NWD đo sai lệch tâm và kích thước khung. Trong ví dụ trên, NWD phạt hai khung như nhau vì cả hai cùng lệch 4 pixel và giữ nguyên kích thước.",
     "conference": "IC2IT 2027",
     "caption": "Thông báo mời gửi bài",
-    "notes": "Trong bản thảo này, nhóm em đặt câu hỏi vì sao cùng lệch 4 pixel mà khung rộng vẫn đạt, còn khung hẹp lại trượt. IoU tính theo tỉ lệ chồng lấp nên rất nhạy với khe hẹp. Nhóm em đo 8.223 khung huấn luyện để hiệu chỉnh NWD, một cách đo sai lệch theo khoảng cách. Sau đó nhóm so sánh hai cách huấn luyện trên cùng 477 ảnh.",
+    "notes": "Trong bản thảo này, nhóm em đặt câu hỏi vì sao cùng lệch 4 pixel mà khung rộng vẫn đạt, còn khung hẹp lại trượt. IoU tính theo tỉ lệ chồng lấp nên rất nhạy với khe hẹp. Nhóm em đo 8.223 khung huấn luyện để hiệu chỉnh NWD, một cách đo sai lệch theo khoảng cách. Sau đó nhóm so sánh hai cách huấn luyện trên cùng 477 ảnh. Nhóm loại bốn ảnh huấn luyện gần trùng với tập đánh giá. Đóng góp của nhóm là hiệu chỉnh một phương pháp có sẵn theo hình học khe thưa và kiểm chứng bằng đối chứng trên ảnh nha khoa.",
     "extra": "Nếu hội đồng hỏi về đóng góp, cách kết hợp CIoU và NWD đã có trong nghiên cứu trước. Nhóm hiệu chỉnh thang khoảng cách cho ảnh răng và kiểm tra bằng thí nghiệm đối chứng. C là trung vị của căn bậc hai diện tích 8.223 khung huấn luyện, xấp xỉ 17,79 pixel. Ví dụ lệch ngang giả định hai khung cùng kích thước, không lệch theo chiều dọc.",
     "resultsSection": "THÍ NGHIỆM ĐỐI CHỨNG",
-    "resultsTitle": "Thêm NWD giúp định vị khe thưa tốt hơn",
-    "control": "Nhóm giữ nguyên mô hình YOLO26s, trọng số khởi tạo và tập đánh giá gồm 477 ảnh với 215 khe thưa.",
-    "baseline": "50% CIoU\nĐộ khớp của khung",
-    "added": "50% NWD\nSai lệch tâm và kích thước",
-    "combined": "Hàm mất mát kết hợp\ncho khung khe thưa",
-    "labels": ["CIoU", "CIoU + NWD"],
-    "categories": ["AP50", "AP50–95"],
+    "resultsTitle": "Recall tăng 6,51 điểm phần trăm khi kết hợp CIoU và NWD",
+    "control": "Nhóm giữ nguyên YOLO26s và trọng số khởi tạo, rồi so sánh hai cách huấn luyện trên 477 ảnh có tổng cộng 215 khe thưa.",
+    "baseline": "50% CIoU",
+    "added": "50% NWD",
+    "combined": "Cập nhật trọng số",
+    "labels": [
+      "CIoU",
+      "CIoU + NWD"
+    ],
+    "categories": [
+      "Precision",
+      "Recall",
+      "AP50",
+      "AP50–95"
+    ],
     "points": "điểm phần trăm",
     "before": "từ",
     "after": "lên",
     "tradeoff": "Thêm 536 ảnh cắt giúp AP50 đạt 62,29% nhưng recall giảm 1,86 điểm, vượt mức cho phép 1,5 điểm.",
-    "scope": "Nhóm chạy mỗi phương pháp một lần và đánh giá trên tập validation đã dùng trong quá trình phát triển.",
-    "talk": "Ban đầu YOLO26s dùng CIoU để học vị trí khung. Nhóm em giữ nguyên mô hình, chỉ thay phần mất mát định vị bằng 50% CIoU cộng 50% NWD. Với cùng 477 ảnh, AP50 tăng từ 57,09% lên 60,68%. Nhóm giữ phương án kết hợp vì khi thêm ảnh cắt, recall giảm từ 59,53% xuống 57,67%, vượt mức giảm cho phép là 1,5 điểm phần trăm. Để hiểu nguồn gốc của những ảnh này, em xin chuyển sang phần dữ liệu của năm nhãn.",
-    "qa": "Bảng 2 so sánh các bộ trọng số đã lưu. Hai lần huấn luyện dừng ở vòng 36 và 59. Khi cùng xét vòng 36, AP50 vẫn tăng từ 56,83% lên 59,18%, nhưng recall giảm. Chưa thể suy rộng sang ảnh tự chụp của người dùng mới.",
-    "reference": "Bản thảo Spacing_IC2IT.pdf, phần mở đầu, phương pháp và Bảng 2. Ảnh hội nghị là thông báo mời gửi bài."
+    "scope": "Chênh lệch tính bằng điểm phần trăm. Mỗi phương pháp chạy một lần trên cùng tập validation, tại ngưỡng F1 riêng.",
+    "talk": "Ở các bộ trọng số được chọn, Recall tăng từ 53,02% lên 59,53%, còn Precision gần như giữ nguyên. AP50 và AP50–95 cũng tăng. Điều quan trọng với điện thoại là NWD chỉ tham gia khi máy học từ khung tham chiếu. Khi chạy trên máy, YOLO26s dùng trọng số mới và thực hiện cùng các phép tính như trước. Nhóm chưa đo đối chứng thời gian hay pin trên điện thoại.",
+    "qa": "Bảng 2 so sánh các bộ trọng số đã lưu. Hai lần huấn luyện dừng ở vòng 36 và 59. Khi cùng xét vòng 36, AP50 vẫn tăng từ 56,83% lên 59,18%, nhưng recall giảm. Chưa thể suy rộng sang ảnh tự chụp của người dùng mới. Khi bổ sung 536 ảnh cắt, AP50 đạt 62,29% nhưng Recall giảm 1,86 điểm, vượt mức 1,5 điểm cho phép. Nhóm giữ phương án kết hợp. Tiếp theo, em xin giới thiệu nguồn dữ liệu của năm nhãn.",
+    "reference": "Bản thảo Spacing_IC2IT.pdf, phần mở đầu, phương pháp và Bảng 2. Ảnh hội nghị là thông báo mời gửi bài.",
+    "train": "Huấn luyện",
+    "mobile": "Trên điện thoại",
+    "inference": [
+      "Ảnh đầu vào",
+      "YOLO26s",
+      "Vị trí khe thưa"
+    ],
+    "benefit": "Giữ nguyên kiến trúc YOLO26s trên điện thoại",
+    "detail": "Chỉ bước huấn luyện tính NWD. Khi suy luận, điện thoại không cần thêm lớp mạng hay phép tính NWD.",
+    "headers": [
+      "Chỉ số",
+      "CIoU",
+      "CIoU + NWD",
+      "Chênh lệch"
+    ]
   },
   "common": {
     "dataset": "DỮ LIỆU ẢNH NHA KHOA",
@@ -369,8 +396,107 @@
       "notes": "Không dùng nhãn malposition_present thay cho chen chúc. Nhãn khoảng thưa rộng hơn khe giữa hai răng cửa. Nhóm giữ nguyên validation và bỏ bốn ảnh train có hai khung đích tổng cộng. IOP-Compass là nguồn mặt nạ giải phẫu riêng, không cộng vào số ảnh có nhãn khe.",
       "ref": "data/manifests/alignment_visible_v2_manifest.csv và notebooks/alignment/16_64_spacing_ciou_nwd_ablation.ipynb"
     }
-  ]
+  ],
+  "stats": {
+    "titles": [
+      "Quy mô dữ liệu của năm nhãn",
+      "Bao nhiêu ảnh có khung của nhãn cần tìm?",
+      "Một ảnh có thể đi kèm nhiều khung YOLO"
+    ],
+    "leads": [
+      "Mỗi hàng ghi riêng số ảnh và số khung theo nguồn. Dấu gạch ngang nghĩa là nguồn này không dùng cho validation.",
+      "Tỷ lệ này bằng số ảnh có ít nhất một khung đích chia cho tổng số ảnh trong tập.",
+      "Nhóm dùng mã ảnh để liên kết bảng quản lý ảnh với tệp tọa độ khung cùng tên."
+    ],
+    "headers": [
+      "Nhãn",
+      "Bộ dữ liệu",
+      "Ảnh train",
+      "Khung train",
+      "Ảnh val",
+      "Khung val",
+      "Khung/ảnh val"
+    ],
+    "names": [
+      "Sâu răng",
+      "Nướu",
+      "Cao răng · cận cảnh",
+      "Cao răng · toàn cảnh",
+      "Cao răng · bổ sung",
+      "Chen chúc",
+      "Chen chúc",
+      "Khe thưa"
+    ],
+    "foot": [
+      "Cao răng có 287 ảnh train trước khi lặp. Chen chúc có 5.783 ảnh train sau khi thêm FIPDZ.",
+      "Hàng nướu chỉ tính khung gán thủ công. Hai tập cao răng có thể trùng ảnh nên nhóm báo cáo riêng."
+    ],
+    "labels": [
+      "Train",
+      "Validation"
+    ],
+    "chartNames": [
+      "Sâu răng",
+      "Nướu",
+      "Chen chúc",
+      "Khe thưa"
+    ],
+    "side": "Ảnh validation có khung đích",
+    "chartFoot": "Notebook 00 không thống kê tỷ lệ này cho cao răng. Ảnh thiếu khung đích vẫn có thể chứa dấu hiệu khác.",
+    "conclusion": "Chỉ 31,4% ảnh validation khe thưa có khung đích. Với nướu, cả 160 ảnh D2 đều có khung nên nhóm dùng thêm MIO để kiểm tra cảnh báo trên ảnh khỏe.",
+    "steps": [
+      "Mỗi ảnh một dòng",
+      "Ghép theo mã ảnh",
+      "Mỗi khung một dòng"
+    ],
+    "manifest": [
+      [
+        "Mã ảnh",
+        "Tập",
+        "Mã nhóm",
+        "Số khung đích"
+      ],
+      [
+        "3fdc9fa7…",
+        "train",
+        "eb364154…",
+        "0"
+      ]
+    ],
+    "box": [
+      [
+        "Mã lớp",
+        "Tâm x",
+        "Tâm y",
+        "Chiều rộng",
+        "Chiều cao"
+      ],
+      [
+        "0",
+        "0,84649710",
+        "0,61878915",
+        "0,15939719",
+        "0,17846790"
+      ]
+    ],
+    "caption1": "Ví dụ 1. Ảnh Dental v1 có nhãn sai vị trí răng nhưng không có khung khe thưa.",
+    "caption2": "Ví dụ 2. Khung sâu răng D1 có tâm ở 84,65% chiều rộng và 61,88% chiều cao ảnh.",
+    "audit": "Ở D1, D2, GigiKita và Dental v1, nhóm không tìm thấy mã nhóm nào xuất hiện ở cả train và validation. Mã nhóm chưa đủ để xác nhận các bệnh nhân khác nhau.",
+    "notes": [
+      "Ví dụ, 160 ảnh nướu có 1.871 khung vì nhóm đánh dấu từng vùng. Một ảnh khe thưa có thể không có khung đích. Không cộng ngang các nguồn để suy ra số bệnh nhân. Hai nguồn bổ sung chỉ dùng trong train. Dấu gạch ngang chỉ phần không dùng. D1: Zenodo 14827784. D2: Mendeley Data 3253gj88rr v1. MIO là nguồn bổ sung ngoài bảng. Hai hàng chen chúc lần lượt là nguồn chính và nguồn bổ sung.",
+      "So sánh tập gốc theo ô 13 của notebook 00. Chen chúc chỉ tính GigiKita và nướu chỉ tính D2. Tỷ lệ ảnh mang nhãn phản ánh cách chọn và gán nhãn dữ liệu, không phải tỷ lệ mắc bệnh.",
+      "Đây là hai ví dụ độc lập. Bảng trên rút gọn tên cột và mã từ manifest Dental v1. Nhóm đếm gap_or_spacing_boxes thay vì target_boxes vì cột sau còn tính cả sai vị trí răng. Bảng dưới dùng dòng YOLO D1 trong notebook 00. Trong tệp gốc, năm số cách nhau bằng dấu cách và dùng dấu chấm thập phân. Mã lớp 0 có nghĩa theo từng bộ nhãn."
+    ],
+    "sources": [
+      "Annotated Intraoral Image Dataset for Dental Caries Detection",
+      "A Dental Intraoral Image Dataset of Gingivitis for Image Captioning",
+      "Oral Hygiene Detection 2 v1",
+      "Multi-Class Oral Disease Detection Dataset (Singh868)",
+      "Dental App v8 + GigiKita v1",
+      "Discloration and 6 Cases v1 (GigiKita)",
+      "Crowded Teeth FIPDZ v1",
+      "Dental v1 → Visible Alignment v2"
+    ]
+  }
 }
-
-
 

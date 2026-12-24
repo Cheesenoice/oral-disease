@@ -74,8 +74,13 @@ await introBuild(p,1,13)
 const {addResearch}=await import('./research.mjs')
 addResearch(p,content,lang,folder,img)
 await makeAtlas(p)
-if(p.slides.items.length!==20)throw Error('Unexpected slide count')
+const {statistics}=await import('./statistics.mjs')
+statistics(p,content,lang)
+const {vietAnh}=await import('./vietAnh.mjs')
+vietAnh(p,lang,folder,img)
+if(p.slides.items.length!==33)throw Error('Unexpected slide count')
 const candidatePath=stage+'draft.pptx';await(await PresentationFile.exportPptx(p)).save(candidatePath);
 (await import('node:child_process')).execFileSync(d+'/python/python.exe',[folder+'code/paper_workbook.py',candidatePath]);
 const {finalizePresentation}=await import(pathToFileURL(sk+'/container_tools/artifact_tool_utils.mjs').href)
-await finalizePresentation({workspaceDir:folder,candidatePath:stage+'draft.fixed.pptx',finalPath:stage+'final/E11_Intro_IC2IT_2027.pptx',pythonExecutable:d+'/python/python.exe',integrityValidatorPath:sk+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:sk+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:[...[16,17,18,19,20].flatMap(x=>['--require-native-table-slide',String(x)]),'--expected-slide-size-emu','12192000,6858000'],fontPolicy:{basis:'design',families:['Calibri']},requiredNativeTableOwnerSlides:[16,17,18,19,20],requiredNativeChartOwnerSlides:[15],verifyArtifactToolImport:true,receiptPath:stage+'validation.json'})
+await finalizePresentation({workspaceDir:folder,candidatePath:stage+'draft.fixed.pptx',finalPath:stage+'final/E11_Intro_IC2IT_2027.pptx',pythonExecutable:d+'/python/python.exe',integrityValidatorPath:sk+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:sk+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:[...[15,16,17,18,19,20,21,23,27,28,30,31,32,33].flatMap(x=>['--require-native-table-slide',String(x)]),'--expected-slide-size-emu','12192000,6858000'],fontPolicy:{basis:'design',families:['Calibri']},requiredNativeTableOwnerSlides:[15,16,17,18,19,20,21,23,27,28,30,31,32,33],requiredNativeChartOwnerSlides:[15,22],verifyArtifactToolImport:true,receiptPath:stage+'validation.json'})
+
