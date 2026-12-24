@@ -1,0 +1,28 @@
+{
+"27":["SÂU RĂNG","Hai mô hình cùng học từ D1, mỗi bản có trọng số riêng","COCO là bộ ảnh vật thể thông dụng. Nhóm dùng trọng số đã học trên COCO rồi tinh chỉnh từng mô hình bằng ảnh răng.",
+[["Mốc cơ sở","YOLOv8n\nCOCO","D1 · 1.522 ảnh\n4.651 khung","AP50 trên D1\n93,54%"],["Bản Android","YOLO26n\nCOCO","D1 · 1.522 ảnh\n4.651 khung","AP50 trên D1\n94,12%"]],
+"YOLO26n bắt đầu từ yolo26n.pt và học trực tiếp trên D1.","Hai mô hình học độc lập. Nhóm dùng cùng 327 ảnh validation để so sánh.",
+"COCO cung cấp kiến thức thị giác ban đầu qua hai tệp trọng số khác nhau. Nhóm em không huấn luyện lại trên COCO. Với mỗi kiến trúc, em nạp đúng tệp có sẵn rồi cập nhật trọng số bằng khung sâu răng của D1. Không có bước chuyển trọng số từ YOLOv8n sang YOLO26n. Điểm AP50 tăng nhẹ, nhưng lát nữa em sẽ cho thấy sự khác biệt khi giữ cố định ngưỡng cảnh báo.",
+"03_yolov8n_baseline.ipynb · 04_yolo26n_comparison.ipynb · 10.2"],
+"32":["CAO RĂNG","Học tiếp từ mô hình nha khoa hay trở lại COCO?","Nhóm thử hai cách khởi tạo YOLO26s. Ở lần tinh chỉnh cuối, cả hai cùng dùng 287 ảnh và 89 lượt lặp.",
+[["Học tiếp","COCO\nYOLO26s","14.43 · Trộn ảnh\ncận và toàn khung","14.46 · Cân bằng\nlượt học","14.48 · Thêm ảnh\n79,83% AP50"],["Bản Android","COCO\nYOLO26s","14.47 · Tinh chỉnh trực tiếp trên bộ ảnh cuối","81,11% AP50\ntrên ảnh cận"]],
+"Nhánh trên truyền trọng số qua ba lần học. Nhánh dưới chỉ tinh chỉnh một lần.","Cả hai điểm AP50 đều tính trên 127 ảnh cận. Mỗi mũi tên trong nhánh học tiếp biểu thị một lần nạp trọng số.",
+"Trong nhánh trên, 14.43 bắt đầu từ yolo26s.pt và học trên dữ liệu hỗn hợp. 14.46 nạp trọng số tốt nhất của 14.43 rồi cân bằng lượt học. 14.48 lại nạp từ 14.46 và thêm 34 ảnh. Để kiểm tra việc học nhiều giai đoạn có cần thiết hay không, em cho 14.47 khởi động lại từ COCO và dùng cùng bộ dữ liệu cuối. Nhánh trực tiếp đạt AP50 ảnh cận cao hơn. Số notebook là mã thí nghiệm, không phải thứ tự nạp trọng số.",
+"Notebooks 14.43, 14.46, 14.47, 14.48 · transfer_receipt.json"],
+"36":["VÙNG NƯỚU","Mô hình nướu nào học từ đầu, mô hình nào học chuyển giao?","Hai hàng đầu phân loại vùng đã cắt. Hai hàng sau dùng YOLOv8n để tìm vị trí trên toàn ảnh.",
+[["6.1 và 6.2","Trọng số ngẫu nhiên","CNN hoặc ResNet18\nHọc trên vùng D2","Phân loại 3 mức"],["6.3 và R2","ResNet18 · ImageNet","Tinh chỉnh trên\nvùng nướu D2","Phân loại 3 mức"],["15.2n","YOLOv8n · COCO","Học từ khung D2","Tạo nhãn tạm MIO"],["15.12 · App","YOLOv8n · COCO","D2 + nhãn tạm MIO\n+ ảnh khỏe","Khoanh vùng nướu"]],
+"Mô hình 15.2n chuyển nhãn tạm cho 15.12. Cả hai tự nạp trọng số COCO.","ImageNet cung cấp trọng số phân loại. COCO cung cấp trọng số phát hiện vật thể.",
+"Em xin tách hai bài toán. 6.1 và 6.2 khởi tạo ngẫu nhiên, còn 6.3 và R2 dùng ResNet18 đã học phân loại ảnh ImageNet. Cả bốn cùng dự đoán mức biểu hiện trên vùng đã cắt. Khi chuyển sang phát hiện, nhóm dùng YOLOv8n từ COCO. Mô hình học D2 tạo khung tạm trên ảnh MIO. Mô hình cuối nạp lại yolov8n.pt và học trên dữ liệu kết hợp. Nó nhận nhãn do mô hình trước tạo ra, không sao chép trọng số của mô hình đó.",
+"6.1–6.3 · 09.2 · 15_2n_binary_gingival_yolov8n.ipynb · 15_12_gum_weak_balanced.ipynb"],
+"39":["RĂNG CHEN CHÚC","Nhóm thay đổi cách học ảnh, giữ cùng trọng số ban đầu","Hai bản YOLO26s cùng bắt đầu từ yolo26s.pt của COCO và học 35 epoch trên GigiKita cùng FIPDZ.",
+[["Đối chứng","YOLO26s · COCO","5.783 ảnh train\nCố định 640 px","Đánh giá 640 px\n68,31% AP50"],["Đa tỉ lệ","YOLO26s · COCO","5.783 ảnh train\nĐổi cỡ theo lô","Đánh giá 640 px\n69,80% AP50"],["Bản Android","Trọng số đa tỉ lệ","Chỉ đổi cỡ đầu vào\n640 → 576 px","Đánh giá 576 px\n70,53% AP50"]],
+"Ở 576 px, nhóm dùng lại trọng số đa tỉ lệ và không huấn luyện thêm.","YOLO11s là mốc so sánh riêng. Nhóm không chuyển trọng số YOLO11s sang YOLO26s.",
+"Ở thử nghiệm đầu, em dùng YOLO11s có trọng số COCO. Khi chuyển kiến trúc, nhóm nạp yolo26s.pt riêng. Hai hàng trên là cặp đối chứng huấn luyện mới với cùng trọng số đầu và cùng 5.783 ảnh. Nhánh đa tỉ lệ thay đổi cỡ theo lô. Hàng cuối chỉ kiểm tra lại chính trọng số đó ở 576 pixel trên 1.357 ảnh GigiKita. Vì vậy đây là hai lần huấn luyện và ba kết quả đánh giá.",
+"16.21 · 16.42 · 16_54_crowding_multiscale.ipynb · 16_55_crowding_resolution_eval.ipynb"],
+"42":["KHE THƯA","Hai cách tính lỗi cùng xuất phát từ trọng số đã học hình răng","Nhóm huấn luyện mạng phân đoạn trên IOP-Compass rồi chuyển phần dùng chung sang YOLO26s khởi tạo từ COCO.",
+[["Học hình răng","YOLO26s-seg\nCOCO","IOP-Compass\nMặt nạ răng 11 và 21","468 tensor\nBackbone + Neck"],["M0 · Cơ sở","YOLO26s · COCO","Dental v1 · CIoU","52,64% AP50"],["M1 · Chuyển giao","COCO + 468 tensor","Dental v1 · CIoU","57,09% AP50"],["M2 · Android","COCO + 468 tensor","Dental v1 · CIoU + NWD","60,68% AP50"]],
+"M1 và M2 cùng nạp 468 tensor trước khi học khe thưa. M2 không học tiếp từ M1.","Mạng phân đoạn chỉ dùng khi huấn luyện. Trên điện thoại, một mô hình phát hiện trả về khung khe thưa.",
+"Đây là trường hợp chuyển giao qua hai nhiệm vụ. Đầu tiên em nạp yolo26s-seg.pt từ COCO rồi dạy mạng phân đoạn răng cửa trên IOP-Compass. Tiếp theo em nạp yolo26s.pt và thay các tensor tương thích ở backbone cùng neck. Đầu phân đoạn không chuyển sang. M0 chỉ có COCO. Hai nhánh M1 và M2 nạp cùng phần đã học hình răng rồi học riêng trên Dental v1. Chúng khác cách tính lỗi định vị, không nối tiếp nhau. Các điểm đều đo trên 477 ảnh.",
+"16_62_spacing_iop_anatomy_transfer.ipynb · 16_64_spacing_ciou_nwd_ablation.ipynb"]
+}
+

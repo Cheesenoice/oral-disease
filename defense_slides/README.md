@@ -23,3 +23,4 @@ The intro20 package now exports 43 slides. Slides 34–43 use code/tai.vi.json a
 Current edition supersedes the ten-slide gum section with slides 34–37. Commit 9692ebbd retains the expanded material.
 Current talk has 43 slides. Slides 38–43 cover alignment. Edit code/tri.vi.json and code/huuTri.mjs. Run code/tri_chart.py with Matplotlib to update the two training plots from the archived CSV files in assets/tri. The program uses bundled images for normal builds.
 Current edition has 48 slides. The five feature probes appear on slides 27, 31, 39, 42 and 46. Edit features.vi.json and probe.mjs. Optional probe_features.py uses the repository root, five demo photographs and hash-checked PyTorch weights from the Android export manifest. Bundled assets/probes supports normal builds without PyTorch.
+Current deck has 53 slides. Source diagrams for initialization and fine-tuning live in weights.mjs and weights.vi.json, keyed by the original speaker-section indices.

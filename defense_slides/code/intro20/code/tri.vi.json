@@ -39,7 +39,7 @@
 "same":"Hai hàng cuối dùng cùng trọng số.",
 "transfer":"468/468 tensor",
 "before":[["Khởi tạo","Precision","Recall","AP50"],["COCO","55,76%","55,81%","52,64%"],["Từ mặt nạ răng","66,14%","53,02%","57,09%"]],
-"progress":[["YOLO26s","Epoch","AP50","AP50–95","Recall"],["M0 · COCO","26","52,64%","22,40%","55,81%"],["M1 · Mặt nạ răng","36","57,09%","22,42%","53,02%"],["M2 · M1 + NWD","59","60,68%","24,29%","59,53%"]],
+"progress":[["YOLO26s","Epoch","AP50","AP50–95","Recall"],["M0 · COCO","26","52,64%","22,40%","55,81%"],["M1 · Mặt nạ răng","36","57,09%","22,42%","53,02%"],["M2 · CIoU + NWD","59","60,68%","24,29%","59,53%"]],
 "paired":"Cùng một ảnh, hai cách tính lỗi",
 "caseText":"Từ trên xuống, chỉ bản kết hợp tìm đúng khe, chỉ CIoU tìm đúng, rồi cả hai cùng bỏ sót.",
 "crop":"Thử nghiệm tiếp theo trên cùng 477 ảnh"

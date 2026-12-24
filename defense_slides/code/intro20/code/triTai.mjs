@@ -1,3 +1,4 @@
+import {weights} from './weights.mjs'
 import {probe} from './probe.mjs'
 import fs from 'node:fs'
 import {draw} from './diagram.mjs'
@@ -7,6 +8,7 @@ export function triTai(p,lang,folder,img){
  const refs=['7, 42','9, 46','10, 42','10, 68']
  for(const [i,[section,title,lead,v,main,detail,note]] of r.pages.entries()){
   const n=34+i
+  weights(p,n,lang,r.author)
   probe(p,n,lang,folder,img,r.author)
   const s=p.slides.add()
   s.background.fill='#F5F9F7'

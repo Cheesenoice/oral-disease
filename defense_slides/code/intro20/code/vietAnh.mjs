@@ -1,3 +1,4 @@
+import {weights} from './weights.mjs'
 import {probe} from './probe.mjs'
 import fs from 'node:fs'
 import {draw} from './diagram.mjs'
@@ -7,6 +8,7 @@ export function vietAnh(p,lang,folder,img){
  const refs=['21, 57','4, 5','5, 25','23, 57','22, 57','24, 58','24','25, 26','26, 63','23, 26, 60']
  for(const [i,[section,title,lead,v,main,detail,note]] of r.pages.entries()){
   const n=24+i
+  weights(p,n,lang,r.author)
   probe(p,n,lang,folder,img,r.author)
   const s=p.slides.add()
   s.background.fill='#F5F9F7'
