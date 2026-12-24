@@ -1,48 +1,121 @@
 {
-"author":"Đinh Trí Tài",
-"pages":[
-["DỮ LIỆU NƯỚU","Một ảnh nướu đặt ra hai câu hỏi","Trên bộ Mendeley D2, nhóm thử phân loại từng vùng đã biết vị trí và phát hiện vùng cần chú ý trên toàn ảnh.",
-["Ảnh D2","Cắt theo nhãn gốc","ROI 224 × 224","Phân loại ba mức"],
-"Phân loại cần biết trước vị trí. Khi chụp bằng điện thoại, người dùng chỉ có ảnh gốc.","Nhóm kiểm tra riêng khả năng phân độ và khả năng định vị.",
-"Tiếp nối phần của Việt Anh, em xin trình bày bài toán nướu. Hình trái là ảnh gốc có khung do bộ dữ liệu cung cấp. Hình phải là phần mô bên trong khung, hay ROI. Nếu biết vị trí, ta có thể hỏi mức biểu hiện là gì. Nếu chỉ có ảnh điện thoại, ta còn phải tìm vùng cần chú ý. Hai câu hỏi này đòi hỏi hai cách đánh giá khác nhau."],
-["MẤT CÂN BẰNG LỚP","Chỉ 49 trong 1.920 vùng thuộc lớp không biểu hiện","Nhóm giữ nguyên cách chia ảnh của D2. Mỗi vùng nướu có một trong ba nhãn do nguồn dữ liệu cung cấp.",
-[["Nhãn vùng nướu","Train","Validation","Tỷ lệ trong validation"],["Không biểu hiện","210","49","2,55%"],["Biểu hiện nhẹ","3.829","932","48,54%"],["Biểu hiện rõ","4.930","939","48,91%"],["Tổng số vùng","8.969","1.920","100%"]],
-"Nếu sai cả 49 vùng hiếm, mô hình chỉ mất 2,55 điểm phần trăm accuracy.","Nhóm theo dõi thêm Macro-F1 để ba lớp có trọng số ngang nhau và Recall để biết bao nhiêu vùng hiếm được nhận ra.",
-"Từ 747 ảnh huấn luyện, nhóm thu được 8.969 vùng. Trên 160 ảnh validation có 1.920 vùng, trong đó chỉ 49 vùng không có biểu hiện. Đừng nhầm 49 vùng này với 49 người khỏe. Chúng có thể nằm cạnh vùng có biểu hiện trong cùng một ảnh. Nếu chỉ nhìn tỷ lệ đúng chung, ta rất dễ bỏ qua lớp nhỏ này."],
-["MÔ HÌNH CƠ SỞ","CNN đạt 71,61% accuracy nhưng bỏ sót cả 49 vùng hiếm","Ở notebook 6.1, nhóm tự xây CNN và huấn luyện từ đầu trên ảnh cắt 224 × 224 pixel.",
-["Ảnh RGB","4 khối tích chập\n32 → 64 → 128 → 256","Gộp trung bình\ntoàn cục","Dự đoán một\ntrong ba lớp"],
-"Macro-F1 chỉ đạt 48,32%. Nhóm chuyển sang ResNet18 để kiểm tra lớp hiếm.","Các biến đổi ảnh chỉ áp dụng khi huấn luyện. Chúng không tạo thêm vùng validation độc lập.",
-"Đây là mô hình nhóm tự xây, không dùng trọng số học sẵn. Bốn khối tích chập tăng dần số kênh, sau đó mô hình lấy trung bình theo không gian, dùng dropout 25% và dự đoán ba lớp. Em từng nghĩ kết quả hơn 70% là khả quan. Khi tách theo lớp, em thấy không một vùng nào trong 49 vùng không biểu hiện được nhận ra. Đó là lý do nhóm đổi tiêu chí so sánh."],
-["KIẾN TRÚC","ResNet18 nhận đúng 10 vùng hiếm ngay khi học từ đầu","Kết nối tắt cộng đầu vào với phần biến đổi mà khối tích chập học được. Nhóm so sánh trên cùng 1.920 vùng.",
-["Đầu vào x","Phần học thêm F(x)","Cộng x + F(x)","Kích hoạt ReLU"],
-"Đổi từ CNN sang ResNet18 tự học giúp Macro-F1 tăng 7,10 điểm phần trăm.","Khởi tạo từ ImageNet chỉ tăng thêm 0,34 điểm Macro-F1. Phần lớn mức tăng xuất hiện khi đổi kiến trúc.",
-"Với khối có cùng kích thước đầu vào và đầu ra, ResNet đưa x đi tắt để cộng với F của x. Nhóm dùng bản tự huấn luyện trước để xem kiến trúc mới làm được gì khi chưa sử dụng ImageNet. Accuracy giảm nhẹ nhưng Macro-F1 tăng từ 48,32 lên 55,42%. ResNet nhận đúng 10 vùng hiếm, khởi tạo từ ImageNet nhận thêm một vùng."],
-["THỬ NGHIỆM NGỮ CẢNH","Thêm ảnh rộng làm Macro-F1 giảm 1,77 điểm","Nhóm thử cho mô hình nhìn cả mô nướu và đường viền răng xung quanh bằng hai ảnh cắt từ cùng một vị trí.",
-["Ảnh cận\n512 đặc trưng","Ảnh rộng 1,5 lần\n512 đặc trưng","Cổng học cách\ntrộn đặc trưng","Phân loại ba mức"],
-"Ảnh cận đạt 55,76% Macro-F1. Ghép thêm ngữ cảnh chỉ đạt 53,99%.","Hai ảnh dùng chung ResNet18. Sau thử nghiệm M2, nhóm quay lại kiểm tra chất lượng ảnh cắt.",
-"Nhóm dự đoán phần răng bên cạnh có thể giúp nhận ra thay đổi ở đường viền nướu. Hai ảnh đều được đưa về 224 × 224 và đi qua cùng bộ mã hóa. Cổng học trọng số để phối hợp hai vectơ, chứ không cộng trực tiếp hai ảnh. Kết quả M2 thấp hơn mô hình chỉ dùng ảnh cận. Thí nghiệm này chưa chứng minh ngữ cảnh luôn bất lợi, nhưng không đủ lý do để giữ thêm một nhánh."],
-["ẢNH GỐC VÀ TRỌNG SỐ LỚP","Cắt từ ảnh gốc và cân bằng đóng góp của từng lớp","Nhóm giữ ResNet18, thay nguồn ảnh cắt rồi điều chỉnh mức phạt khi mô hình phân loại sai từng lớp.",
-["Ảnh gốc độ phân giải cao","Cắt theo khung","Đổi về 224 × 224","Huấn luyện ResNet18"],
-"R2 nhận đúng 20/49 vùng hiếm. CNN ban đầu không nhận đúng vùng nào.","R2 chỉ hơn R1 0,14 điểm Macro-F1. Trọng số lớp giúp nhận thêm hai vùng hiếm.",
-"Em dùng R0 làm đối chứng vì R0 và R1 có cùng quy trình huấn luyện. Cắt trực tiếp từ ảnh gốc giúp Macro-F1 tăng 0,65 điểm nhưng số vùng hiếm đúng giảm từ 21 xuống 18. Đến R2, nhóm dùng cross-entropy có trọng số để lỗi ở lớp hiếm đóng góp nhiều hơn. Số vùng hiếm đúng tăng lên 20. R2 dẫn đầu về Macro-F1 trong nhóm này, còn R0 có Recall lớp hiếm cao hơn."],
-["PHÂN TÍCH LỖI","Mô hình R2 vẫn nhầm 26 vùng không biểu hiện thành nhẹ","Nhóm chọn epoch 5 theo Macro-F1 rồi xem từng loại lỗi trên 1.920 vùng validation.",
-[["Nhãn gốc ↓","Không","Nhẹ","Rõ","Tổng"],["Không biểu hiện","20","26","3","49"],["Nhẹ","55","591","286","932"],["Rõ","2","221","716","939"]],
-"Từ CNN đến R2, Macro-F1 tăng 9,08 điểm nhưng mới đạt 57,40%.","Ở epoch 13, lỗi huấn luyện giảm còn 0,40 trong khi lỗi validation tăng lên 0,98. Nhóm không chọn epoch cuối.",
-"Đọc ma trận theo hàng, đó là nhãn gốc. Ba cột ở giữa là dự đoán. Trong 49 vùng không biểu hiện, mô hình gọi 26 vùng là nhẹ và ba vùng là rõ. Đồ thị cho thấy mô hình ngày càng khớp dữ liệu học nhưng không cải thiện tương ứng trên validation. Nhóm chọn epoch 5, đạt accuracy 69,11%. Mức nhầm lẫn này khiến nhóm quyết định chưa đưa phân độ vào ứng dụng."],
-["LỰA CHỌN PHƯƠNG PHÁP","DINOv3 có giúp phân biệt ba mức biểu hiện?","Nhóm giữ cố định bộ mã hóa và huấn luyện cùng loại bộ phân loại tuyến tính trên đặc trưng của hai mô hình.",
-[["Bộ mã hóa cố định","Macro-F1"],["ResNet18","50,08%"],["DINOv3 · CLS","47,83%"],["DINOv3 · CLS và trung bình các mảnh","52,21%"]],
-"Nhóm chọn đánh dấu vị trí để nha sĩ xem lại, chưa hiển thị mức độ.","Mốc 57,40% của R2 dùng ResNet18 đã tinh chỉnh. Bảng trên chỉ so sánh các bộ mã hóa cố định.",
-"Với DINOv3, ảnh được chia thành 196 mảnh. Token CLS tóm tắt toàn ảnh, còn trung bình đặc trưng từng mảnh bổ sung thông tin cục bộ. Khi ghép cả hai, Macro-F1 đạt 52,21%. Em phân biệt rõ phép thử đóng băng với tinh chỉnh toàn mô hình. Qua các thử nghiệm, nhóm chưa có bằng chứng đủ mạnh để báo mức độ. Phần tiếp theo trả lời câu hỏi khác là vị trí vùng nướu."],
-["PHÁT HIỆN VÙNG NƯỚU","YOLOv8n định vị tốt trên D2 nhưng báo nhiều trên ảnh khỏe","Nhóm gộp hai mức nhẹ và rõ thành một nhãn cần chú ý. Vùng không biểu hiện không tạo khung đích.",
-["Ảnh toàn hàm","YOLOv8n","Khung vùng nướu","Nha sĩ xem lại"],
-"Cả 160 ảnh D2 đều có vùng đích. Nhóm cần thêm ảnh khỏe để kiểm tra cảnh báo.","Ở ngưỡng 0,25, mô hình ban đầu đánh dấu cả 47/47 ảnh MIO mà nguồn dữ liệu xếp vào nhóm khỏe.",
-"Từ 1.920 vùng, nhóm bỏ 49 vùng không biểu hiện, còn 1.871 khung. Bộ đánh giá chỉ tính 1.870 khung sau khi loại một nhãn lặp. YOLOv8n cơ sở đạt 95,45% AP50 trên D2. Đây là điểm định vị, không thể so trực tiếp với Macro-F1 phân độ. Khi chuyển sang MIO, cả 47 ảnh khỏe đều bị cảnh báo. Kết quả đó cho thấy vấn đề mà D2 không kiểm tra được."],
-["HỌC TỪ NHÃN CẤP ẢNH","Sau cân bằng, số ảnh khỏe có cảnh báo giảm từ 47 còn 31","MIO chỉ có nhãn cấp ảnh. Mô hình ban đầu tạo 1.231 khung tạm trên 247 ảnh train có biểu hiện.",
-["Khung D2 và\nkhung tạm MIO","176 ảnh khỏe\n704 lượt học","Huấn luyện lại\nYOLOv8n","Kiểm tra riêng\nD2 và MIO"],
-"Trên D2, mô hình mới đạt 96,00% AP50. Ứng dụng chỉ đánh dấu vùng cần xem.","Ở ngưỡng 0,25 trên MIO, mô hình giảm 16 cảnh báo trên ảnh khỏe nhưng bỏ sót 6 ảnh có biểu hiện.",
-"Nhóm chỉ tạo khung tạm trên ảnh huấn luyện có biểu hiện. Đây là nhãn dự đoán, không phải khung chuyên gia. Với nhóm khỏe, em tăng tần suất lên bốn lượt mỗi ảnh để mô hình học cả trường hợp không cần khoanh vùng. Trên 112 ảnh validation MIO, số ảnh khỏe có cảnh báo giảm từ 47 còn 31, đồng thời 6 ảnh có biểu hiện không còn cảnh báo. Đây là giới hạn thực tế nên kết quả chỉ hỗ trợ nha sĩ xem lại. Em xin chuyển sang phần của Huỳnh Hữu Trí về răng chen chúc và khe thưa."]
-],
-"baseline":[["Mô hình","Accuracy","Macro-F1","Vùng hiếm đúng","Recall lớp hiếm"],["6.1 · CNN tự xây","71,61%","48,32%","0/49","0,00%"],["6.2 · ResNet18 từ đầu","69,79%","55,42%","10/49","20,41%"],["6.3 · ResNet18 ImageNet","69,58%","55,76%","11/49","22,45%"]],
-"crop":[["Thí nghiệm","Accuracy","Macro-F1","Recall lớp hiếm","Vùng hiếm đúng"],["R0 · Ảnh đã xử lý","68,07%","56,61%","42,86%","21/49"],["R1 · Cắt từ ảnh gốc","68,70%","57,26%","36,73%","18/49"],["R2 · Ảnh gốc + trọng số lớp","69,11%","57,40%","40,82%","20/49"]],
-"alerts":[["Chỉ số","YOLOv8n ban đầu","YOLOv8n cân bằng"],["D2 · AP50","95,45%","96,00%"],["D2 · AP50–95","55,78%","56,22%"],["MIO · Ảnh khỏe có cảnh báo","47/47","31/47"],["MIO · Ảnh có biểu hiện và có cảnh báo","65/65","59/65"]],
-"cnn":["Accuracy","Macro-F1","Recall lớp hiếm"],"cm":"Cột dự đoán của R2","loss":"Lỗi huấn luyện và validation trong 13 epoch","pred":"YOLOv8n cân bằng trên một ảnh validation D2","base":"YOLOv8n cơ sở trên D2","healthy":"Ảnh khỏe MIO có cảnh báo"}
+  "author": "Đinh Trí Tài",
+  "pred": "YOLOv8n cân bằng trên một ảnh validation D2",
+  "base": "YOLOv8n cơ sở trên D2",
+  "healthy": "Ảnh khỏe MIO có cảnh báo",
+  "alerts": [
+    [
+      "Chỉ số",
+      "YOLOv8n ban đầu",
+      "YOLOv8n cân bằng"
+    ],
+    [
+      "D2 · AP50",
+      "95,45%",
+      "96,00%"
+    ],
+    [
+      "D2 · AP50–95",
+      "55,78%",
+      "56,22%"
+    ],
+    [
+      "MIO · Ảnh khỏe có cảnh báo",
+      "47/47",
+      "31/47"
+    ],
+    [
+      "MIO · Ảnh có biểu hiện và có cảnh báo",
+      "65/65",
+      "59/65"
+    ]
+  ],
+  "pages": [
+    [
+      "PHÂN LOẠI NƯỚU",
+      "CNN đạt 71,61% accuracy nhưng bỏ sót cả 49 vùng hiếm",
+      "Nhóm cắt 8.969 vùng nướu từ 747 ảnh Mendeley D2 để huấn luyện CNN từ đầu, rồi đánh giá trên 1.920 vùng từ 160 ảnh.",
+      [
+        "Ảnh D2",
+        "Cắt theo nhãn gốc",
+        "CNN tự xây",
+        "Ba mức biểu hiện"
+      ],
+      "Chỉ 49/1.920 vùng không có biểu hiện. CNN không nhận đúng vùng nào trong số đó.",
+      "Nhóm chuyển sang theo dõi Macro-F1 để mỗi lớp có trọng số ngang nhau, dù số mẫu chênh lệch.",
+      "Ban đầu, em dùng bộ D2, cắt từng vùng nướu theo khung có sẵn và tự huấn luyện CNN. Em chưa dùng trọng số học sẵn hay cân bằng lớp. Mục tiêu là phân biệt ba mức không biểu hiện, nhẹ và rõ. Accuracy đạt 71,61%, nhưng khi kiểm tra riêng 49 vùng không biểu hiện, mô hình sai cả 49. Vì vậy, từ đây em theo dõi điểm trung bình của ba lớp và đếm số vùng hiếm nhận đúng."
+    ],
+    [
+      "CẢI TIẾN MÔ HÌNH",
+      "ResNet18 giúp nhận ra lớp hiếm, nhưng vẫn nhầm 29/49 vùng",
+      "Nhóm thay CNN bằng ResNet18 rồi thử cắt trực tiếp từ ảnh gốc và tăng trọng số cho lớp ít mẫu.",
+      [
+        "CNN tự xây",
+        "ResNet18 từ đầu",
+        "Ảnh cắt gốc + trọng số lớp"
+      ],
+      "Macro-F1 tăng 9,08 điểm phần trăm. Mô hình tốt nhất theo chỉ số này vẫn chỉ đạt 57,40%.",
+      "Trong 29 vùng bị nhầm, mô hình xếp 26 vùng vào mức nhẹ và 3 vùng vào mức rõ. Nhóm quyết định chưa đưa phân độ vào ứng dụng.",
+      "Đầu tiên em đổi sang ResNet18. Kết nối tắt giúp truyền thông tin qua nhiều tầng. Ngay khi học từ đầu, mô hình đã nhận đúng 10 vùng hiếm. Ở bản R2, em dùng ResNet18 khởi tạo từ ImageNet, cắt trực tiếp từ ảnh gốc và tăng mức phạt khi phân loại sai lớp hiếm. Kết quả là 20 trên 49 vùng. Đây là mức tăng của cả quy trình. Tuy vậy, mô hình vẫn nhầm hơn một nửa số vùng không biểu hiện, nên nhóm chuyển sang câu hỏi thực tế hơn là cần chỉ cho nha sĩ xem vùng nào."
+    ],
+    [
+      "PHÁT HIỆN VÙNG NƯỚU",
+      "YOLOv8n đạt 95,45% AP50 nhưng báo cả 47 ảnh khỏe",
+      "Nhóm gộp hai mức nhẹ và rõ thành một nhãn, rồi huấn luyện YOLOv8n tìm vùng cần chú ý trên toàn ảnh D2.",
+      [
+        "Ảnh toàn hàm",
+        "YOLOv8n",
+        "Khoanh vùng nướu",
+        "Nha sĩ xem lại"
+      ],
+      "Cả 160 ảnh validation D2 đều có vùng đích. Bộ này chưa cho biết máy có báo nhầm trên ảnh khỏe hay không.",
+      "Khi kiểm tra thêm trên MIO ở ngưỡng 0,25, mô hình ban đầu tạo ít nhất một cảnh báo trên mỗi ảnh khỏe.",
+      "Ở đây em đổi nhiệm vụ. Trước đó, em đưa vào một vùng đã cắt để hỏi mức độ. Bây giờ em đưa cả ảnh và yêu cầu YOLO tìm vị trí. Vì vậy, không thể lấy 95,45% AP50 trừ cho 57,40% Macro-F1. D2 có vùng cần chú ý trong cả 160 ảnh đánh giá. Khi thử trên 47 ảnh được nguồn MIO gán nhãn khỏe, mô hình lại báo cả 47. Kết quả này khiến nhóm bổ sung ảnh khỏe ngay trong quá trình học. Hình bên trái minh họa đầu ra của bản cân bằng sau cải tiến."
+    ],
+    [
+      "BỔ SUNG ẢNH KHỎE",
+      "Số ảnh khỏe có cảnh báo giảm từ 47 xuống 31",
+      "MIO chỉ có nhãn cho cả ảnh. Nhóm dùng YOLOv8n ban đầu tạo 1.231 khung tạm trên 247 ảnh huấn luyện có biểu hiện.",
+      [
+        "Khung D2 và\nkhung tạm MIO",
+        "176 ảnh khỏe\nmỗi ảnh lặp 4 lượt",
+        "Huấn luyện lại\nYOLOv8n",
+        "Đánh giá riêng\nD2 và MIO"
+      ],
+      "Ở cùng ngưỡng 0,25, mô hình giảm 16 ảnh khỏe bị cảnh báo nhưng bỏ sót 6 ảnh có biểu hiện.",
+      "Ứng dụng chỉ khoanh vùng để nha sĩ xem lại. Nhóm chưa dùng mô hình để kết luận mức độ viêm.",
+      "Em giữ khung gốc D2, thêm khung do mô hình dự đoán trên ảnh MIO có biểu hiện và cho mỗi ảnh khỏe xuất hiện bốn lượt. Nhóm vẫn đánh giá trên 112 ảnh MIO riêng. Số ảnh khỏe có cảnh báo giảm từ 47 xuống 31. Đổi lại, mô hình chỉ báo 59 trong 65 ảnh có biểu hiện. Vì vậy nhóm dùng khung để hỗ trợ xem ảnh và để nha sĩ đánh giá. Em xin chuyển sang phần răng chen chúc và khe thưa của bạn Huỳnh Hữu Trí."
+    ]
+  ],
+  "compare": [
+    [
+      "Mô hình",
+      "Accuracy",
+      "Macro-F1",
+      "Vùng hiếm đúng",
+      "Recall lớp hiếm"
+    ],
+    [
+      "6.1 · CNN tự xây",
+      "71,61%",
+      "48,32%",
+      "0/49",
+      "0,00%"
+    ],
+    [
+      "6.2 · ResNet18 từ đầu",
+      "69,79%",
+      "55,42%",
+      "10/49",
+      "20,41%"
+    ],
+    [
+      "R2 · ResNet18 tinh chỉnh",
+      "69,11%",
+      "57,40%",
+      "20/49",
+      "40,82%"
+    ]
+  ],
+  "rare": "Vùng hiếm nhận đúng"
+}

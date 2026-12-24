@@ -3,7 +3,7 @@ import {draw} from './diagram.mjs'
 export function triTai(p,lang,folder,img){
  const r=JSON.parse(fs.readFileSync(new URL('./tai.'+lang+'.json',import.meta.url),'utf8'))
  const ink='#102F36',teal='#006D60',body='#27444A'
- const refs=['42, 43','7, 42','7','9','8, 43','9, 46','46, 66','47','10, 42','10, 68']
+ const refs=['7, 42','9, 46','10, 42','10, 68']
  for(const [i,[section,title,lead,v,main,detail,note]] of r.pages.entries()){
   const s=p.slides.add(),n=34+i
   s.background.fill='#F5F9F7'
@@ -26,7 +26,7 @@ export function triTai(p,lang,folder,img){
      const c=t.getCell(k,j)
      c.fill=!k?ink:k===hi?'#BDEADB':k%2?'#DEEEEB':'#EAF3EF'
      c.margins={top:0,bottom:0,left:12,right:12};c.anchor='center'
-     c.text.style={typeface:'Calibri',fontSize:n===40||n===41?22:24,bold:!k||!j||k===hi,color:k?ink:'#FFFFFF',alignment:j?'right':'left',verticalAlignment:'middle'}
+     c.text.style={typeface:'Calibri',fontSize:24,bold:!k||!j||k===hi,color:k?ink:'#FFFFFF',alignment:j?'right':'left',verticalAlignment:'middle'}
     })
    })
   }
@@ -45,59 +45,28 @@ export function triTai(p,lang,folder,img){
    text('Metric '+label,label,x,y+84,w,48,24,true,ink)
   }
   if(n===34){
-   photo('technical_01_bbox_crop',56,190,1168,288,1891/833)
-   flow(490,72)
+   flow(196,70)
+   photo('technical_01_bbox_crop',56,284,660,283,1891/833)
+   stat('Macro-F1','48,32%',776,277,436)
+   stat(r.rare,'0 / 49',776,420,436,'#953921')
   }
   if(n===35){
-   table(v,208,61,[392,198,235,343],1)
+   flow(201,77)
+   table(r.compare,306,60,[362,170,170,234,232],3)
   }
   if(n===36){
-   flow(189,78)
-   photo('technical_04_augmentation',56,282,425,282,1751/1174)
-   stat(r.cnn[0],'71,61%',530,290,325)
-   stat(r.cnn[1],'48,32%',895,290,300)
-   text('Rare','0 / 49',530,443,198,100,54,true,'#953921')
-   text('Rare recall',r.cnn[2]+'    0,00%',736,451,475,87,32,true,'#953921')
-  }
-  if(n===37){
-   const a=box(v[0],56,199,198,78,'start')
-   const b=box(v[1],330,199,256,78,'accent')
-   const c=box(v[2],674,199,266,78,'end')
-   const d=box(v[3],1011,199,213,78,'start')
-   line(a,b,c,d);arrow(a,c,'bottom','bottom','elbow')
-   table(r.baseline,341,54,[370,174,172,222,230],2)
-  }
-  if(n===38){
-   photo('technical_02_context',56,194,1168,261,2334/770)
-   flow(476,90,true)
-  }
-  if(n===39){
-   flow(201,79)
-   table(r.crop,316,59,[360,174,175,229,230],3)
-  }
-  if(n===40){
-   text('Loss',r.loss,56,197,545,48,23,true,teal)
-   photo('loss',56,253,530,290,7/3.8)
-   text('Confusion',r.cm,620,197,604,48,23,true,teal)
-   table(v,262,65,[201,116,91,85,111],1,620)
-  }
-  if(n===41){
-   photo('technical_06_patches',56,240,497,280,1516/748)
-   table(v,235,73,[441,191],3,592)
-  }
-  if(n===42){
    flow(191,74)
    photo('detection',56,284,443,250,1280/854)
    text('Example',r.pred,56,536,484,39,20,true,body)
    stat(r.base,'95,45% AP50',547,278,672)
    stat(r.healthy,'47 / 47',547,422,670,'#953921')
   }
-  if(n===43){
+  if(n===37){
    flow(191,85,true)
    table(r.alerts,300,52,[555,301,312],3)
   }
-  text('Result',main,56,579,1172,55,main.length>83?24:27,true,teal)
+  text('Result',main,56,579,1172,55,main.length>97?21.33:main.length>83?23.33:27,true,teal)
   text('Limits',detail,56,636,1168,66,22,false,body)
-  s.speakerNotes.text=[r.author,'',note,'','DentalSelfie RAG 88 · '+refs[i],n<42?'Notebooks 05–11 · docs/reports/training/ROI_09_COMBINED_FINDINGS_2026-10-22.md':'docs/reports/gingivitis_binary/BASELINE_RESULTS.md · data/runs/gum_weak_balanced_v1/summary.json','tai_example.py · tai_chart.py'].join('\n')
+  s.speakerNotes.text=[r.author,'',note,'','DentalSelfie RAG 88 · '+refs[i],n<36?'Notebooks 05–11 · docs/reports/training/ROI_09_COMBINED_FINDINGS_2026-10-22.md':'docs/reports/gingivitis_binary/BASELINE_RESULTS.md · data/runs/gum_weak_balanced_v1/summary.json','tai_example.py · tai_chart.py'].join('\n')
  }
 }
