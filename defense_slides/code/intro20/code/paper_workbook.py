@@ -1,10 +1,14 @@
-import sys, io, zipfile, openpyxl
+import re, sys, io, zipfile, openpyxl
 from openpyxl.styles import Font
 from pathlib import Path
 p=Path(sys.argv[1])
 with zipfile.ZipFile(p) as z,zipfile.ZipFile(p.with_suffix('.fixed.pptx'),'w',zipfile.ZIP_DEFLATED) as target:
     for key in z.namelist():
         raw=z.read(key)
+        slide=re.fullmatch(r'ppt/slides/slide(\d+)\.xml',key)
+        if slide:
+            raw=re.sub(rb'(<p:cNvPr [^>]*name="Page"[^>]*>(?:(?!</p:sp>).)*?<a:t>)\d+(</a:t>)',
+                       lambda m:m[1]+slide[1].zfill(2).encode()+m[2],raw,flags=re.S)
         if key.endswith('.xlsx'):
             w=openpyxl.load_workbook(io.BytesIO(raw))
             t=w.active

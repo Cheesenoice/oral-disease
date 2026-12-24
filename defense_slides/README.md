@@ -25,3 +25,4 @@ Current talk has 43 slides. Slides 38–43 cover alignment. Edit code/tri.vi.jso
 Current edition has 48 slides. The five feature probes appear on slides 27, 31, 39, 42 and 46. Edit features.vi.json and probe.mjs. Optional probe_features.py uses the repository root, five demo photographs and hash-checked PyTorch weights from the Android export manifest. Bundled assets/probes supports normal builds without PyTorch.
 Current deck has 53 slides. Source diagrams for initialization and fine-tuning live in weights.mjs and weights.vi.json, keyed by the original speaker-section indices.
 The 58-slide edition adds Android deployment on slides 54–58. Edit mobile.vi.json and mobile.mjs. Archived Android screenshots and preprocessing figures are in assets/mobile.
+The 70-slide edition inserts 12 title-only dividers. Edit sections.vi.json using the original 58-slide indices. Page numbers and validation indices update during export.

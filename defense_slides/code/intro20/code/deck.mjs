@@ -85,9 +85,11 @@ huuTri(p,lang,folder,img)
 const {mobile}=await import('./mobile.mjs')
 mobile(p,lang,folder,img)
 if(p.slides.items.length!==58)throw Error('Unexpected slide count')
+const {addSections}=await import('./sections.mjs')
+const page=addSections(p,lang)
 const candidatePath=stage+'draft.pptx';await(await PresentationFile.exportPptx(p)).save(candidatePath);
 (await import('node:child_process')).execFileSync(d+'/python/python.exe',[folder+'code/paper_workbook.py',candidatePath]);
 const {finalizePresentation}=await import(pathToFileURL(sk+'/container_tools/artifact_tool_utils.mjs').href)
-await finalizePresentation({workspaceDir:folder,candidatePath:stage+'draft.fixed.pptx',finalPath:stage+'final/E11_Intro_IC2IT_2027.pptx',pythonExecutable:d+'/python/python.exe',integrityValidatorPath:sk+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:sk+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:[...[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57].flatMap(x=>['--require-native-table-slide',String(x)]),'--expected-slide-size-emu','12192000,6858000'],fontPolicy:{basis:'design',families:['Calibri']},requiredNativeTableOwnerSlides:[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57],requiredNativeChartOwnerSlides:[15,22],verifyArtifactToolImport:true,receiptPath:stage+'validation.json'})
+await finalizePresentation({workspaceDir:folder,candidatePath:stage+'draft.fixed.pptx',finalPath:stage+'final/E11_Intro_IC2IT_2027.pptx',pythonExecutable:d+'/python/python.exe',integrityValidatorPath:sk+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:sk+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:[...[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57].map(page).flatMap(x=>['--require-native-table-slide',String(x)]),'--expected-slide-size-emu','12192000,6858000'],fontPolicy:{basis:'design',families:['Calibri']},requiredNativeTableOwnerSlides:[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57].map(page),requiredNativeChartOwnerSlides:[15,22].map(page),verifyArtifactToolImport:true,receiptPath:stage+'validation.json'})
 
 
