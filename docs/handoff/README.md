@@ -1,5 +1,7 @@
 # DentalSelfie E11 · Engineering handoff
 
+**[Public downloads and 22 dataset links](PUBLIC_DATASETS.md)** · [E11 handoff ZIP](https://api.kaggle.com/v1/datasets/download/hngphc73/dentalselfie-e11-research-handoff?datasetVersionNumber=1)
+
 Start with the outcome you need. A new maintainer can build the app without downloading a training image or opening Kaggle.
 
 | Goal | Starting point | Required downloads |
@@ -41,9 +43,9 @@ git lfs pull --include="$archives"
 py -3.11 src/scripts/verify_handoff.py --weights --archive
 ```
 
-A [private E11 recovery dataset](https://www.kaggle.com/datasets/hngphc73/dentalselfie-e11-research-handoff) contains five subject folders, output-free notebooks, input descriptions, the five selected PyTorch weights, four upstream or reference weights, an index and SHA256.json. The owner can share access separately. GitHub is the route for readers without access. No training images or personal photos are in this bundle. The numbered folders organize copies without changing the original training jobs. Local-only preparation notebooks stay outside this Kaggle bundle.
+The [public E11 recovery dataset](https://www.kaggle.com/datasets/hngphc73/dentalselfie-e11-research-handoff) contains five subject folders, output-free notebooks, input descriptions, the five selected PyTorch weights, four upstream or reference weights, an index and SHA256.json. Anyone can download the public copy. The team maintains a separate private backup under trihuynhviprovcl. Readers only need the public copy. No training images or personal photos are in this bundle. The numbered folders organize copies without changing the original training jobs. Local-only preparation notebooks stay outside this Kaggle bundle.
 
-To retrieve a single file with Kaggle CLI 2.2.3, sign in with your own account and run these commands. The whole-dataset CLI download returned HTTP 404 at handoff. Individual downloads succeeded for all 49 files, including the digest ledger.
+To retrieve a single file with Kaggle CLI 2.2.3, sign in with your own account and run these commands. For a whole-dataset download without a login use the versioned ZIP above.
 
 ```powershell
 $bundle = 'hngphc73/dentalselfie-e11-research-handoff'

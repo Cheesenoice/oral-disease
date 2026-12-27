@@ -1,8 +1,8 @@
 # Kaggle directory by dataset and task
 
-[Start with the five selected checkpoints](MODELS.md) · [Original data](DATASETS.md) · [Machine-readable directory](kaggle.json)
+[All 22 public datasets](PUBLIC_DATASETS.md) · [Start with the five selected checkpoints](MODELS.md) · [Original data](DATASETS.md) · [Machine-readable directory](kaggle.json)
 
-At handoff, the CLI listed 21 project datasets and 97 notebooks across both owners. The table also retains 37 staged references absent from that listing. **Listed** means visible to the authenticated reader. **Staged** means only a local launch record was found. Neither guarantees public access, training success, or availability of a historical output. Versions refer to the saved input configuration. Check the selected run before reuse.
+The original CLI inventory covered 21 research datasets and 97 listed notebooks across both owners. The public E11 handoff is the 22nd dataset. Dataset access was verified separately from kernel visibility. The table also retains 37 staged references absent from that listing. **Listed** means visible to the authenticated reader. **Staged** means only a local launch record was found. Neither guarantees public access, training success, or availability of a historical output. Versions refer to the saved input configuration. Check the selected run before reuse.
 
 The links open Kaggle resources. A notebook link opens its current page. Use the version selector for the run number. A dash means the local record does not identify a link. The Git path is the maintained source and may include later repairs.
 

@@ -6,7 +6,8 @@ The five Android specialists, training evidence, held-out evaluation, clinic pro
 
 - Recovered the exact 16.62 segmentation teacher from Kaggle. A fresh GitHub checkout restored the app source weights and built the ARM64 debug APK and web UI. The Python suite passed 50 checks. The web suite passed 11.
 - Restored 2,175 D1 and 1,067 D2 images from extracted original inputs using the committed split assignments. Image, label and manifest checks passed. Versioned manifests alone no longer cause missing image directories to be treated as ready.
-- The Kaggle directory distinguishes 97 listed kernels from 37 local staging records. The [private recovery dataset](https://www.kaggle.com/datasets/hngphc73/dentalselfie-e11-research-handoff) contains no training images. Its 48 contents were downloaded individually and verified against the digest file. The original jobs were preserved.
+- The Kaggle directory distinguishes 97 listed kernels from 37 local staging records. The [public recovery dataset](https://www.kaggle.com/datasets/hngphc73/dentalselfie-e11-research-handoff) contains no training images. Its 48 contents were downloaded individually and verified against the digest file. The original jobs were preserved.
+- [All 22 public Kaggle datasets](handoff/PUBLIC_DATASETS.md) passed anonymous metadata and file-list checks. The public ZIP matched all 49 local files. The owner-only backup on trihuynhviprovcl passed a separate file inventory and digest-ledger check.
 - Next action on a new machine is to follow the [restore checklist](handoff/README.md) and run `python src/scripts/verify_handoff.py --weights`. Retain the original archive backup and private working material separately.
 
 ---

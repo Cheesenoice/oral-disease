@@ -60,13 +60,13 @@ def main():
                     put(directory + "/" + path.stem + ".inputs.json", json.dumps(refs, indent=2).encode())
         for path, digest in load(DOC / "transfer.json").items():
             put("transfer/" + path, (ROOT / path).read_bytes(), digest)
-        for name in ["MODELS.md", "DATASETS.md", "KAGGLE.md", "kaggle.json", "originals.json", "transfer.json", "inputs.json"]:
+        for name in ["PUBLIC_DATASETS.md", "MODELS.md", "DATASETS.md", "KAGGLE.md", "kaggle.json", "originals.json", "transfer.json", "inputs.json"]:
             put("index/" + name, (DOC / name).read_bytes())
         for name in ["manifest.json", "exports.json"]:
             put("index/" + name, (APP / "models" / name).read_bytes())
         put("README.md", b"# DentalSelfie E11\n\nStart with index/MODELS.md. Each folder has output-free notebooks and the selected app source checkpoint. Use transfer/ for upstream weights. Local steps need the GitHub checkout. The original datasets are separate. Relative documentation links resolve in the GitHub tree. Do not attach this whole archive as training input. Select only the specified files.\n\nhttps://github.com/Cheesenoice/oral-disease/tree/main/docs/handoff\n")
         z.writestr("SHA256.json", json.dumps(files, indent=2))
-    metadata = {"id": "hngphc73/dentalselfie-e11-research-handoff",
+    metadata = {"id": "trihuynhviprovcl/dentalselfie-e11-research-handoff", "isPrivate": True,
                 "title": "DentalSelfie E11 Research Handoff", "licenses": [{"name": "other"}]}
     (OUT / "dataset-metadata.json").write_text(json.dumps(metadata, indent=2))
     print(f"{len(files)} allowlisted entries in {OUT}")
