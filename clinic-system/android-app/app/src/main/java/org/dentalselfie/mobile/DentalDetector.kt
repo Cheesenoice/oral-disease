@@ -8,6 +8,10 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.RectF
 import java.nio.FloatBuffer
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.security.MessageDigest
+import org.json.JSONObject
 import kotlin.math.roundToInt
 
 internal data class DentalModel(
@@ -44,8 +48,9 @@ internal class DentalDetector(context: Context) : AutoCloseable {
     private var activeSession: OrtSession? = null
 
     @Synchronized
-    fun predict(model: DentalModel, photo: Bitmap): List<DentalFinding> {
-        ensureSession(model)
+    fun predict(model: DentalModel, photo: Bitmap, review: Boolean = false): List<DentalFinding> {
+        ensureSession(model, review)
+        val minimum = if (review) 0.05f else model.displayThreshold
         val size = model.inputSize
         val scale = minOf(size.toFloat() / photo.width, size.toFloat() / photo.height)
         val width = (photo.width * scale).roundToInt().coerceAtLeast(1)
@@ -72,7 +77,7 @@ internal class DentalDetector(context: Context) : AutoCloseable {
                 val rows = (result[0].value as Array<*>).single() as Array<*>
                 return rows.mapNotNull { value ->
                     val row = value as FloatArray
-                    if (row.size != 6 || !row.all { it.isFinite() } || row[4] < model.displayThreshold || row[5] != 0f) return@mapNotNull null
+                    if (row.size != 6 || !row.all { it.isFinite() } || row[4] < minimum || row[5] != 0f) return@mapNotNull null
                     val box = RectF(
                         ((row[0] - left) / sx).coerceIn(0f, photo.width.toFloat()),
                         ((row[1] - top) / sy).coerceIn(0f, photo.height.toFloat()),
@@ -86,16 +91,34 @@ internal class DentalDetector(context: Context) : AutoCloseable {
     }
 
     @Synchronized
-    private fun ensureSession(model: DentalModel) {
-        if (activeId == model.id && activeSession != null) return
+    // Only the verified, single-use score constant changes in the review copy.
+    // Regenerate review-gates.json with build_review_manifest.py after model updates.
+    private fun prepareReview(model: DentalModel, bytes: ByteArray) {
+        val spec = appContext.assets.open("review-gates.json").bufferedReader().use {
+            JSONObject(it.readText()).getJSONObject(model.id)
+        }
+        fun digest() = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+        check(digest() == spec.getString("sha256"))
+        val offset = spec.getInt("offset")
+        val data = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        check(data.getFloat(offset) == 0.25f)
+        data.putFloat(offset, 0.05f)
+        check(digest() == spec.getString("reviewSha256"))
+    }
+
+    private fun ensureSession(model: DentalModel, review: Boolean) {
+        val id = if (review) "review:" + model.id else model.id
+        if (activeId == id && activeSession != null) return
         activeSession?.close()
         activeSession = null
         activeId = null
         val options = OrtSession.SessionOptions().apply { setIntraOpNumThreads(2) }
         activeSession = options.use {
-            appContext.assets.open("${model.id}.onnx").use { bytes -> environment.createSession(bytes.readBytes(), it) }
+            val bytes = appContext.assets.open("${model.id}.onnx").use { stream -> stream.readBytes() }
+            if (review) prepareReview(model, bytes)
+            environment.createSession(bytes, it)
         }
-        activeId = model.id
+        activeId = id
     }
 
     @Synchronized

@@ -59,7 +59,7 @@ nb.cells[7].source = nb.cells[7].source.replace(
 nb.cells[11].source = nb.cells[11].source.replace(
     "spacing_specialist_26s", "spacing_clean_train_26s"
 )
-nb.cells[13].source = nb.cells[13].source.replace(
+nb.cells[13].source = nb.cells[13].source.replace("spacing_specialist_26s", "spacing_clean_train_26s").replace(
     "'source_test_used':False,",
     "'source_test_used':False,'train_overlap_exclusions':sorted(TRAIN_OVERLAP_IDS),"
     "'known_overlap_pairs_removed_from_train':4,'validation_images':477,",

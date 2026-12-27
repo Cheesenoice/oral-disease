@@ -1,0 +1,27 @@
+{
+  "caries": {
+    "offset": 255992,
+    "sha256": "27ec4a7c2dd94a4973dc765c4082726e35f23e12b17d72db740a128f8ffab647",
+    "reviewSha256": "7b49217d4dc407045f442144ddb07e6b57589335eb73a7bdd636ac9d35316205"
+  },
+  "calculus": {
+    "offset": 255996,
+    "sha256": "4744ffa254265492586e3bd6328a453dba0517b5d5d4351e8a9dc350ffbd0483",
+    "reviewSha256": "d781602659294a1397960dbc3f39476f68937d8c369c7cbe22a8df988e7f2834"
+  },
+  "gingiva": {
+    "offset": 224228,
+    "sha256": "0391127cd35bb1ff4799f1d608d46016a05cdefc3b5c4b80e297c03e021d7821",
+    "reviewSha256": "0133d275bfd64588969203dd31afd19effdff993fc8da867dcb36f627b39eb16"
+  },
+  "crowding": {
+    "offset": 224076,
+    "sha256": "32806f856a438cce2f66ddbb7095b73e732e247a90919326dea65789547f88f0",
+    "reviewSha256": "faf2640e0a397502239ecf62710fb7a18e684e4ce5192fcf46a743372cdd9afd"
+  },
+  "spacing": {
+    "offset": 255996,
+    "sha256": "f8482fa64402404b6a2fb54dd444a1fff17e007d23c14c678c556987adb81f8a",
+    "reviewSha256": "9014eccc0e03a2ffc5c8dbd37bd74a9d707e786585ec26d14e33b015a7e60c8f"
+  }
+}

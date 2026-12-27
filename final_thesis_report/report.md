@@ -117,17 +117,27 @@ Table 50. Archived evaluator outputs.
 
 ## TEAM WORK PLAN
 
-The work was completed collaboratively. Existing records do not establish individual contributions by percentage.
-
 **Table P.1. Team work plan.**
 
-| Work package | Team status |
-|---|---|
-| Collect and audit annotated images | Completed for the reported experiments |
-| Establish detector and ROI classifier baselines | Completed and compared |
-| Investigate calculus, crowding and spacing | Completed experiments and documented limitations |
-| Integrate five detectors in an Android prototype | Prototype implemented and exercised on emulator |
-| Independent phone-image evaluation | Remaining work |
+| No. | Work item | Owner | Stage | Deliverable |
+|---|---|---|---|---|
+| 01 | Share image batches to audit sources, labels and duplicates. Normalize formats and lock grouped splits. | All three members | Data | Dataset and branch manifests |
+| 02 | Cross-check labels, invalid boxes and evaluation sets. Reconcile logs, metrics and checkpoint hashes. | All three members | Verification | Experiment records and result checks |
+| 03 | Prepare demo images, test both modes on the emulator and assemble the report. | All three members | Handover | App screenshots, thesis and demo script |
+| 04 | Review frontal and occlusal views; normalize **crowding** and **spacing** labels; screen additional sources. | Huynh Huu Tri | Data | Images grouped by view and label |
+| 05 | Train YOLO baselines for **crowding** and **spacing**. | Huynh Huu Tri | Baselines | Epoch logs and checkpoints |
+| 06 | Compare FIPDZ additions, multiscale training, CIoU-NWD and context crops on fixed splits. | Huynh Huu Tri | Improvements and evaluation | AP and recall tables; checkpoint selection |
+| 07 | Develop photo capture and import, camera switching, preview and screening-mode selection. | Huynh Huu Tri | Application | Image input workflow |
+| 08 | Review **caries** and **calculus** boxes; prepare full-image and close-up views. | Nguyen Viet Anh | Data | Images and corresponding manifests |
+| 09 | Train YOLO baselines for **caries** and **calculus**. | Nguyen Viet Anh | Baselines | Epoch logs and checkpoints |
+| 10 | Compare YOLO26 and additional data. Analyze **caries** errors by threshold and **calculus** results by image view. | Nguyen Viet Anh | Improvements and evaluation | Error, AP and protocol-specific recall tables |
+| 11 | Integrate offline ONNX inference, box-coordinate mapping and scan history. | Nguyen Viet Anh | Application | Box-overlay results and local records |
+| 12 | Normalize **gingival-region** detection labels and create paired local and context ROI crops for classification. | Dinh Tri Tai | Data | Binary labels and split-aware ROI dataset |
+| 13 | Train the **gingival-region** detector, custom CNN and ResNet18 configurations. | Dinh Tri Tai | Baselines | Epoch logs and checkpoints |
+| 14 | Compare class balancing, context fusion and DINOv3. Analyze macro-F1 and minority-class recall. | Dinh Tri Tai | Improvements and evaluation | ROI-classifier and detector comparison |
+| 15 | Develop consent-based case sharing, clinic intake and replies, and appointment exchange. | Dinh Tri Tai | Application | Patient and clinic workflow |
+
+The reported project work was completed on 2 December 2026. Submission was on 11 December 2026. Independent phone-image accuracy and target-device measurements remain follow-up evaluation.
 
 
 # INTRODUCTION

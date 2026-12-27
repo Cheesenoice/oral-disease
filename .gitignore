@@ -80,3 +80,17 @@ docs/reports/alignment/omni_tm_pilot_review/**
 docs/reports/alignment/*PHONE*TRANSFER*
 docs/reports/team_review_2026-11-09/**
 progress_report_01/output/*.docx
+
+# Local agent state, external publisher templates and handoff exceptions
+/.superpowers/
+/paper/ic2it2027/aliascnt.sty
+/paper/ic2it2027/remreset.sty
+/paper/ic2it2027/svproc.cls
+!src/configs/kaggle.json
+!data/manifests/*.splits.csv
+!data/manifests/*.lock.json
+!data/manifests/alignment_visible_v2_manifest.csv
+!data/processed/alignment_crowding_gigikita_v1/
+!data/processed/alignment_crowding_gigikita_v1/manifest.csv
+!data/processed/calculus_additional_sources_v1/
+!data/processed/calculus_additional_sources_v1/manifest.json

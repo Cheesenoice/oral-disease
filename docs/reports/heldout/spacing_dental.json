@@ -1,0 +1,32 @@
+{
+  "task": "spacing",
+  "source": "spacing_dental",
+  "weights": "spacing_nwd/ciou_nwd_best.pt",
+  "sha256": "1acdcde12363e3e36a3f9cdb601923e1c0b01c59d04fa47db24095162f419197",
+  "protocol": {
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 0,
+    "device": "cpu",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "augment": false,
+    "split": "test",
+    "plots": false,
+    "verbose": false
+  },
+  "torch": "2.11.0+cpu",
+  "ultralytics": "8.4.183",
+  "images": 478,
+  "positive": 147,
+  "boxes": 225,
+  "metrics": {
+    "metrics/precision(B)": 0.6398618372611737,
+    "metrics/recall(B)": 0.5369654118669296,
+    "metrics/mAP50(B)": 0.5676027543371007,
+    "metrics/mAP50-95(B)": 0.2204314440285317,
+    "fitness": 0.2204314440285317
+  }
+}

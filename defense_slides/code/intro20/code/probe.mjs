@@ -17,7 +17,8 @@ export function probe(p,n,lang,folder,img,author){
  label('Section',section+'     /     '+author,56,20,930,36,22,true,teal)
  label('Page',String(p.slides.items.length),1200,20,48,36,20,true,teal,'center')
  label('Title',title,54,58,1180,65,title.length>51?40:44,true)
- label('Cues',feature,56,129,1168,44,28,true,teal)
+ if(key==='crowding' && lang==='vi') label('Cues',feature,56,120,1168,64,22,true,teal)
+ else label('Cues',feature,56,129,1168,44,28,true,teal)
 
  const dims=[m.size,m.size/8,m.size/32]
  const keys=['input','P3','P5','boxes','altered']

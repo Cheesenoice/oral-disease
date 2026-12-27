@@ -1,0 +1,320 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E11 · Tra cứu phản biện</title><style>body{max-width:1200px;padding:0 3% 6em;margin:auto;font:17px/1.55 system-ui;color:#102f36}nav{position:sticky;top:0;background:#103a3c;display:flex;flex-wrap:wrap;gap:20px;padding:14px}nav a{color:white}a{color:#00685e;text-underline-offset:3px}a:hover{background:#feec97;color:#132924}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px;border-bottom:1px solid #cadbd8;vertical-align:top}td:first-child{width:20%;font-weight:600}th{background:#d7eee8}tr:nth-child(even){background:#f4f9f8}h2{scroll-margin-top:110px;margin-top:2em}h1{font-size:30px}</style><nav><a href="#s1">Hỏi nhanh</a><a href="#s2">Dataset</a><a href="#s3">Paper &amp; notebook</a><a href="#s4">Android</a><a href="#s5">RAG</a><a href="#s6">Nhu cầu nha sĩ</a></nav><h1>DentalSelfie · Tra cứu phản biện nhóm E11</h1>
+<p><strong>Bản trình chiếu 92 slide</strong> · <a target="_blank" rel="noopener" href="output/E11_Intro_IC2IT_2027_EN.pptx">Tiếng Anh</a> · <a target="_blank" rel="noopener" href="output/E11_Intro_IC2IT_2027.pptx">Tiếng Việt</a> · <a target="_blank" rel="noopener" href="https://github.com/Cheesenoice/oral-disease">GitHub</a> · <a target="_blank" rel="noopener" href="https://github.com/Cheesenoice/oral-disease/releases/tag/dentalselfie-android-v0.2">APK đã phát hành</a></p>
+<p><strong>Mở sẵn trước giờ bảo vệ</strong> · <a target="_blank" rel="noopener" href="https://github.com/Cheesenoice/oral-disease/blob/main/notebooks/00_dataset_atlas.ipynb">Notebook 00 trên GitHub</a> · <a target="_blank" rel="noopener" href="../paper/ic2it2027/Spacing_IC2IT.pdf">Bản thảo PDF</a> · <a target="_blank" rel="noopener" href="../report/figure/IOP_Dental_compare.png">Mask răng 11, 21 và box khe thưa</a> · <a target="_blank" rel="noopener" href="../docs/reports/heldout/README.md">Kết quả test</a> · <a target="_blank" rel="noopener" href="../report/07_RAG_DENTALSELFIE_VI.md">Kho RAG</a></p>
+<p>Dùng <strong>Ctrl+F</strong> tìm tên nhãn, số slide hoặc từ khóa. Mở Markdown bằng <strong>Ctrl+Shift+V</strong> trong VS Code để bấm trực tiếp vào notebook. Roboflow, Kaggle và IOP-Compass có thể yêu cầu đăng nhập. Nếu mạng yếu, dùng cột bằng chứng tại máy.</p>
+<h2 id="s1">1. Hội đồng hỏi gì thì mở ngay mục đó</h2>
+<table>
+<thead>
+<tr>
+  <th>Câu hỏi</th>
+  <th>Mở tại máy</th>
+  <th>Điểm cần chỉ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ảnh thật, nhãn và số liệu lấy ở đâu?</td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/00_dataset_atlas.ipynb">00 · Dataset Atlas</a></td>
+  <td>Ảnh mẫu, số ảnh và số box. Tỷ lệ ảnh có box không phải độ chính xác.</td>
+</tr>
+<tr>
+  <td>Nhóm tự làm gì trong paper?</td>
+  <td><a target="_blank" rel="noopener" href="../paper/ic2it2027/Spacing_IC2IT.pdf">Bản thảo, bảng 2</a> · <a target="_blank" rel="noopener" href="../paper/ic2it2027/Spacing_IC2IT.tex">LaTeX</a></td>
+  <td>Hiệu chỉnh thang NWD theo 8.223 box train và đối chứng hai hàm loss. Đây là bản thảo.</td>
+</tr>
+<tr>
+  <td>Chuyển 468 tensor bằng cách nào?</td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/alignment/16_61_yolo26_seg_to_detect_transfer_smoke.ipynb">16.61 · Kiểm tra chuyển trọng số</a> · <a target="_blank" rel="noopener" href="../notebooks/alignment/16_62_spacing_iop_anatomy_transfer.ipynb">16.62 · Huấn luyện</a></td>
+  <td>YOLO26s-seg → YOLO26s Detection. Chuyển backbone và neck tương thích, giữ đầu detection riêng.</td>
+</tr>
+<tr>
+  <td>Recall tăng 6,51 điểm ở đâu?</td>
+  <td><a target="_blank" rel="noopener" href="../docs/reports/alignment/SPACING_CIOU_NWD_RESULTS_2026-11-23.md">Kết quả M1/M2 và hash</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/code/hngphc73/ds-spacing-ciou-nwd-ablation">Kaggle</a></td>
+  <td>Version 2. Recall 53,02% → 59,53% tại checkpoint chọn. Hai lần chạy kết thúc ở epoch khác nhau.</td>
+</tr>
+<tr>
+  <td>Có dùng test độc lập không?</td>
+  <td><a target="_blank" rel="noopener" href="../docs/reports/heldout/comparison.csv">So sánh 18 lượt đo</a> · <a target="_blank" rel="noopener" href="../docs/reports/heldout/README.md">Quy trình và giới hạn</a></td>
+  <td>Đã chạy test nguồn sau khi chốt. Trình bày cả nguy cơ trùng và kết quả sau lọc. Chưa xác minh độc lập theo bệnh nhân.</td>
+</tr>
+<tr>
+  <td>Có thật sự nhúng model vào APK?</td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/models/manifest.json">Manifest checkpoint</a> · <a target="_blank" rel="noopener" href="../clinic-system/android-app/app/src/main/java/org/dentalselfie/mobile/DentalDetector.kt">Kotlin chạy ONNX</a></td>
+  <td>Tìm createSession, createTensor và activeSession. Máy chạy từng detector theo chế độ.</td>
+</tr>
+<tr>
+  <td>INT8 nhẹ hơn sao không chọn?</td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/models/quantization/receipt.json">Biên bản đo</a></td>
+  <td>Nhỏ hơn 72,6% nhưng 4/5 model chậm hơn trên CPU máy tính. APK giữ FP32.</td>
+</tr>
+<tr>
+  <td>RAG tính điểm ở đâu?</td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/src/chat-evidence.ts">Mã truy xuất</a> · <a target="_blank" rel="noopener" href="../web-demo/src/dental-library.ts">Thư viện</a> · <a target="_blank" rel="noopener" href="../web-demo/tests/chat.test.ts">Kiểm thử</a></td>
+  <td>Lọc chủ đề và so khớp từ khóa có trọng số. Thanh 100% là mức khớp tương đối của nguồn dẫn đầu.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s2">2. Dataset gốc của năm nhãn · Slide 21–29</h2>
+<table>
+<thead>
+<tr>
+  <th>Nhãn</th>
+  <th>Mở nguồn chính xác</th>
+  <th>Dữ liệu dùng trong đồ án</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Sâu răng</td>
+  <td><a target="_blank" rel="noopener" href="https://zenodo.org/records/14827784">D1 · Zenodo 14827784</a> · <a target="_blank" rel="noopener" href="../data/raw/caries/Dataset.zip">ZIP gốc</a></td>
+  <td>LabelMe D/d → box YOLO. 1.522 ảnh train, 327 val, 326 test.</td>
+</tr>
+<tr>
+  <td>Nướu</td>
+  <td><a target="_blank" rel="noopener" href="https://data.mendeley.com/datasets/3253gj88rr/1">D2 · Mendeley 3253gj88rr v1</a> · <a target="_blank" rel="noopener" href="../data/manifests/gum.splits.csv">Manifest</a></td>
+  <td>747 train, 160 val, 160 test. Giữ ba mức cho phân loại ROI, gộp nhẹ và rõ cho detection.</td>
+</tr>
+<tr>
+  <td>Nướu bổ sung</td>
+  <td><a target="_blank" rel="noopener" href="https://zenodo.org/records/22047269">MIO · Zenodo 22047269</a> · <a target="_blank" rel="noopener" href="../data/raw/gingivitis_mio/SANO.zip">Ảnh khỏe</a> · <a target="_blank" rel="noopener" href="../data/raw/gingivitis_mio/GINGIVITIS.zip">Ảnh viêm</a></td>
+  <td>Nhãn cấp ảnh. Tạo box tạm trên train, kiểm tra riêng 47 ảnh khỏe và 65 ảnh có biểu hiện.</td>
+</tr>
+<tr>
+  <td>Cao răng cận</td>
+  <td><a target="_blank" rel="noopener" href="https://universe.roboflow.com/oralhygienedetection/oralhygienedetection2-pqbvd/dataset/1">Oral Hygiene Detection 2 v1</a> · <a target="_blank" rel="noopener" href="../data/raw/oralhygienedetection2_v1/original.zip">ZIP</a></td>
+  <td>Chỉ lấy calculus. 156 train, 127 val nhưng chỉ 12 nhóm ảnh.</td>
+</tr>
+<tr>
+  <td>Cao răng toàn hàm</td>
+  <td><a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/singh868/multi-class-oral-disease-detection-dataset">Singh868 · Kaggle</a> · <a target="_blank" rel="noopener" href="../data/raw/calculus_singh868/multi-class-oral-disease-detection-dataset.zip">ZIP</a></td>
+  <td>97 ảnh train và 26 ảnh val trong thí nghiệm 14.47.</td>
+</tr>
+<tr>
+  <td>Cao răng bổ sung</td>
+  <td><a target="_blank" rel="noopener" href="https://universe.roboflow.com/dental-app/dental-app/dataset/8">Dental App v8</a> · <a target="_blank" rel="noopener" href="https://universe.roboflow.com/gigikita/discloration-and-6-cases-yaubs/dataset/1">GigiKita v1</a> · <a target="_blank" rel="noopener" href="../docs/reports/calculus_grouped/additional_dual_validation_selection.json">Danh sách lọc</a></td>
+  <td>22 + 12 ảnh mới. Tổng 287 ảnh train, thêm 89 lượt lặp.</td>
+</tr>
+<tr>
+  <td>Chen chúc</td>
+  <td><a target="_blank" rel="noopener" href="https://universe.roboflow.com/gigikita/discloration-and-6-cases-yaubs/dataset/1">GigiKita · Discloration and 6 Cases v1</a> · <a target="_blank" rel="noopener" href="../data/raw/alignment_external/gigikita_discloration_v1/original.zip">ZIP</a> · <a target="_blank" rel="noopener" href="../data/processed/alignment_crowding_gigikita_v1/split_summary.json">Split</a></td>
+  <td>Chọn crowded. 5.516 train, 1.357 val, 790 test nguồn.</td>
+</tr>
+<tr>
+  <td>Chen chúc bổ sung</td>
+  <td><a target="_blank" rel="noopener" href="https://universe.roboflow.com/dental-examination/crowded-teeth-fipdz-o7tqa/dataset/1">Crowded Teeth FIPDZ v1</a> · <a target="_blank" rel="noopener" href="../docs/reports/heldout/fipdz_training.csv">Manifest 267 ảnh</a></td>
+  <td>Thêm vào train, tổng 5.783 ảnh. Giữ GigiKita làm validation chính.</td>
+</tr>
+<tr>
+  <td>Khe thưa</td>
+  <td><a target="_blank" rel="noopener" href="https://universe.roboflow.com/okasha/dental-ktzqf/dataset/1">Okasha Dental v1</a> · <a target="_blank" rel="noopener" href="../data/raw/alignment/Dental.v1-dataset-version-2.yolov8.zip">ZIP</a></td>
+  <td>gap_or_spacing, lớp 6 trong ZIP. 15.030 train sau lọc, 477 val, 478 test. Visible Alignment v2 là bản chuẩn hóa của nhóm.</td>
+</tr>
+<tr>
+  <td>Học hình dạng răng</td>
+  <td><a target="_blank" rel="noopener" href="https://ditto.ing.unimore.it/iop-compass/">IOP-Compass · Trang dữ liệu</a> · <a target="_blank" rel="noopener" href="https://prittt.ing.unimore.it/media/publications/pdfs/paper_B9CmOOt.pdf">Paper PDF</a> · <a target="_blank" rel="noopener" href="https://github.com/AImageLab-zip/IOP-Compass">GitHub</a></td>
+  <td>Mask răng cửa FDI 11 và 21 dùng cho giai đoạn trung gian. Box khe thưa đến từ Dental v1.</td>
+</tr>
+<tr>
+  <td>Khe thưa thử nghiệm</td>
+  <td><a target="_blank" rel="noopener" href="https://universe.roboflow.com/ai-widetech-kpxhm/ghqwdo-glvhdvh/dataset/2">GHQWDO v2</a> · <a target="_blank" rel="noopener" href="../notebooks/alignment/16_70_spacing_context_crop_ablation.ipynb">16.70</a></td>
+  <td>Nhánh thêm 536 crop đạt 62,29% AP50 nhưng Recall giảm 1,86 điểm, vượt giới hạn 1,50. Nhóm giữ M2.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kaggle của nhóm</strong> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-data-v1">D1 và D2</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-gum-roi-v1">ROI nướu</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-gum-raw-roi-v1">ROI gốc</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-crowding-gigikita-v1">GigiKita</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-fipdz-crowding-train-addon-v1">FIPDZ</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-visible-alignment-v2">Visible Alignment</a> · <a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-yolo-v4-results">Output YOLO v4</a></p>
+<h2 id="s3">3. Paper và thí nghiệm nhóm đã chạy</h2>
+<p>Các bài báo dưới đây giải thích nguồn ý tưởng. Khi được hỏi điểm số của nhóm, mở notebook hoặc kết quả tại máy ở cột cuối. Không so trực tiếp AP giữa các bộ dữ liệu có quy tắc vẽ box khác nhau.</p>
+<table>
+<thead>
+<tr>
+  <th>Slide và vấn đề</th>
+  <th>Paper hoặc tài liệu gốc</th>
+  <th>Mở thực nghiệm E11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>30–38 · Phát hiện một giai đoạn, pretrained</td>
+  <td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1506.02640">YOLO · Redmon et al.</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1405.0312">COCO · Lin et al.</a> · <a target="_blank" rel="noopener" href="https://github.com/wkentaro/labelme">LabelMe</a></td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/03_yolov8n_baseline.ipynb">03 YOLOv8n</a> · <a target="_blank" rel="noopener" href="../notebooks/04_yolo26n_comparison.ipynb">04 YOLO26n</a> · <a target="_blank" rel="noopener" href="../notebooks/10_2_caries_full_image_audit.ipynb">10.2 thử mờ, tối và JPEG</a></td>
+</tr>
+<tr>
+  <td>39–46 · Cao răng đa nguồn</td>
+  <td><a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11515110/">Oral-Mamba</a> · <a target="_blank" rel="noopener" href="https://www.mdpi.com/2076-3417/14/16/7273">MAPPNet</a> nghiên cứu phân đoạn. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2202.06934">SAHI</a> là hướng cắt ảnh đã khảo sát.</td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/calculus/14_42_calculus_crop_dual_validation_yolo26s.ipynb">14.42 chỉ ảnh cận</a> · <a target="_blank" rel="noopener" href="../notebooks/calculus/14_43_calculus_mixed_dual_validation_yolo26s.ipynb">14.43 trộn nguồn</a> · <a target="_blank" rel="noopener" href="../notebooks/calculus/14_47_calculus_extra_coco_yolo26s.ipynb">14.47 bản chọn</a> · <a target="_blank" rel="noopener" href="../notebooks/calculus/14_48_calculus_extra_transfer_yolo26s.ipynb">14.48 học tiếp</a></td>
+</tr>
+<tr>
+  <td>48–50 · Tại sao dùng Macro-F1?</td>
+  <td><a target="_blank" rel="noopener" href="https://arxiv.org/abs/1512.03385">ResNet · He et al.</a> · <a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html">Macro-F1 trong scikit-learn</a></td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/dentalselfie-06-1-cnn.ipynb">6.1 CNN</a> · <a target="_blank" rel="noopener" href="../notebooks/dentalselfie-06-2-resnet18-scratch.ipynb">6.2 ResNet18</a> · <a target="_blank" rel="noopener" href="../notebooks/dentalselfie-06-3-resnet18-pretrained.ipynb">6.3 ImageNet</a> · <a target="_blank" rel="noopener" href="../notebooks/09_2_imbalance_ablation.ipynb">09.2 trọng số lớp</a>. Macro-F1 đo phân loại ROI, AP đo detection.</td>
+</tr>
+<tr>
+  <td>51–53 · Nhãn tạm và cân bằng mẫu</td>
+  <td><a target="_blank" rel="noopener" href="https://doi.org/10.1093/nsr/nwx106">Weakly supervised learning · Zhou</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolov8/">YOLOv8</a></td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/gingivitis/15_1_binary_gingival_data.ipynb">15.1 gộp nhãn</a> · <a target="_blank" rel="noopener" href="../notebooks/gingivitis/15_11_gum_weak_mio.ipynb">15.11 teacher</a> · <a target="_blank" rel="noopener" href="../notebooks/gingivitis/15_12_gum_weak_balanced.ipynb">15.12 cân bằng</a></td>
+</tr>
+<tr>
+  <td>54–58 · Chen chúc và đa tỉ lệ</td>
+  <td><a target="_blank" rel="noopener" href="https://doi.org/10.3390/dj14010060">Nebiaj et al. · YOLOv11 chỉnh nha</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1612.08242">YOLO9000, mục Multi-Scale Training</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1612.03144">FPN</a>. Dữ liệu Nebiaj khác nguồn và cách vẽ box.</td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/alignment/16_21_gigikita_crowding_yolo11s_baseline.ipynb">16.21 baseline</a> · <a target="_blank" rel="noopener" href="../notebooks/alignment/16_42_crowding_fipdz_addon_yolo26s.ipynb">16.42 FIPDZ</a> · <a target="_blank" rel="noopener" href="../notebooks/alignment/16_54_crowding_multiscale.ipynb">16.54 đa tỉ lệ</a> · <a target="_blank" rel="noopener" href="../notebooks/alignment/16_55_crowding_resolution_eval.ipynb">16.55 đổi độ phân giải</a></td>
+</tr>
+<tr>
+  <td>59–65 · Transfer và loss</td>
+  <td><a target="_blank" rel="noopener" href="https://iris.unimore.it/handle/11380/1416248">IOP-Compass</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1911.08287">CIoU · Zheng et al.</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2110.13389">NWD · Wang et al.</a> · <a target="_blank" rel="noopener" href="https://doi.org/10.1016/j.isprsjprs.2022.06.002">NWD cho vật thể nhỏ · Xu et al.</a></td>
+  <td><a target="_blank" rel="noopener" href="../notebooks/alignment/16_64_spacing_ciou_nwd_ablation.ipynb">16.64 · Code Hybrid Loss</a>. Tìm BboxLoss. C = 17,79 px lấy từ train. M1 và M2 khởi tạo giống nhau, chạy độc lập.</td>
+</tr>
+<tr>
+  <td>66–67 · Chọn và đánh giá</td>
+  <td><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/guides/yolo-performance-metrics/">Ultralytics metrics</a> · <a target="_blank" rel="noopener" href="https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py">COCO evaluator</a></td>
+  <td><a target="_blank" rel="noopener" href="../src/scripts/evaluate_frozen_holdouts.py">Đánh giá checkpoint</a> · <a target="_blank" rel="noopener" href="../src/scripts/screen_frozen_holdouts.py">Lọc trùng</a> · <a target="_blank" rel="noopener" href="../docs/reports/heldout/sources.json">Nguồn và SHA-256</a>. Mỗi detector có một lớp nên AP và mAP tương ứng bằng nhau.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s4">4. Công nghệ ứng dụng và tối ưu · Slide 68–73, 85–89</h2>
+<table>
+<thead>
+<tr>
+  <th>Khi cần giải thích</th>
+  <th>Tài liệu chính thức</th>
+  <th>Bằng chứng của nhóm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>YOLO và xuất ONNX</td>
+  <td><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolo11/">YOLO11</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/models/yolo26/">YOLO26</a> · <a target="_blank" rel="noopener" href="https://docs.ultralytics.com/modes/export/">Export</a></td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/export_models.py">Mã xuất</a> · <a target="_blank" rel="noopener" href="../clinic-system/android-app/models/exports.json">25 cặp so sánh</a></td>
+</tr>
+<tr>
+  <td>FP32 và INT8</td>
+  <td><a target="_blank" rel="noopener" href="https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html">ONNX Runtime Quantization</a> · <a target="_blank" rel="noopener" href="https://onnxruntime.ai/docs/get-started/with-mobile.html">ONNX Runtime Mobile</a></td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/quantize_models.py">Mã PTQ</a> · <a target="_blank" rel="noopener" href="../clinic-system/android-app/models/quantization/receipt.json">Log đo</a>. 136,49 → 37,39 MB. Hai lượt 935 ms và 1.178 ms là trên giả lập Android 15.</td>
+</tr>
+<tr>
+  <td>React → WebView → Kotlin</td>
+  <td><a target="_blank" rel="noopener" href="https://react.dev/">React</a> · <a target="_blank" rel="noopener" href="https://vite.dev/guide/build">Vite</a> · <a target="_blank" rel="noopener" href="https://developer.android.com/develop/ui/views/layout/webapps/webview">Android WebView</a></td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/app/build.gradle">Gradle đóng gói</a> · <a target="_blank" rel="noopener" href="../clinic-system/android-app/app/src/main/java/org/dentalselfie/mobile/ClinicActivity.kt">ClinicActivity</a>. Tìm DentalSelfieNative.</td>
+</tr>
+<tr>
+  <td>Letterbox, chuẩn hóa và ánh xạ khung</td>
+  <td><a target="_blank" rel="noopener" href="https://docs.ultralytics.com/reference/data/augment/#ultralytics.data.augment.LetterBox">Ultralytics LetterBox</a></td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/app/src/main/java/org/dentalselfie/mobile/DentalDetector.kt">DentalDetector</a>. Đệm 114, RGB chia 255, bỏ đệm và chia lại theo hệ số thu phóng.</td>
+</tr>
+<tr>
+  <td>Lưu hồ sơ, quản lý khóa</td>
+  <td><a target="_blank" rel="noopener" href="https://developer.android.com/privacy-and-security/keystore">Android Keystore</a></td>
+  <td><a target="_blank" rel="noopener" href="../clinic-system/android-app/app/src/main/java/org/dentalselfie/mobile/LocalHistoryStore.kt">LocalHistoryStore</a> · <a target="_blank" rel="noopener" href="../report/08_TINH_NANG_DENTALSELFIE_VI.md">Chức năng và giới hạn</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="s5">5. RAG và 14 tài liệu · Slide 74–83</h2>
+<p><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.11401">Paper RAG của Lewis et al.</a> · <a target="_blank" rel="noopener" href="https://mozilla.github.io/pdf.js/">PDF.js</a> · <a target="_blank" rel="noopener" href="../report/07_RAG_DENTALSELFIE_VI.md">Báo cáo RAG</a> · <a target="_blank" rel="noopener" href="../web-demo/src/chat-evidence.ts">Mã xếp hạng</a></p>
+<p><strong>Câu demo</strong> “Sâu răng có cần trám?” → 33 đoạn → 7 cùng chủ đề → 6 đoạn từ 3 nguồn. Mở Delphi 2019, tìm decay_fill. Nhóm tự cài bộ lọc chủ đề và từ khóa có trọng số, chưa dùng embedding hay BM25. PDF tại máy là bản tóm tắt song ngữ của nhóm. Mở đường dẫn gốc để đối chiếu phát biểu chuyên môn.</p>
+<table>
+<thead>
+<tr>
+  <th>Chủ đề</th>
+  <th>Nguồn gốc trực tuyến</th>
+  <th>Tóm tắt tại máy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Sâu răng</td>
+  <td><a target="_blank" rel="noopener" href="https://www.nidcr.nih.gov/health-info/tooth-decay">NIDCR · Tooth Decay</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/decay.pdf">decay.pdf</a></td>
+</tr>
+<tr>
+  <td>Sâu răng</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/30261951/">ADA · Nonrestorative treatments</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/ada.pdf">ada.pdf</a></td>
+</tr>
+<tr>
+  <td>Sâu răng</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/31444695/">Delphi 2019 · When to intervene</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/delphi.pdf">delphi.pdf</a></td>
+</tr>
+<tr>
+  <td>Cao răng</td>
+  <td><a target="_blank" rel="noopener" href="https://my.clevelandclinic.org/health/diseases/25102-tartar">Cleveland Clinic · Tartar</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/tartar.pdf">tartar.pdf</a></td>
+</tr>
+<tr>
+  <td>Cao răng</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/29194797/">Dental calculus and calcified biofilm</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/mineral.pdf">mineral.pdf</a></td>
+</tr>
+<tr>
+  <td>Cao răng</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/30590875/">Cochrane · Routine scale and polish</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/polish.pdf">polish.pdf</a></td>
+</tr>
+<tr>
+  <td>Nướu</td>
+  <td><a target="_blank" rel="noopener" href="https://www.nidcr.nih.gov/health-info/gum-disease">NIDCR · Gum Disease</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/gum.pdf">gum.pdf</a></td>
+</tr>
+<tr>
+  <td>Nướu</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/29926944/">Periodontal health consensus</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/probe.pdf">probe.pdf</a></td>
+</tr>
+<tr>
+  <td>Chen chúc</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/34970995/">Cochrane · Crowding in children</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/crowded.pdf">crowded.pdf</a></td>
+</tr>
+<tr>
+  <td>Chỉnh nha</td>
+  <td><a target="_blank" rel="noopener" href="https://www.nhs.uk/conditions/orthodontics/">NHS · Braces</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/braces.pdf">braces.pdf</a></td>
+</tr>
+<tr>
+  <td>Khe thưa</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/7617490/">Midline diastema review</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/middle.pdf">middle.pdf</a></td>
+</tr>
+<tr>
+  <td>Khe thưa</td>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/35248905/">Labial frenum systematic review</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/frenum.pdf">frenum.pdf</a></td>
+</tr>
+<tr>
+  <td>Khe thưa</td>
+  <td><a target="_blank" rel="noopener" href="https://my.clevelandclinic.org/health/diseases/23477-diastema">Cleveland Clinic · Diastema</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/gap.pdf">gap.pdf</a></td>
+</tr>
+<tr>
+  <td>Khẩn cấp</td>
+  <td><a target="_blank" rel="noopener" href="https://www.nhs.uk/conditions/dental-abscess/">NHS · Dental abscess</a></td>
+  <td><a target="_blank" rel="noopener" href="../web-demo/public/readings/abscess.pdf">abscess.pdf</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="s6">6. Nhu cầu thị trường · Nha sĩ có cần DentalSelfie không?</h2>
+<p><strong>Trả lời trong 20 giây</strong></p>
+<p>“Thưa thầy cô, khi bệnh nhân chỉ nói ‘em thấy một đốm đen’, bác sĩ vẫn cần biết vị trí và xem ảnh. DentalSelfie giúp bác sĩ xem ảnh gốc, kiểm tra vùng AI khoanh và dùng chính ảnh đó để giải thích cho bệnh nhân. Bác sĩ quyết định bước tiếp theo. Nhóm chưa khảo sát mức sẵn sàng chi trả của phòng khám Việt Nam.”</p>
+<table>
+<thead>
+<tr>
+  <th>Bằng chứng</th>
+  <th>Số liệu có thể trích dẫn</th>
+  <th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a target="_blank" rel="noopener" href="https://cdn.who.int/media/docs/default-source/country-profiles/oral-health/oral-health-vnm-2022-country-profile.pdf">WHO · Việt Nam, trang 1</a></td>
+  <td>Ước tính năm 2019, <strong>46,5%</strong> trẻ 1–9 tuổi có sâu răng sữa chưa điều trị. <strong>28,0%</strong> người từ 5 tuổi có sâu răng vĩnh viễn chưa điều trị.</td>
+  <td>Cho thấy nhu cầu chăm sóc răng miệng. Hai nhóm tuổi có giao nhau, không cộng hai tỷ lệ.</td>
+</tr>
+<tr>
+  <td><a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/37634916/">ADA · Hoa Kỳ, 2023</a></td>
+  <td>Trong <strong>244</strong> nha sĩ trả lời, <strong>30%</strong> dùng nha khoa từ xa. Trong nhóm đã dùng, <strong>63%</strong> sử dụng hình thức không đồng bộ, tức hai bên có thể trao đổi ở các thời điểm khác nhau.</td>
+  <td>Có tiền lệ cho việc xem thông tin sau khi bệnh nhân cung cấp. Khảo sát này không đo mức sử dụng AI tại Việt Nam.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nếu thầy hỏi “Sao không gửi ảnh qua tin nhắn?”</strong> Điểm nhóm muốn kiểm chứng là giá trị của khung đánh dấu và lịch sử ảnh theo ca. Khi demo, mở ảnh gốc, chọn một vùng nghi ngờ rồi thay đổi ngưỡng điểm để bác sĩ đối chiếu. Bản hiện tại lưu trên cùng thiết bị, chưa đồng bộ từ xa.</p>
+<p><strong>Đo hiệu quả thế nào?</strong> Cho nha sĩ xem các ca tương đương có và không có khung AI, hoán đổi thứ tự giữa người đọc. So sánh thời gian xem mỗi ca, tỷ lệ bỏ sót và số cảnh báo sai với kết quả chuyên gia đã duyệt. Đây là thử nghiệm đề xuất.</p>
+</html>

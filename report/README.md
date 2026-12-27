@@ -1,5 +1,9 @@
 # DentalSelfie | Supervisor research report
 
+[08 · DentalSelfie feature guide by role and demo walkthroughs (Vietnamese)](08_TINH_NANG_DENTALSELFIE_VI.md)
+
+[07 · DentalSelfie RAG methodology, scoring and storage (Vietnamese)](07_RAG_DENTALSELFIE_VI.md)
+
 **29 November 2026 · Research and Android prototype checkpoint**
 
 ## 1. What can an oral photograph support?

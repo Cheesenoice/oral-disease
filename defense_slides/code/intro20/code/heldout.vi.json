@@ -1,0 +1,114 @@
+﻿[
+  {
+    "title": "Năm mô hình đạt kết quả nào trên tập test?",
+    "lead": "Nhóm giữ nguyên trọng số và cấu hình sau khi chọn mô hình trên tập validation. Mỗi cột điểm so sánh validation → test gốc.",
+    "widths": [
+      165,
+      164,
+      95,
+      218,
+      234
+    ],
+    "rows": [
+      [
+        "Nhãn",
+        "Nguồn test",
+        "Số ảnh",
+        "AP50",
+        "AP50–95"
+      ],
+      [
+        "Sâu răng",
+        "D1",
+        "326",
+        "94,12% → 92,69%",
+        "73,01% → 71,44%"
+      ],
+      [
+        "Vùng nướu",
+        "D2",
+        "160",
+        "96,00% → 96,16%",
+        "56,22% → 54,74%"
+      ],
+      [
+        "Cao răng cận",
+        "Oral Hygiene",
+        "18",
+        "81,11% → 97,93%",
+        "33,80% → 50,55%"
+      ],
+      [
+        "Cao răng toàn hàm",
+        "Singh868",
+        "122",
+        "52,26% → 38,63%",
+        "24,93% → 17,39%"
+      ],
+      [
+        "Chen chúc",
+        "GigiKita",
+        "790",
+        "70,53% → 72,50%",
+        "32,55% → 34,29%"
+      ],
+      [
+        "Khe thưa",
+        "Dental v1",
+        "478",
+        "60,68% → 56,76%",
+        "24,29% → 22,04%"
+      ]
+    ],
+    "end": "Ảnh nghi trùng có thể làm điểm chen chúc và cao răng cao hơn thực tế. Với cao răng, nhóm chỉ xét ảnh có khung tham chiếu.",
+    "notes": "Sau khi chốt cả năm mô hình, nhóm em giữ nguyên trọng số và chạy trên các tập test của từng nguồn. Thầy cô có thể đọc từ trái sang phải trong hai cột cuối. Với sâu răng và nướu, AP50 thay đổi dưới 1,5 điểm phần trăm. Chen chúc tăng 1,97 điểm, còn khe thưa giảm 3,92 điểm. Cao răng có hai hàng vì nhóm dùng cùng một mô hình cho hai kiểu ảnh. Trên ảnh toàn hàm, AP50 giảm 13,63 điểm. Điểm ảnh cận rất cao nhưng chỉ có 18 ảnh và phần lớn có dấu hiệu trùng. Vì vậy, nhóm kiểm tra thêm xem kết quả thay đổi thế nào khi loại các ảnh nghi trùng. Đây là phép đo trên máy tính bằng PyTorch, chưa đo độ chính xác của bản ONNX trên ảnh người dùng."
+  },
+  {
+    "title": "Kết quả test cho biết điều gì về năm mô hình?",
+    "lead": "Nhóm đối chiếu ảnh test với ảnh huấn luyện và validation để tìm ảnh nghi trùng. Kết quả phụ thuộc vào nguồn ảnh và cách lấy mẫu.",
+    "widths": [
+      170,
+      350,
+      356
+    ],
+    "rows": [
+      [
+        "Nhãn",
+        "Kết quả quan sát",
+        "Điều cần kiểm chứng"
+      ],
+      [
+        "Sâu răng",
+        "AP50 gần với mức validation.",
+        "Kiểm tra thêm ảnh tự chụp thiếu sáng."
+      ],
+      [
+        "Vùng nướu",
+        "Mọi ảnh test đều có vùng cần chú ý.",
+        "Đo tần suất báo nhầm trên nướu khỏe."
+      ],
+      [
+        "Cao răng cận",
+        "Nhiều ảnh có dấu hiệu trùng nguồn.",
+        "Còn quá ít ảnh để kết luận sau lọc."
+      ],
+      [
+        "Cao răng toàn hàm",
+        "AP50 thấp hơn trên ảnh cận.",
+        "Cần thêm ảnh toàn hàm độc lập."
+      ],
+      [
+        "Chen chúc",
+        "AP50 giảm khi loại ảnh nghi trùng.",
+        "Xác minh các ảnh có cùng bệnh nhân."
+      ],
+      [
+        "Khe thưa",
+        "AP50 ít thay đổi sau lọc.",
+        "Phân tích các khe nhỏ bị bỏ sót."
+      ]
+    ],
+    "end": "Bước tiếp theo là đánh giá trên ảnh điện thoại của những người chưa xuất hiện trong dữ liệu phát triển.",
+    "notes": "Em xin lưu ý rằng bảng trước trình bày kết quả trên tập test gốc. Nhóm đối chiếu tên ảnh và đặc trưng thị giác để tìm ảnh nghi trùng. Khi loại các ảnh này, điểm chen chúc giảm, còn điểm khe thưa gần như không đổi. Với cao răng, số ảnh còn lại quá ít để kết luận, nên nhóm chưa thể dùng điểm ảnh cận để dự báo hiệu quả trên điện thoại. Bộ lọc có thể loại nhầm những ảnh giống nhau và nhóm chưa xác minh được danh tính bệnh nhân giữa các tập. Tiếp theo, em xin mời bạn Việt Anh trình bày cách nhóm tối ưu mô hình trên Android."
+  }
+]

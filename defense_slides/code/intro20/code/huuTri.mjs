@@ -44,7 +44,7 @@ export function huuTri(p,lang,folder,img){
   text('Section',section+'     /     '+r.author,56,19,1100,36,21,true,teal)
   text('Page',String(p.slides.items.length),1200,19,48,36,20,true,teal,'center')
   text('Title',title,54,57,1176,66,title.length>51?40:45,true)
-  text('Lead',lead,56,123,1168,65,24,false,body)
+  if(n!==40)text('Lead',lead,56,123,1168,65,24,false,body)
   if(n===38){
    photo('sample5',56,196,407,333,1)
    text('Caption',r.crowdCaption,45,535,446,38,19,true,body,'center')
@@ -61,10 +61,12 @@ export function huuTri(p,lang,folder,img){
    text('Note',r.same,589,481,634,55,24,true,teal)
   }
   if(n===40){
-   photo('iop',122,190,450,260,2896/1944)
-   photo('sample6',697,190,450,260,1)
-   r.source.forEach((label,j)=>text('Source '+j,label,122+j*575,452,450,38,21,true,body,'center'))
-   flow(497,72)
+   img(s,{path:folder+'../../../report/figure/IOP_Dental_compare.png',alt:title,fit:'contain',position:{left:38,top:128,width:651,height:566.32}})
+   text('Lead',lead,725,134,490,114,25,false,body)
+   const steps=v.map((label,j)=>box(label,725,267+j*113,484,77,['start','accent','end'][j],23.33))
+   arrow(steps[0],steps[1],'bottom','top')
+   arrow(steps[1],steps[2],'bottom','top')
+   text('Ground truth',main,725,586,490,101,23,true,teal)
   }
   if(n===41){
    const rows=[0,1].map(k=>v.slice(3*k,3*k+3).map((x,j)=>box(x,56+412*j,192+k*135,344,70,['start','accent','end'][j],25)))
@@ -85,8 +87,8 @@ export function huuTri(p,lang,folder,img){
    text('Crop',r.crop,520,333,703,45,25,true)
    table(v,390,53,[354,174,175],1,520)
   }
-  text('Result',main,56,578,1172,55,main.length>85?24:26,true,teal)
-  text('Limits',detail,56,635,1168,67,22,false,body)
+  if(n!==40)text('Result',main,56,578,1172,55,main.length>85?24:26,true,teal)
+  if(n!==40)text('Limits',detail,56,635,1168,67,22,false,body)
   s.speakerNotes.text=[r.author,'',note,'','DentalSelfie RAG 88 · '+refs[i],'docs/reports/EXPERIMENT_REPRODUCTION_INDEX.md',n<40?'Notebooks 16.54, 16.55 · CROWDING_FIPDZ_ADDON_DUAL_VALIDATION_2026-11-21.md':'Notebooks 16.62, 16.64 · paper/ic2it2027/Spacing_IC2IT.pdf · Table 2'].join('\n')
  }
 }

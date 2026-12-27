@@ -1,0 +1,12 @@
+file,phash_distance,reason,nearest_split
+1bfdbf26fb3b9115c111.jpg,6,visual,val
+218618869dc4aa21b189.jpg,6,visual,val
+2bf655003f5f0558befb.jpg,6,visual,train
+34d22b1975201dadce10.jpg,6,visual,train
+5915074f703a535bdfee.jpg,6,visual,train
+68440119dec927187c5d.jpg,6,visual,train
+6ad4ec7f37220fea9ff5.jpg,6,visual,val
+76cc71f12b518fec4f51.jpg,6,visual,val
+b81775d2bd20e4120cf4.jpg,4,visual,train
+d52e4f0c73c7951a788c.jpg,6,visual,train
+dbf901ece5f02a1ea9c5.jpg,6,visual,train

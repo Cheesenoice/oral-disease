@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ScanChat } from './photo-chat';
+import { LocalReview, ScanRow } from './local-review';
 import { Activity, ArrowRight, CalendarDays, Check, ClipboardList, Clock3, MessageSquare, Sparkles, UserRound, UserRoundCheck } from 'lucide-react';
 import { eventLabels, serviceInfo, slots, statusOf, taken, type Case, type State } from './model';
 import { findingsFor } from './findings';
-import { Empty, Intro, Photo, Primary, Row, Secondary, Section, TextLink } from './ui';
+import { Empty, Intro, Primary, Row, Secondary, Section, TextLink } from './ui';
 import { CaseReview } from './review';
 import { WeekSchedule } from './schedule';
 import type { Go, LocalCase, LocalScan, Perform, Role } from './main';
@@ -26,12 +26,20 @@ const byFilter = (entry: Case, filter: Filter) => {
 };
 
 export function Staff({ role, screen, state, go, perform, localScans, localCases, replyLocalCase }: { role: Exclude<Role,'patient'>; screen: string; state: State; go: Go; perform: Perform; localScans: LocalScan[]; localCases: LocalCase[]; replyLocalCase: (id: string, reply: string) => void }) {
-  const [filter, setFilter] = useState<Filter>(role === 'dentist' ? 'review' : 'all');
+  const [filter, setFilter] = useState<Filter>('all');
   const entry = state.cases.find(item => detailsRoute(item.id) === screen);
   const stats = (Object.keys(queueTitles) as Filter[]).map(id => ({
     id, label: queueTitles[id], value: state.cases.filter(item => byFilter(item, id)).length,
   }));
   if (entry) return <StaffCase role={role} entry={entry} state={state} perform={perform} go={go}/>;
+  if (role === 'dentist' && screen.startsWith('scan-')) {
+    const id = screen.slice('scan-'.length);
+    const scan = localScans.find(item => item.id === id);
+    const request = localCases.find(item => item.scanId === id);
+    if (!scan && !request) return <Empty title="Scan unavailable"><TextLink onClick={() => go('inbox')}>Return to queue</TextLink></Empty>;
+    return <LocalReview scan={scan} scans={localScans} request={request} onReply={text => request && replyLocalCase(request.id, text)}/>;
+  }
+  const scansOnly = localScans.filter(scan => !localCases.some(item => item.scanId === scan.id));
   if (screen === 'calendar' || screen.startsWith('calendar/')) {
     const initialDate = slots.find(slot => 'calendar/' + slot.date === screen)?.date;
     return <><Intro title="Weekly calendar">Clinic time · Ho Chi Minh City</Intro>
@@ -54,12 +62,12 @@ export function Staff({ role, screen, state, go, perform, localScans, localCases
     </Intro>
     <div className="list calendar-shortcut"><Row icon={<CalendarDays size={20}/>} title="Weekly calendar"
       subtitle="View time slots and open a patient’s visit." onClick={() => go('calendar')}/></div>
-    {role === 'dentist' && localScans.length > 0 && <Section title="On-device scan inbox">
-      <div className="list">{localScans.map(scan => <LocalScanCard key={scan.id} scan={scan}/>)}</div>
+    {role === 'dentist' && localCases.length > 0 && <Section title="Shared for review">
+      <div className="list">{localCases.map(item => <ScanRow key={item.id} request={item}
+        scan={localScans.find(scan => scan.id === item.scanId)} open={() => go('scan-' + item.scanId)}/>)}</div>
     </Section>}
-    {role === 'dentist' && localCases.length > 0 && <Section title="Consented local reviews">
-      <div className="list">{localCases.map(item => <LocalCaseReviewCard key={item.id} entry={item}
-        scan={localScans.find(scan => scan.id === item.scanId)} onReply={reply => replyLocalCase(item.id, reply)}/>)}</div>
+    {role === 'dentist' && scansOnly.length > 0 && <Section title="On-device scans">
+      <div className="list">{scansOnly.map(scan => <ScanRow key={scan.id} scan={scan} open={() => go('scan-' + scan.id)}/>)}</div>
     </Section>}
     {role === 'manager' && <section className="metric"><Activity size={22}/><div><strong>{attended}<span> / {photoCases.length}</span></strong>
       <p>Photo cases with a completed visit</p><small>Across all photo cases in this demo.</small></div></section>}
@@ -73,56 +81,20 @@ export function Staff({ role, screen, state, go, perform, localScans, localCases
           .filter(finding => item.published?.[finding.id]?.box).length, 0)} detector boxes adjusted in signed reviews.</p>
       </div>
     </Section>}
-    <Section title={role === 'manager' ? 'Queues' : 'Filter cases'}>
+    {(role !== 'dentist' || state.cases.length > 0 || !localScans.length && !localCases.length) &&
+    <Section title={role === 'manager' ? 'Queues' : role === 'dentist' ? 'Other cases' : 'Filter cases'}>
       <div className="chips">{stats.filter(item => role === 'manager' || (role === 'dentist' ? ['all','review','attended'].includes(item.id)
         : ['all','booking','callbacks','attended'].includes(item.id))).map(item => <button type="button" key={item.id} aria-pressed={filter === item.id}
           onClick={() => setFilter(item.id)}>{item.label} <span>{item.value}</span></button>)}</div>
       {list.length ? <div className="list">{list.map(item => <Row key={item.id} icon={<UserRound size={19}/>} title={item.name}
         subtitle={<>{item.id} · {statusOf(item)}{item.priority && role !== 'reception' ? ' · Priority' : ''}</>}
         onClick={() => go(detailsRoute(item.id))}/>)}</div> : <Empty title="No cases in this queue"/>}
-    </Section>
+    </Section>}
     {role === 'manager' && <Section title="Appointment availability"><div className="list">{slots.map(slot =>
       <Row key={slot.id} icon={<Clock3 size={18}/>} title={slot.day + ' · ' + slot.time}
         subtitle={state.blocked.includes(slot.id) ? 'Closed · Tap to open' : taken(state, slot.id) ? 'Confirmed' : 'Available · Tap to close'}
         onClick={() => { if (!taken(state, slot.id) || state.blocked.includes(slot.id)) perform({ type: 'block', slot: slot.id }); }}/>)}</div></Section>}
   </>;
-}
-
-function LocalCaseReviewCard({ entry, scan, onReply }: { entry: LocalCase; scan?: LocalScan; onReply: (reply: string) => void }) {
-  const [reply, setReply] = useState(entry.reply);
-  const [saved, setSaved] = useState(false);
-  return <article className="callout" style={{ display: 'block' }}>
-    <strong>{entry.id} · {new Date(entry.createdAt).toLocaleString()}</strong>
-    {scan && <div style={{ position: 'relative', marginTop: 10 }}>
-      <img src={scan.image} alt="Patient-consented dental photo" style={{ width: '100%', borderRadius: 12 }}/>
-      {scan.boxes.map((box, index) => <span key={index} style={{ position: 'absolute', left: `${box.x*100}%`, top: `${box.y*100}%`, width: `${box.w*100}%`, height: `${box.h*100}%`, border: '2px solid #e86f5d', pointerEvents: 'none' }}/>)}</div>}
-    <p><strong>Patient question</strong><br/>{entry.question}</p>
-    <div className="form local-review-reply">
-      <label htmlFor={'local-reply-' + entry.id}>Dentist reply</label>
-      <textarea id={'local-reply-' + entry.id} rows={3} value={reply} placeholder="Write a short reply for the patient."
-        onChange={event => { setReply(event.target.value); setSaved(false); }}/>
-      <button type="button" className="text-link" disabled={!reply.trim()}
-        onClick={() => { if (reply.trim()) { onReply(reply.trim()); setSaved(true); } }}>Save reply on this device</button>
-    </div>
-    {saved && <p role="status">Reply saved. The patient can reopen this case on this device.</p>}
-    {!scan && <p role="alert">The linked photo has been removed from local storage.</p>}
-  </article>;
-}
-
-function LocalScanCard({ scan }: { scan: LocalScan }) {
-  const storageKey = 'dentalselfie.dentist-notes.v1';
-  const [note, setNote] = useState(() => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}')[scan.id] ?? ''; } catch { return ''; } });
-  const [saved, setSaved] = useState(false);
-  return <article className="callout" style={{ display: 'block' }}>
-    <strong>{scan.group === 'disease' ? 'Dental health' : 'Smile alignment'} · {new Date(scan.createdAt).toLocaleString()}</strong>
-    <div style={{ position: 'relative', marginTop: 10 }}><img src={scan.image} alt="Locally analyzed patient photo" style={{ width: '100%', borderRadius: 12 }}/>
-      {scan.boxes.map((box, i) => <span key={i} aria-label={`${box.label} ${Math.round(box.score*100)}%`} style={{ position: 'absolute', left: `${box.x*100}%`, top: `${box.y*100}%`, width: `${box.w*100}%`, height: `${box.h*100}%`, border: '2px solid #e86f5d', pointerEvents: 'none' }}/>)}</div>
-    <ul>{scan.boxes.map((box, i) => <li key={i}>{box.label} · {Math.round(box.score*100)}% model score</li>)}</ul>
-    <ScanChat photo={scan.image} boxes={scan.boxes}/>
-    <label>Dentist note<textarea rows={2} value={note} onChange={event => { setNote(event.target.value); setSaved(false); }}/></label>
-    <button type="button" className="text-link" onClick={() => { try { const all = JSON.parse(localStorage.getItem(storageKey) || '{}'); all[scan.id] = note; localStorage.setItem(storageKey, JSON.stringify(all)); setSaved(true); } catch { setSaved(false); } }}>Save local note</button>
-    {saved && <p role="status">Note saved on this device.</p>}
-  </article>;
 }
 
 function StaffCase({ role, entry, state, perform, go }: { role: Exclude<Role,'patient'>; entry: Case; state: State; perform: Perform; go: Go }) {
@@ -151,7 +123,7 @@ function StaffCase({ role, entry, state, perform, go }: { role: Exclude<Role,'pa
         event.preventDefault();
         const reply = String(new FormData(event.currentTarget).get('reply')).trim();
         if (reply) perform({ type: 'review', id: entry.id, reply, requestPhoto: false });
-      }}><label>Your reply<textarea name="reply" required defaultValue={entry.reply}/></label>
+      }}><label>Your reply<textarea name="reply" placeholder="Answer the patient’s question…" required defaultValue={entry.reply}/></label>
         <Primary>Sign and send reply</Primary></form>
     </Section>}
     {(role === 'manager' || role === 'dentist') && <Section title="Assignment">

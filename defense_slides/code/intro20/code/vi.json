@@ -237,7 +237,7 @@
       ],
       "topic": "Bốn vai trò trong bản trình diễn",
       "detail": "Bệnh nhân gửi yêu cầu, nha sĩ xem ảnh, lễ tân xếp lịch và quản lý theo dõi tiến độ. Nhóm minh họa cả quy trình trên một thiết bị Android.",
-      "notes": "Quản lý có thể phân công và mở hoặc đóng khung giờ. Số 0/0 trong ảnh nghĩa là chưa có ca ảnh phù hợp để tính tỷ lệ. Không diễn giải thành chỉ số hiệu quả lâm sàng."
+      "notes": "Quản lý có thể phân công và mở hoặc đóng khung giờ. Số 0/0 trong ảnh nghĩa là chưa có ca ảnh phù hợp để tính tỷ lệ. Không diễn giải thành chỉ số hiệu quả lâm sàng. Sau phần giới thiệu các màn hình, em xin trình diễn trực tiếp một ca từ lúc chụp ảnh đến khi bác sĩ xem lại."
     }
   ],
   "datasets": [

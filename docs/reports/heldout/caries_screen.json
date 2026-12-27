@@ -1,0 +1,32 @@
+{
+  "task": "caries",
+  "source": "caries_screen",
+  "weights": "data/runs/E1_full_v4/experiments/E1_caries_seed42/weights/best.pt",
+  "sha256": "f9430665d7aae18b7d112beaf55921686784e804464e13aa10b6391c96c5e345",
+  "protocol": {
+    "imgsz": 640,
+    "batch": 8,
+    "workers": 0,
+    "device": "cpu",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "augment": false,
+    "split": "test",
+    "plots": false,
+    "verbose": false
+  },
+  "torch": "2.11.0+cpu",
+  "ultralytics": "8.4.183",
+  "images": 315,
+  "positive": 311,
+  "boxes": 922,
+  "metrics": {
+    "metrics/precision(B)": 0.8637511419812471,
+    "metrics/recall(B)": 0.8731019522776573,
+    "metrics/mAP50(B)": 0.9252439497207346,
+    "metrics/mAP50-95(B)": 0.7123320883175124,
+    "fitness": 0.7123320883175124
+  }
+}

@@ -30,7 +30,7 @@ class GeminiChat(private val activity: Activity, private val web: WebView) {
     private val prompt by lazy { activity.assets.open("dental-chat.txt").bufferedReader().use { it.readText() } }
 
     private fun store() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-    private fun save(value: String) {
+    private fun encrypt(value: String, alias: String, scope: String? = null): String {
         val secret = store().getKey(alias, null) as? SecretKey ?: KeyGenerator
             .getInstance("AES", "AndroidKeyStore").apply {
                 init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
@@ -38,21 +38,53 @@ class GeminiChat(private val activity: Activity, private val web: WebView) {
             }.generateKey()
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, secret)
+        if (scope != null) cipher.updateAAD(scope.toByteArray())
         val encrypted = cipher.iv + cipher.doFinal(value.toByteArray())
-        check(prefs.edit().putString("key", Base64.encodeToString(encrypted, Base64.NO_WRAP)).commit())
+        return Base64.encodeToString(encrypted, Base64.NO_WRAP)
     }
 
-    private fun readKey(): String {
-        val bytes = Base64.decode(requireNotNull(prefs.getString("key", null)), Base64.NO_WRAP)
+    private fun save(value: String) {
+        check(prefs.edit().putString("key", encrypt(value, alias)).commit())
+    }
+
+    private fun readKey() = decrypt(requireNotNull(prefs.getString("key", null)), alias)
+
+    private fun decrypt(value: String, alias: String, scope: String? = null): String {
+        val bytes = Base64.decode(value, Base64.NO_WRAP)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.DECRYPT_MODE, store().getKey(alias, null), GCMParameterSpec(128, bytes, 0, 12))
+        if (scope != null) cipher.updateAAD(scope.toByteArray())
         return String(cipher.doFinal(bytes, 12, bytes.size - 12), Charsets.UTF_8)
     }
 
+    private val history = LocalHistoryStore(activity)
+    private val chatAlias = "DentalSelfie.ScanChat.v1"
+
+    @JavascriptInterface fun loadChat(scope: String): String = runCatching {
+        val data = history.chat(scope) ?: return ""
+        decrypt(data, chatAlias, scope)
+    }.getOrDefault("error")
+
+    @JavascriptInterface fun saveChat(scope: String, json: String): Boolean = runCatching {
+        require(json.length <= 240000)
+        history.writeChat(scope, if (json.isEmpty()) null else encrypt(json, chatAlias, scope))
+    }.getOrDefault(false)
+
     @JavascriptInterface fun configured() = prefs.contains("key")
     @JavascriptInterface fun settings() = activity.runOnUiThread {
+        fun dp(value: Int) = (value * activity.resources.displayMetrics.density).toInt()
+        val teal = android.graphics.Color.rgb(17, 97, 84)
         val input = EditText(activity).apply {
             hint = "Paste API key"
+            setTextColor(android.graphics.Color.rgb(25, 53, 47))
+            setHintTextColor(android.graphics.Color.rgb(92, 115, 106))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = dp(13).toFloat()
+                setColor(android.graphics.Color.rgb(248, 251, 249))
+                setStroke(dp(1), teal)
+            }
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            isSingleLine = true
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             isSaveEnabled = false
             if (android.os.Build.VERSION.SDK_INT >= 26) importantForAutofill = android.view.View.IMPORTANT_FOR_AUTOFILL_NO
@@ -60,7 +92,10 @@ class GeminiChat(private val activity: Activity, private val web: WebView) {
         val status = if (configured()) "Key saved. Paste a new key to replace it." else "No key saved."
         val dialog = AlertDialog.Builder(activity).setTitle("AI chat settings")
             .setMessage("$status\nEncrypted on this device. Anyone using this app can spend your API quota.")
-            .setView(input).setPositiveButton("Save", null).setNegativeButton("Cancel", null)
+            .setView(android.widget.FrameLayout(activity).apply {
+                setPadding(dp(22), dp(12), dp(22), dp(6))
+                addView(input)
+            }).setPositiveButton("Save", null).setNegativeButton("Cancel", null)
             .setNeutralButton("Remove key") { _, _ ->
                 prefs.edit().clear().apply()
                 runCatching { store().deleteEntry(alias) }
@@ -96,15 +131,21 @@ class GeminiChat(private val activity: Activity, private val web: WebView) {
         if (jpeg.isNotEmpty()) content.getJSONArray("parts").put(JSONObject().put("inlineData",
             JSONObject().put("mimeType", "image/jpeg").put("data", jpeg)))
         val schema = JSONObject("""{
-          "type":"OBJECT","required":["answer","context"],"properties":{
+          "type":"OBJECT","required":["answer","language","evidenceIds","context"],"properties":{
             "answer":{"type":"STRING"},
-            "context":{"type":"OBJECT","required":["imageAnalysis","modelAnalysis","conversation","requestedLanguage"],
+            "language":{"type":"STRING","enum":["vi","en","other"]},
+            "evidenceIds":{"type":"ARRAY","items":{"type":"STRING"}},
+            "context":{"type":"OBJECT","required":["imageAnalysis","modelAnalysis","conversation","requestedLanguage","regions"],
               "properties":{"imageAnalysis":{"type":"STRING"},"modelAnalysis":{"type":"STRING"},"conversation":{"type":"STRING"},
+                "regions":{"type":"ARRAY","items":{"type":"OBJECT","required":["area","arch","toothGroup","observation"],
+                  "properties":{"area":{"type":"INTEGER"},"arch":{"type":"STRING","enum":["upper","lower","unknown"]},
+                  "toothGroup":{"type":"STRING","enum":["incisor","canine","premolar","molar","multiple","unknown"]},
+                  "observation":{"type":"STRING"}}}},
                 "requestedLanguage":{"type":"STRING"}}}
           }}""")
         val request = JSONObject().put("systemInstruction", parts(prompt))
             .put("contents", JSONArray().put(content))
-            .put("generationConfig", JSONObject().put("maxOutputTokens", 3072)
+            .put("generationConfig", JSONObject().put("maxOutputTokens", 6144)
                 .put("responseMimeType","application/json").put("responseSchema",schema))
         val conn = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent").openConnection() as HttpsURLConnection
         try {

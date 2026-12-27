@@ -69,10 +69,18 @@ class ClinicActivity : Activity() {
             allowFileAccess = false
             allowContentAccess = false
         }
-        clinic.addJavascriptInterface(LocalInferenceBridge(), "DentalSelfieNative")
+        clinic.addJavascriptInterface(inference, "DentalSelfieNative")
         clinic.addJavascriptInterface(GeminiChat(this, clinic), "DentalChat")
         clinic.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val uri = request.url
+                if (request.isForMainFrame && request.hasGesture() && uri.scheme == "https" &&
+                    uri.authority in setOf("pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov", "www.nidcr.nih.gov",
+                        "my.clevelandclinic.org", "www.nhs.uk", "www.aapd.org", "www.efp.org", "pure.rug.nl")) {
+                    runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)) }
+                        .onFailure { android.widget.Toast.makeText(this@ClinicActivity, "No browser available", android.widget.Toast.LENGTH_SHORT).show() }
+                    return true
+                }
                 return request.url.toString().substringBefore('#') != "$origin/"
             }
 
@@ -83,7 +91,8 @@ class ClinicActivity : Activity() {
                     path.split('/').all { it.matches(Regex("[a-zA-Z0-9_.-]+")) && it != ".." }) {
                     val mime = when (path.substringAfterLast('.')) {
                         "html" -> "text/html"
-                        "js" -> "application/javascript"
+                        "js", "mjs" -> "application/javascript"
+                        "pdf" -> "application/pdf"
                         "css" -> "text/css"
                         "svg" -> "image/svg+xml"
                         "png" -> "image/png"
@@ -128,11 +137,51 @@ class ClinicActivity : Activity() {
         }
     }
 
+    private val inference by lazy { LocalInferenceBridge() }
+
+    override fun onDestroy() {
+        inference.close()
+        super.onDestroy()
+    }
+
     private inner class LocalInferenceBridge {
         private val worker = Executors.newSingleThreadExecutor()
         private val main = Handler(Looper.getMainLooper())
         private val detector by lazy { DentalDetector(applicationContext) }
         private val history by lazy { LocalHistoryStore(applicationContext) }
+
+        fun close() {
+            worker.execute { detector.close() }
+            worker.shutdown()
+        }
+
+        @JavascriptInterface
+        fun reviewScan(id: String, modelId: String, token: String) {
+            if (!token.matches(Regex("[0-9]{1,16}"))) return
+            worker.execute {
+                val result = runCatching {
+                    val entry = history.list().first { it.id == id }
+                    val group = if (entry.group == "disease") DentalModels.all.take(3) else DentalModels.all.drop(3)
+                    val model = group.first { it.id == modelId }
+                    val image = BitmapFactory.decodeFile(File(filesDir, "cases/${entry.image}").absolutePath)
+                        ?: error("Saved photo unavailable")
+                    try {
+                        val boxes = JSONArray()
+                        detector.predict(model, image, review = true).sortedByDescending { it.score }.forEach { f ->
+                            boxes.put(JSONObject().apply {
+                                put("model", model.id); put("label", model.title); put("score", f.score.toDouble())
+                                put("x", f.bounds.left / image.width); put("y", f.bounds.top / image.height)
+                                put("w", f.bounds.width() / image.width); put("h", f.bounds.height() / image.height)
+                            })
+                        }
+                        JSONObject().put("boxes", boxes).put("threshold", (model.displayThreshold * 100).toInt())
+                    } finally { image.recycle() }
+                }.getOrElse { JSONObject().put("error", true) }
+                main.post {
+                    if (!isDestroyed) clinic.evaluateJavascript("window.onScanReview?.('$token',$result)", null)
+                }
+            }
+        }
 
         @JavascriptInterface
         fun analyzeImage(dataUrl: String, group: String, callback: String) {
@@ -196,6 +245,12 @@ class ClinicActivity : Activity() {
 
     @Deprecated("Uses WebView history on Android back")
     override fun onBackPressed() {
+        clinic.evaluateJavascript("""(function(){const sheet=document.querySelector('dialog.photo-chat[open]');if(!sheet)return false;const back=sheet.querySelector('.ev-reader header button');if(back)back.click();else sheet.close();return true})()""") { handled ->
+            if (handled != "true") navigateBack()
+        }
+    }
+
+    private fun navigateBack() {
         clinic.evaluateJavascript("""(function(){var close=document.querySelector('[role="dialog"] [aria-label="Close"]');if(close){close.click();return true}return false})()""") { closed ->
             if (closed != "true") {
                 if (clinic.canGoBack()) clinic.goBack() else finish()

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Layers, Sparkles } from 'lucide-react';
 import { ChatSheet } from './chat-sheet';
+import { describeArea } from './chat-evidence';
 import { answerAboutFinding, sampleThreshold } from './finding-assistant';
 import { findingsFor, reviseAreas, retakeGuides, type Box, type Retake, type Revisions } from './findings';
 import { eventLabels, type Case } from './model';
@@ -96,6 +97,7 @@ export function CaseReview({ entry, perform }: { entry: Case; perform: Perform }
             onChange={event => setOpacity(Number(event.target.value))}/></label>}
         </> : <p>Attribution unavailable for this finding.</p>}</details>
         <ChatSheet photo={media('mouth')} key={active.id + ':' + active.box.join(',')} title="Ask AI about this finding" subject="finding"
+          detections={[describeArea(active, active.number - 1)]}
           context={'Demo area ' + active.number + ': ' + active.label + ', model score ' + (active.score ?? 'unavailable')}
           prompts={[
             'Why is this region marked?',
@@ -142,7 +144,7 @@ export function CaseReview({ entry, perform }: { entry: Case; perform: Perform }
             : '') + 'You can request a visit to discuss your concern and the next steps.');
           setPreview(false);
         }}><Sparkles size={16}/> Draft a reply</TextLink>
-        <label>Dentist’s reply<textarea rows={3} value={note} onChange={event => {setNote(event.target.value);setPreview(false);}} maxLength={1000}/></label>
+        <label>Dentist’s reply<textarea rows={3} placeholder="Explain the findings and next steps…" value={note} onChange={event => {setNote(event.target.value);setPreview(false);}} maxLength={1000}/></label>
         <TextLink onClick={() => {
           if (perform({ type: 'reviewDraft', id: entry.id, note, revisions, observation: added, areaId: active?.id })) setNotice('Review draft saved.');
         }}>Save review draft</TextLink>

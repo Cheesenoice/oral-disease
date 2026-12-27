@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 
-OUTPUT = Path(__file__).resolve().parents[1] / 'figure/flowcharts_vi'
+OUTPUT = Path(__file__).resolve().parents[1] / 'vie/figures/flowcharts'
 WIDTH = 1600
 CARD_HEIGHT = 164
 ROW_HEIGHT = 237

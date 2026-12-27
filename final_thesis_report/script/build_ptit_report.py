@@ -27,17 +27,21 @@ DEFAULT_TEMPLATE = (
     Path.home() / 'Desktop/skillset/gen_report/mẫu gốc - Báo cáo thực tập tốt nghiệp.docx'
 )
 COVER_LOGO = HERE / 'references/ptit-logo.png'
-OUTPUT = HERE / 'output/DentalSelfie_PTIT_Report_EN.docx'
-VI_OUTPUT = HERE / 'output/DentalSelfie_PTIT_Report_VI.docx'
-ASSIGNMENT_OUTPUT = HERE / 'output/DentalSelfie_Task_Assignment.docx'
+OUTPUT = HERE / 'en/DentalSelfie_PTIT_Report_EN.docx'
+VI_OUTPUT = HERE / 'vie/DentalSelfie_PTIT_Report_VI.docx'
+ASSIGNMENT_OUTPUT = HERE / 'vie/forms/DentalSelfie_Task_Assignment.docx'
 legacy.TEXT_W = 16 / 2.54
 legacy.MID_BLUE = '000000'
 HEADING_STYLES = {1: 'PTIT Chapter', 2: 'PTIT Section', 3: 'PTIT Subsection'}
 VI_NAMES = ('HUỲNH HỮU TRÍ', 'NGUYỄN VIỆT ANH', 'ĐINH TRÍ TÀI')
+EN_NAMES = ('HUYNH HUU TRI', 'NGUYEN VIET ANH', 'DINH TRI TAI')
 VI_SUPERVISOR = 'TS. NGUYỄN MINH TUẤN'
 VI_COHORT = '2022–2026'
 VI_TOPIC = ('Xây dựng ứng dụng di động tích hợp AI để sàng lọc các vấn đề răng miệng '
             'và theo dõi sức khỏe')
+EN_SUPERVISOR = 'Nguyen Minh Tuan, Ph.D.'
+EN_TOPIC = ('Development of an AI-Integrated Mobile Application for Oral Disease Screening '
+            'and Health Monitoring')
 
 
 def element(parent, tag, **attrs):
@@ -91,7 +95,7 @@ def section_geometry(section):
     section.header_distance = section.footer_distance = Cm(1)
 
 
-def section(doc, label='', fmt=None, start=None, *, vietnamese=False):
+def section(doc, label='', fmt=None, start=None, *, vietnamese=False, english_thesis=False):
     sec = doc.add_section(WD_SECTION.NEW_PAGE)
     section_geometry(sec)
     for tag in ('pgBorders', 'pgNumType'):
@@ -115,15 +119,16 @@ def section(doc, label='', fmt=None, start=None, *, vietnamese=False):
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
             p.paragraph_format.tab_stops.add_tab_stop(Cm(16), WD_TAB_ALIGNMENT.RIGHT)
             p.paragraph_format.space_after = Pt(0)
-        report_title = 'Đồ án tốt nghiệp Đại học' if vietnamese else 'Undergraduate Graduation Project'
-        team_name = 'Nhóm E11' if vietnamese else 'Team DentalSelfie'
+        report_title = ('Đồ án tốt nghiệp Đại học' if vietnamese else
+                        'Undergraduate Graduation Project')
+        team_name = 'Nhóm E11' if vietnamese else 'Team E11' if english_thesis else 'Team DentalSelfie'
         legacy.set_font(header.add_run(f'{report_title}\t{label}'), 10)
         legacy.set_font(footer.add_run(f'{team_name}\t'), 10)
         legacy.add_field(footer, 'PAGE')
     return sec
 
 
-def add_spine(paragraph):
+def add_spine(paragraph, *, english=False):
     """Place the outer-cover spine in the binding margin."""
     width, height = 156, 3140
     spine = Image.new('RGB', (width, height), 'white')
@@ -132,15 +137,18 @@ def add_spine(paragraph):
     font_dir = Path('C:/Windows/Fonts')
     regular = ImageFont.truetype(str(font_dir / 'times.ttf'), 42)
     small = ImageFont.truetype(str(font_dir / 'timesbd.ttf'), 38)
-    for text, y in (('\n'.join(VI_NAMES), 690), ('CHUYÊN NGÀNH: CÔNG NGHỆ THÔNG TIN', 1700),
-                    (VI_COHORT, 2410)):
+    names = EN_NAMES if english else VI_NAMES
+    major = 'MAJOR: INFORMATION TECHNOLOGY' if english else 'CHUYÊN NGÀNH: CÔNG NGHỆ THÔNG TIN'
+    cohort = '2022–2026' if english else VI_COHORT
+    for text, y in (('\n'.join(names), 690), (major, 1700), (cohort, 2410)):
         bounds = draw.multiline_textbbox((0, 0), text, font=regular, spacing=2, align='center')
         label = Image.new('RGB', (ceil(bounds[2] - bounds[0]) + 8, ceil(bounds[3] - bounds[1]) + 8), 'white')
         ImageDraw.Draw(label).multiline_text((4 - bounds[0], 4 - bounds[1]), text, font=regular,
                                             fill='black', spacing=2, align='center')
         label = label.transpose(Image.Transpose.ROTATE_270)
         spine.paste(label, ((width - label.width) // 2, y - label.height // 2))
-    draw.multiline_text((width // 2, 2840), 'TP.\nHCM\n2026', font=small, fill='black', anchor='mm', align='center')
+    city = 'HCMC\n2026' if english else 'TP.\nHCM\n2026'
+    draw.multiline_text((width // 2, 2840), city, font=small, fill='black', anchor='mm', align='center')
     png = BytesIO()
     spine.save(png, 'PNG')
     png.seek(0)
@@ -163,31 +171,37 @@ def add_spine(paragraph):
     inline.insert(inline.index(inline.find(qn('wp:docPr'))), OxmlElement('wp:wrapNone'))
 
 
-def cover(doc, samples, inner=False, *, vietnamese=False):
-    institution = ('BỘ KHOA HỌC VÀ CÔNG NGHỆ',
-                   'HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG',
-                   'CƠ SỞ TẠI THÀNH PHỐ HỒ CHÍ MINH') if vietnamese else CONFIG['institution'][:3]
-    faculty = 'KHOA CÔNG NGHỆ THÔNG TIN 2' if vietnamese else CONFIG['institution'][3]
-    cover_lines = ((60, institution[0]), (61, institution[1]), (63, '------------------------------')) if vietnamese else zip(
+def cover(doc, samples, inner=False, *, vietnamese=False, english_thesis=False):
+    qd449 = vietnamese or english_thesis
+    institution = (('BỘ KHOA HỌC VÀ CÔNG NGHỆ',
+                    'HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG',
+                    'CƠ SỞ TẠI THÀNH PHỐ HỒ CHÍ MINH') if vietnamese else
+                   ('MINISTRY OF SCIENCE AND TECHNOLOGY',
+                    'POSTS AND TELECOMMUNICATIONS INSTITUTE OF TECHNOLOGY',
+                    'HO CHI MINH CITY CAMPUS') if english_thesis else CONFIG['institution'][:3])
+    faculty = 'KHOA CÔNG NGHỆ THÔNG TIN 2' if vietnamese else (
+        'FACULTY OF INFORMATION TECHNOLOGY 2' if english_thesis else CONFIG['institution'][3])
+    cover_lines = ((60, institution[0]), (61, institution[1]), (63, '------------------------------')) if qd449 else zip(
         (60, 61, 62, 62, 63), (*institution, faculty, '------------------------------'))
     for index, value in cover_lines:
         p = doc.add_paragraph()
         p._p.insert(0, deepcopy(samples[index]._p.pPr))
         p.paragraph_format.line_spacing = 1
-        p.paragraph_format.space_before = Pt((39 if inner else 52) if vietnamese and index == 60 else
+        p.paragraph_format.space_before = Pt((39 if inner else 52) if qd449 and index == 60 else
                                              12 if index == 60 else 0)
         p.paragraph_format.space_after = Pt(2)
-        legacy.set_font(p.add_run(value), 16 if vietnamese and index in (61, 62) else
+        legacy.set_font(p.add_run(value), 15 if english_thesis and index == 61 else
+                        16 if vietnamese and index in (61, 62) else
                         13 if index == 61 else 14, bold=True)
-        if index == 60 and vietnamese and not inner:
-            add_spine(p)
+        if index == 60 and qd449 and not inner:
+            add_spine(p, english=english_thesis)
         if index == 60:
             p.paragraph_format.page_break_before = inner
             # Keep the sample's thin frame at its original distances from the paper edges.
             frame = deepcopy(samples[index]._p.xpath('.//w:pict')[-1])
             rect = frame[0]
             rect.set('id', '_x0000_s2102' if inner else '_x0000_s2101')
-            if vietnamese:
+            if qd449:
                 # Page-relative frame bounds measured from QD 449, samples 1 and 2.
                 left, top, width, height = (2.30, 2.61, 17.24, 24.87) if inner else (3.42, 2.94, 16.43, 25.27)
                 geometry = (f'margin-left:{Cm(left).pt:.2f}pt;margin-top:{Cm(top).pt:.2f}pt;'
@@ -204,7 +218,9 @@ def cover(doc, samples, inner=False, *, vietnamese=False):
     logo.paragraph_format.space_after = Pt(19)
     logo.add_run().add_picture(str(COVER_LOGO), width=Pt(94.2))
     titles = ('ĐỒ ÁN', 'TỐT NGHIỆP ĐẠI HỌC') if vietnamese else (
+        ('UNDERGRADUATE', 'GRADUATION PROJECT') if english_thesis else (
         'UNDERGRADUATE', 'GRADUATION PROJECT')
+        )
     for index, title in zip((67, 68), titles):
         p = doc.add_paragraph()
         p._p.insert(0, deepcopy(samples[index]._p.pPr))
@@ -212,7 +228,7 @@ def cover(doc, samples, inner=False, *, vietnamese=False):
         p.paragraph_format.space_before = Pt(0)
         p.paragraph_format.space_after = Pt(0)
         legacy.set_font(p.add_run(title), 36, bold=True)
-    if not vietnamese:
+    if not vietnamese and not english_thesis:
         major = doc.add_paragraph()
         major.alignment = WD_ALIGN_PARAGRAPH.CENTER
         major.paragraph_format.space_before = Pt(6)
@@ -222,14 +238,22 @@ def cover(doc, samples, inner=False, *, vietnamese=False):
     p.paragraph_format.left_indent = Cm(0.9)
     p.paragraph_format.right_indent = Cm(0.8)
     p.paragraph_format.space_before = Pt(31)
-    topic = VI_TOPIC if vietnamese else CONFIG['research_topic']
+    topic = VI_TOPIC if vietnamese else EN_TOPIC if english_thesis else CONFIG['research_topic']
     legacy.set_font(p.add_run('Đề tài: ' if vietnamese else 'Research topic: '), 16, bold=True, italic=True)
     legacy.set_font(p.add_run(f'“{topic.upper()}”'), 16, bold=True)
-    if vietnamese:
-        for i, line in enumerate((f'Giáo viên hướng dẫn: {VI_SUPERVISOR}',
-                                  'Nhóm sinh viên thực hiện:',
-                                  *(f"Mã SV: {student['student_id']}\tHọ và tên: {name}"
-                                    for name, student in zip(VI_NAMES, CONFIG['students'], strict=True)))):
+    if vietnamese or english_thesis:
+        if english_thesis:
+            names = EN_NAMES
+            supervisor = EN_SUPERVISOR
+            lines = (f'Supervisor: {supervisor}', 'Student team:',
+                     *(f"Student ID: {student['student_id']}\tName: {name}"
+                       for name, student in zip(names, CONFIG['students'], strict=True)))
+        else:
+            names = VI_NAMES
+            lines = (f'Giáo viên hướng dẫn: {VI_SUPERVISOR}', 'Nhóm sinh viên thực hiện:',
+                     *(f"Mã SV: {student['student_id']}\tHọ và tên: {name}"
+                       for name, student in zip(names, CONFIG['students'], strict=True)))
+        for i, line in enumerate(lines):
             item = doc.add_paragraph()
             item.paragraph_format.left_indent = Cm(0.9)
             item.paragraph_format.tab_stops.add_tab_stop(Cm(7.3))
@@ -254,11 +278,12 @@ def cover(doc, samples, inner=False, *, vietnamese=False):
         legacy.set_font(p.add_run(f'{label}\t:\t{value}'), 13, bold=True)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt((162 if inner else 141) if vietnamese else 91)
+    p.paragraph_format.space_before = Pt((162 if inner else 141) if qd449 else 91)
     month_year = CONFIG['report_date'].split(' ', 1)[1]
-    if vietnamese:
+    if vietnamese or english_thesis:
         date = datetime.strptime(CONFIG['report_date'].title(), '%d %B %Y')
-        location_date = f'TP. HỒ CHÍ MINH, NĂM {date.year}'
+        location_date = (f'HO CHI MINH CITY, {date.year}' if english_thesis else
+                         f'TP. HỒ CHÍ MINH, NĂM {date.year}')
     else:
         location_date = f"{CONFIG['city']}, {month_year}"
     legacy.set_font(p.add_run(location_date), 13, bold=True)
@@ -341,6 +366,54 @@ def add_assignment_form(doc, *, qd449=False):
                         italic=label == 'Ký và ghi rõ họ tên')
 
 
+def add_assignment_form_en(doc):
+    institution = doc.add_paragraph()
+    institution.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    legacy.set_font(institution.add_run(
+        'POSTS AND TELECOMMUNICATIONS INSTITUTE OF TECHNOLOGY\n'
+        'HO CHI MINH CITY CAMPUS\nFACULTY OF INFORMATION TECHNOLOGY 2'), 12, bold=True)
+    title = front_heading(doc, 'GRADUATION PROJECT ASSIGNMENT', False, indexed=False)
+    title.paragraph_format.space_before = Pt(14)
+    title.paragraph_format.space_after = Pt(12)
+
+    body(doc, '**1. Student team**')
+    for index, (name, student) in enumerate(zip(EN_NAMES, CONFIG['students'], strict=True)):
+        role = 'Team leader' if index == 0 else 'Team member'
+        body(doc, f"{name} ({student['student_id']}) — {role}")
+    for label, value in (
+        ('2. Class and major', f"{CONFIG['class']}, Information Technology"),
+        ('3. Supervisor', EN_SUPERVISOR),
+        ('4. Graduation project title', EN_TOPIC),
+        ('5. Project dates', 'Completion: 2 December 2026     Submission: 11 December 2026'),
+    ):
+        field = body(doc, f'**{label}**\n{value}')
+        field.alignment = WD_ALIGN_PARAGRAPH.LEFT
+
+    body(doc, '**6. Assigned work and deliverables**')
+    duties = (
+        'Prepare data and models for crowding and spacing; develop the photo capture and import workflow.',
+        'Prepare data and models for caries and calculus; integrate ONNX inference, results and history.',
+        'Prepare data and models for gingival regions and ROI classification; develop the clinic workflow.',
+    )
+    for name, duty in zip(EN_NAMES, duties, strict=True):
+        body(doc, f'**{name}** — {duty}')
+    body(doc, '**Shared deliverables** — Reproducible notebooks, evaluation records, Android prototype, '
+              'demonstration clinic workflow and graduation project report.')
+
+    for label, gap in (
+        ('Ho Chi Minh City, date ____ / ____ / ________', 13),
+        ('SUPERVISOR', 1),
+        ('Signature and printed name', 0),
+        (EN_SUPERVISOR, 38),
+    ):
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        p.paragraph_format.right_indent = Cm(0.6)
+        p.paragraph_format.space_before = Pt(gap)
+        legacy.set_font(p.add_run(label), 12, bold=label == 'SUPERVISOR',
+                        italic=label == 'Signature and printed name')
+
+
 def write_assignment_form(output):
     doc = Document()
     section_geometry(doc.sections[0])
@@ -363,6 +436,8 @@ def table(doc, rows):
         widths = (3.0, 3.1, 9.9)
     elif rows[0] == ['STT', 'Nội dung', 'Phụ trách', 'Giai đoạn', 'Kết quả']:
         widths = (0.9, 6.4, 2.75, 2.3, 3.65)
+    elif rows[0] == ['No.', 'Work item', 'Owner', 'Stage', 'Deliverable']:
+        widths = (0.8, 7.0, 2.5, 2.6, 3.6)
     if widths:
         for column, width in zip(result.columns, widths, strict=True):
             column.width = Cm(width)
@@ -392,7 +467,7 @@ def table_source(source, label):
     return match.group(1)
 
 
-def put(doc, text, number, counts, *, vietnamese=False):
+def put(doc, text, number, counts, *, vietnamese=False, english_thesis=False):
     """Render the subset of the report Markdown used by the PTIT edition."""
     lines = iter(text.splitlines())
     line = next(lines, None)
@@ -419,8 +494,11 @@ def put(doc, text, number, counts, *, vietnamese=False):
             panels = enlarged_montages(HERE / path)
             figure = 'Hình' if vietnamese else 'Figure'
             if not panels:
-                if vietnamese and path.startswith(('figure/emulator_vietnamese/', 'figure/flowcharts_vi/',
-                                                   'figure/review_charts_vi/')):
+                if (vietnamese and path.startswith(('figure/emulator_vietnamese/', 'vie/figures/flowcharts/',
+                                                    'figure/review_charts_vi/')) or
+                        english_thesis and path.startswith(('figure/emulator_vietnamese/',
+                                                            'en/figures/flowcharts/',
+                                                            'figure/review_charts_vi/'))):
                     p = doc.add_paragraph()
                     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                     p.paragraph_format.keep_with_next = True
@@ -452,7 +530,7 @@ def put(doc, text, number, counts, *, vietnamese=False):
         line = next(lines, None)
 
 
-def main(template, output, *, vietnamese=False):
+def main(template, output, *, vietnamese=False, english_thesis=False):
     doc = Document(template)
     samples = list(doc.paragraphs)
     if 'MỤC LỤC' != samples[96].text.rstrip():
@@ -462,6 +540,24 @@ def main(template, output, *, vietnamese=False):
     styles(doc)
     for part in (doc.sections[0].header, doc.sections[0].footer):
         part.paragraphs[0].clear()
+    if english_thesis:
+        from ptit_english import add_content
+
+        cover(doc, samples, english_thesis=True)
+        section(doc, english_thesis=True)
+        section(doc, english_thesis=True)
+        cover(doc, samples, inner=True, english_thesis=True)
+        section(doc, english_thesis=True)
+        add_assignment_form_en(doc)
+        doc.styles['PTIT Subsection'].font.size = Pt(13)
+        add_content(doc, front_heading=front_heading, heading=heading,
+                    put=lambda d, t, n, c: put(d, t, n, c, english_thesis=True),
+                    section=section)
+        doc.core_properties.title = 'DentalSelfie Undergraduate Graduation Project'
+        doc.core_properties.subject = EN_TOPIC
+        doc.core_properties.author = 'DentalSelfie Team E11'
+        doc.save(output)
+        return
     if vietnamese:
         from ptit_vietnamese import add_content
 
@@ -494,14 +590,10 @@ def main(template, output, *, vietnamese=False):
         front_heading(doc, 'LIST OF TABLES' if name == 'Table' else 'LIST OF FIGURES AND DIAGRAMS')
         legacy.add_field(doc.add_paragraph(), f'TOC \\h \\z \\t "PTIT {name},1"')
     front_heading(doc, 'TEAM WORK PLAN')
-    table(doc, [
-        ['No.', 'Work package', 'Responsibility', 'Phase', 'Status'],
-        ['1', 'Source collection, annotation audit and split preparation', 'Project team', 'Data preparation', 'Completed'],
-        ['2', 'Detector and ROI baselines', 'Project team', 'Baseline development', 'Completed'],
-        ['3', 'Specialist comparisons and error analysis', 'Project team', 'Model development', 'Completed'],
-        ['4', 'Five model exports and Android integration', 'Project team', 'Prototype', 'Demonstrated on emulator'],
-        ['5', 'Independent phone-image accuracy and device performance', 'Project team', 'Follow-up study', 'Pending'],
-    ])
+    work_plan = source.split('## TEAM WORK PLAN', 1)[1].split('\n# ', 1)[0]
+    table(doc, legacy.md_table_rows(
+        [line for line in work_plan.splitlines() if line.strip().startswith('|')]
+    ))
     section(doc, 'Introduction', 'decimal', 1)
     heading(doc, 'INTRODUCTION')
     body(doc, 'DentalSelfie investigates whether mobile photographs can support localization of visible dental findings. The project evaluates five specialist detectors for caries, gingival regions, calculus, crowding and spacing. It also studies whether a classifier can grade an already localized gingival region. The intended output is a marked region for review by the patient or dentist.')
@@ -575,6 +667,4 @@ if __name__ == '__main__':
     vietnamese = args.language == 'vi'
     output = args.output or (VI_OUTPUT if vietnamese else OUTPUT)
     output.parent.mkdir(parents=True, exist_ok=True)
-    main(args.template, output, vietnamese=vietnamese)
-    if not vietnamese:
-        write_assignment_form(args.assignment_output)
+    main(args.template, output, vietnamese=vietnamese, english_thesis=args.language == 'en')

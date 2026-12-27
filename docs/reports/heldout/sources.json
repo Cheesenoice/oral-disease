@@ -1,0 +1,58 @@
+{
+  "spacing_dental": {
+    "archive": "data\\raw\\alignment\\Dental.v1-dataset-version-2.yolov8.zip",
+    "sha256": "5ba4fc0888d5ef007e3ae826ca7bbd12c254e77ddf7cf66babe48d1d4597e2b6",
+    "total": 478,
+    "used": 478,
+    "class_id": 6,
+    "label": "gap_or_spacing"
+  },
+  "crowding_gigi": {
+    "archive": "data\\raw\\alignment_external\\gigikita_discloration_v1\\original.zip",
+    "sha256": "3cfa9499e0fe563b487a4db6a357668da75068ea3726e1f384fc6dedf74049d3",
+    "total": 790,
+    "used": 790,
+    "class_id": 2,
+    "label": "crowded"
+  },
+  "crowding_fipdz": {
+    "archive": "data\\raw\\alignment_external\\crowded_teeth_fipdz_v1\\original.zip",
+    "sha256": "81506f74f33086e680cc37b45d9bd726be0de27f569f5ae1aa6bdc5cb23213df",
+    "total": 116,
+    "used": 116,
+    "class_id": 0,
+    "label": "Crowded - v1 2025-10-29 10-35am"
+  },
+  "calculus_close": {
+    "archive": "data\\raw\\oralhygienedetection2_v1\\original.zip",
+    "sha256": "c5a70f07bcced8901335cd0940b4f07bc4a92c6025b376f45f07aef25bd33eae",
+    "total": 47,
+    "used": 18,
+    "class_id": 0,
+    "label": "calculus"
+  },
+  "calculus_full": {
+    "archive": "data\\raw\\calculus_singh868\\multi-class-oral-disease-detection-dataset.zip",
+    "sha256": "a85da694d304d3f53c85421b201fad49a3cb6661b639ad05374d341d41f460ca",
+    "total": 867,
+    "used": 122,
+    "class_id": 0,
+    "label": "calculus"
+  },
+  "calculus_app": {
+    "archive": "data\\raw\\alignment_external\\dental_app_v8\\original.zip",
+    "sha256": "d820a29cf7802ba8bc9c34b6270f3dcacb9625c3c945b7f4002210821302e42f",
+    "total": 20,
+    "used": 5,
+    "class_id": 0,
+    "label": "calculus"
+  },
+  "calculus_gigi": {
+    "archive": "data\\raw\\alignment_external\\gigikita_discloration_v1\\original.zip",
+    "sha256": "3cfa9499e0fe563b487a4db6a357668da75068ea3726e1f384fc6dedf74049d3",
+    "total": 790,
+    "used": 37,
+    "class_id": 0,
+    "label": "calculus"
+  }
+}

@@ -14,6 +14,10 @@ Push-Location $root
 try {
   & $node "$PSScriptRoot/deck.mjs" $Language
   if($LASTEXITCODE -or !(Test-Path "$stage/validation.json")){throw 'Build or validation failed'}
+  if($Language -eq 'vi'){
+    & powershell.exe -NoProfile -File "$PSScriptRoot/heldout.ps1" -Path "$stage/final/$name"
+    if($LASTEXITCODE){throw 'Failed to add evaluation slides'}
+  }
   $final=Join-Path "$root/../../output" $name
   [IO.File]::Move("$stage/final/$name",$final,$true)
   Copy-Item -LiteralPath "$stage/validation.json" -Destination "$root/.build/validation.json" -Force
@@ -25,6 +29,7 @@ try {
     if(Test-Path -LiteralPath $f){Remove-Item -LiteralPath $f}
   }
 }
+
 
 
 

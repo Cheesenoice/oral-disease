@@ -1,5 +1,5 @@
 param(
-    [string] $Docx = (Join-Path $PSScriptRoot '../output/DentalSelfie_PTIT_Report_EN.docx')
+    [string] $Docx = (Join-Path $PSScriptRoot '../en/DentalSelfie_PTIT_Report_EN.docx')
 )
 
 $ErrorActionPreference = 'Stop'

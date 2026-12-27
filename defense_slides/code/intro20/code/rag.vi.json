@@ -1,39 +1,333 @@
 {
-"author":"Đinh Trí Tài",
-"pages":[
-["KIẾN TRÚC RAG","Từ vùng răng được chọn đến câu trả lời có nguồn","RAG kết hợp truy xuất tài liệu với tạo câu trả lời. Điện thoại tìm đoạn liên quan trước khi LLM soạn lời giải thích.",
-["Câu hỏi và vùng\nngười dùng chọn","Lọc theo chủ đề\nvà chấm điểm","Chọn tối đa 6 đoạn\ntừ 14 nguồn","LLM nhận ngữ cảnh\nvà các đoạn đã chọn","Ứng dụng kiểm tra\nmã trích dẫn","Người dùng mở\ntài liệu gốc"],
-"Điện thoại tự truy xuất trong 33 đoạn song ngữ. LLM cần kết nối mạng.",
-"Nhóm dùng từ khóa có trọng số và bộ lọc chủ đề. Với kho nhỏ, người dùng có thể kiểm tra từng cụm từ đã khớp.",
-"Sau khi mô hình khoanh vùng, người dùng thường muốn biết dấu hiệu đó có ý nghĩa gì. Em dùng RAG để đưa tài liệu liên quan vào ngữ cảnh trả lời. Nhóm biên soạn 33 đoạn từ 14 nguồn, mỗi đoạn có mã, chủ đề, thẻ từ khóa và liên kết tài liệu. Hàng trên chạy trên điện thoại. Ở hàng dưới, LLM soạn câu trả lời rồi ứng dụng kiểm tra mã trích dẫn. Phiên bản này chưa dùng embedding hay BM25."],
-["LỌC CHỦ ĐỀ","Khi người dùng hỏi “Vùng 2 là gì?”, máy tìm ở đâu?","Ứng dụng ưu tiên chủ đề người dùng nêu rõ. Nếu câu hỏi chỉ nhắc số vùng, ứng dụng tra nhãn của khung tương ứng.",
-["Câu hỏi có tên\nchủ đề?","Có → Dùng chủ đề\ntrong câu hỏi","Không → Kiểm tra\nsố vùng","Vùng 2 có nhãn\nsâu răng","Tìm các đoạn\nvề sâu răng"],
-"Ví dụ giả định vùng 2 mang nhãn sâu răng. Số 2 là mã vùng trên ảnh.",
-"Nếu thiếu số vùng, hệ thống xét ngữ cảnh hội thoại và các nhãn trên ảnh. Khi không có chủ đề phù hợp, danh sách có thể rỗng.",
-"Em minh họa bằng một ảnh có nhiều khung. Nếu người dùng hỏi thẳng về cao răng, câu hỏi được ưu tiên. Nếu họ chỉ hỏi vùng 2, hệ thống tìm detector của vùng 2. Với câu hỏi tổng quát về những răng được đánh dấu, ứng dụng có thể lấy toàn bộ chủ đề trên ảnh. Sau đó mới xét chủ đề trước, mô tả vùng đang chọn và nhãn detector còn lại. Riêng thẻ khẩn cấp có quy tắc ưu tiên độc lập."],
-["TÍNH ĐIỂM TỪ KHÓA","Vì sao “bao lâu” được 7 điểm còn “lấy” được 4 điểm?","Với câu “Lấy cao răng bao lâu một lần?”, ứng dụng bỏ dấu, chuyển chữ thường và so khớp từng cụm từ khóa của chủ đề cao răng.",
-[["Đoạn kiến thức","Cụm khớp","Số từ W","Phép tính","Điểm"],["Tần suất lấy cao răng","bao lau","2","1 + 3 × 2","7"],["Cách lấy cao răng","lay","1","1 + 3 × 1","4"],["Ba đoạn còn lại","Không có","0","1 + 3 × 0","1 mỗi đoạn"]],
-"Mỗi thẻ từ khóa chỉ tính một lần. Lặp cùng một từ trong câu không làm tăng điểm.",
-"Đoạn ngoài chủ đề nhận −1 và bị loại. Thẻ khẩn cấp nhận 100 điểm nếu khớp cụm cảnh báo.",
-"Với đoạn đúng chủ đề, em cho một điểm nền và cộng ba điểm cho mỗi từ trong các cụm khớp. W là tổng số từ của các thẻ khớp, không phải độ dài cả câu. Từ cao răng xác định chủ đề, còn bao lâu cho biết ý định về tần suất. Đây là trọng số nhóm quy định thủ công. Tra cứu thật cho ra năm đoạn, lần lượt 7, 4, 1, 1, 1 điểm."],
-["TRUY VẤN THỰC TẾ","“Sâu răng có cần trám?”","Sau chuẩn hóa, “sau rang” chọn chủ đề sâu răng. Từ “tram” đưa đoạn về trám răng lên đầu danh sách.",
-["33 đoạn\ntrong kho","7 đoạn\nđúng chủ đề","6 đoạn\nđược chọn","3 nguồn\nkhác nhau"],
-"Đoạn decay_fill đứng đầu với 1 + 3 × 1 = 4 điểm.",
-"Năm đoạn tiếp theo cùng đạt 1 điểm. Đoạn thứ bảy cũng đạt 1 điểm nhưng đứng sau theo thứ tự trong kho.",
-"Em chạy hàm retrieve với câu hỏi tiếng Việt, không kèm ảnh hay lịch sử. Ứng dụng quét 33 đoạn và có 7 đoạn hợp lệ. Với nhiều chủ đề, hệ thống ưu tiên thẻ khẩn cấp, giữ đoạn tốt nhất của mỗi chủ đề rồi mới lấy thêm theo điểm đến tối đa sáu. Ở đây chỉ có một chủ đề nên decay_activity bị loại vì hết chỗ. Ảnh minh họa là giao diện tiếng Anh của cùng ví dụ. Đây là kết quả truy xuất, chưa phải câu trả lời của LLM."],
-["ĐỐI CHIẾU NGUỒN","Thanh 100% trong Evidence có ý nghĩa gì?","Mỗi tài liệu lấy điểm cao nhất trong các đoạn đã chọn. Ứng dụng chia điểm đó cho điểm của nguồn dẫn đầu.",
-[["Tài liệu","Điểm đoạn","Điểm nguồn","Thanh hiển thị"],["Delphi 2019","4","4","4 / 4 = 100%"],["NIDCR","1, 1, 1, 1","1","1 / 4 = 25%"],["ADA","1","1","1 / 4 = 25%"]],
-"100% chỉ cho biết nguồn khớp nhất trong lượt tìm kiếm này.",
-"Điểm truy xuất không đo xác suất mắc bệnh hay độ chính xác của câu trả lời.",
-"Nếu cộng điểm, NIDCR sẽ ngang Delphi chỉ vì tài liệu được chia thành nhiều đoạn. Nhóm lấy giá trị lớn nhất để tránh điều đó. Nếu mọi nguồn cùng đạt một điểm thì mọi thanh đều đầy. Người dùng có thể mở bản tóm tắt song ngữ và tài liệu gốc để kiểm tra. Thứ tự nguồn trên bảng điểm có thể khác thứ tự trích dẫn trong câu trả lời."],
-["KIỂM TRA CÂU TRẢ LỜI","Ứng dụng kiểm tra trích dẫn của LLM như thế nào?","Sau khi LLM trả lời, ứng dụng đối chiếu mã trích dẫn với các đoạn đã chọn cho chính câu hỏi đó.",
-["LLM trả lời\nkèm mã đoạn","Đối chiếu với\ntập đã truy xuất","Giữ tối đa 3\ntrích dẫn hợp lệ","Mở tài liệu gốc"],
-"5/5 bài kiểm thử phần mềm đạt. Nhóm chưa đánh giá độ chính xác lâm sàng.",
-"Kiểm tra mã giúp truy ngược tài liệu. Người đọc vẫn cần đối chiếu xem nguồn có thực sự hỗ trợ nội dung trả lời hay không.",
-"Ở lượt đầu có ảnh, LLM nhận ảnh và ngữ cảnh để mô tả vùng quan tâm. Các câu hỏi tiếp theo dùng thông tin đã lưu thay vì gửi lại ảnh gốc. Nhóm kiểm tra mã trích dẫn và giới hạn tối đa ba đoạn hợp lệ. Kết quả năm trên năm là kiểm thử phần mềm về truy xuất, quản lý nguồn và hội thoại. Điều đó chưa xác nhận mọi câu trả lời đều đúng về chuyên môn. Khi demo, em sẽ mở Evidence và đối chiếu một ý với tài liệu gốc."]
-],
-"formula":["1 điểm chủ đề","3 × W","Điểm của đoạn"],
-"definition":"W là tổng số từ trong các cụm từ khóa khớp.",
-"query":[["Mã đoạn","Điểm","Kết quả"],["decay_fill","4","Đứng đầu"],["5 đoạn tiếp theo","1 mỗi đoạn","Giữ lại"],["decay_activity","1","Hết chỗ"]],
-"privacy":[["Giai đoạn","Dữ liệu và cách xử lý"],["Lượt đầu có ảnh","LLM nhận ảnh và ngữ cảnh để mô tả các vùng đã chọn."],["Câu hỏi tiếp theo","Ứng dụng dùng thông tin đã lưu, không gửi lại ảnh gốc."],["Lưu hội thoại","Ứng dụng tách lịch sử theo vai trò và phiên. Android Keystore giữ khóa mã hóa."]]
+  "author": "Đinh Trí Tài",
+  "pages": [
+    [
+      "CÔNG NGHỆ RAG",
+      "Điện thoại tìm tài liệu trước khi LLM trả lời",
+      "RAG (Retrieval-Augmented Generation) kết hợp truy xuất tài liệu với sinh câu trả lời. Nhóm dùng bộ lọc chủ đề và chấm điểm từ khóa có trọng số.",
+      [
+        "ONNX Runtime trên máy\nXác định nhãn và vùng",
+        "TypeScript trong WebView\nLọc chủ đề và tính điểm",
+        "Bộ truy xuất chọn tối đa\n6 đoạn liên quan",
+        "Kotlin gửi câu hỏi và\nngữ cảnh tới LLM qua HTTPS",
+        "Ứng dụng kiểm tra JSON\nvà mã trích dẫn",
+        "PDF.js mở bản tóm tắt\ntrong mục Evidence"
+      ],
+      "Điện thoại có thể tìm và mở tài liệu ngoại tuyến. LLM cần mạng để tạo câu trả lời mới.",
+      "Với 33 đoạn, ứng dụng có thể duyệt toàn bộ kho trên máy và chỉ ra cụm từ nào làm tăng điểm của từng đoạn.",
+      "Em sử dụng RAG để đưa tài liệu vào ngữ cảnh mỗi lần hỏi. Nhóm không huấn luyện lại LLM trên kho tài liệu. Khi có ảnh, ONNX Runtime trả về từng vùng và nhãn. React hiển thị giao diện trong Android WebView. TypeScript thực hiện Topic Filtering và Weighted Keyword Retrieval. Cầu nối Kotlin chuyển câu hỏi, ngữ cảnh và các đoạn đã chọn đến LLM qua HTTPS. Ở lượt đầu có ảnh, hệ thống còn gửi ảnh. Khi nhận JSON, ứng dụng kiểm tra mã đoạn rồi dùng PDF.js để đọc bản tóm tắt. Mở đường dẫn gốc cần mạng. Nhóm chưa dùng BM25, embedding hoặc cơ sở dữ liệu vector và chưa so sánh hiệu quả với các cách này."
+    ],
+    [
+      "KHO TÀI LIỆU",
+      "14 nguồn tài liệu cho 5 nhãn nha khoa",
+      "Nhóm biên soạn 33 đoạn Anh–Việt từ 8 công trình có hồ sơ trên PubMed và 6 trang thông tin sức khỏe của NIDCR, NHS và Cleveland Clinic.",
+      [
+        [
+          "Chủ đề",
+          "Tài liệu tham khảo",
+          "Nguồn",
+          "Đoạn",
+          "Ví dụ câu hỏi"
+        ],
+        [
+          "Sâu răng",
+          "NIDCR, hướng dẫn ADA, Delphi",
+          "3",
+          "7",
+          "Khi nào cần trám răng?"
+        ],
+        [
+          "Cao răng",
+          "Cleveland Clinic và 2 bài tổng quan",
+          "3",
+          "5",
+          "Cao răng hình thành thế nào?"
+        ],
+        [
+          "Nướu",
+          "NIDCR và đồng thuận nha chu",
+          "2",
+          "7",
+          "Vì sao cần đo túi nha chu?"
+        ],
+        [
+          "Chen chúc",
+          "Tổng quan Cochrane và NHS",
+          "2",
+          "7",
+          "Vì sao răng trẻ mọc chen chúc?"
+        ],
+        [
+          "Khe thưa",
+          "Cleveland Clinic, NHS và 2 tổng quan",
+          "4",
+          "9",
+          "Khe thưa ở trẻ có tự khép không?"
+        ],
+        [
+          "Cảnh báo",
+          "NHS về áp xe răng",
+          "1",
+          "1",
+          "Khi nào cần cấp cứu?"
+        ]
+      ],
+      "Hai nhãn chỉnh nha dùng chung 3 đoạn từ cùng một tài liệu NHS về niềng răng.",
+      "Tính mỗi nguồn và mỗi đoạn một lần, kho có 14 nguồn và 33 đoạn. Mục cảnh báo hoạt động riêng với 5 nhãn trên ảnh.",
+      "Em chia kho theo năm chủ đề mà mô hình có thể đánh dấu. Với sâu răng, nhóm kết hợp thông tin của Viện Nghiên cứu Nha khoa và Sọ mặt Hoa Kỳ (NIDCR), hướng dẫn của Hiệp hội Nha khoa Hoa Kỳ (ADA) và đồng thuận Delphi. Với cao răng, nhóm dùng bài về màng sinh học khoáng hóa, tổng quan Cochrane về lấy cao răng định kỳ và Cleveland Clinic. Nướu có thêm đồng thuận phân loại nha chu. Chen chúc và khe thưa cùng tham khảo tài liệu của Dịch vụ Y tế Quốc gia Anh (NHS). Cộng theo hàng có 15 lượt nguồn và 36 lượt đoạn. Trừ phần dùng chung còn 14 nguồn và 33 đoạn, trong đó có một đoạn cảnh báo."
+    ],
+    [
+      "ĐỘ TIN CẬY CỦA NGUỒN",
+      "Nguồn uy tín đến đâu và kết luận được điều gì?",
+      "PubMed giúp tra cứu công trình gốc. Để đánh giá một kết luận, cần xem loại tài liệu, đối tượng nghiên cứu và mức độ chắc chắn của bằng chứng.",
+      [
+        [
+          "Loại tài liệu",
+          "Nhóm dùng để làm gì?"
+        ],
+        [
+          "Hướng dẫn và\nđồng thuận",
+          "Tra tiêu chí đánh giá sâu răng và nướu trong hướng dẫn ADA và các đồng thuận chuyên môn."
+        ],
+        [
+          "Tổng quan\nhệ thống",
+          "Xem các nghiên cứu đã ghi nhận điều gì và bằng chứng còn hạn chế ở đâu."
+        ],
+        [
+          "Thông tin cho\nngười bệnh",
+          "Giải thích thuật ngữ và dấu hiệu thường gặp theo NIDCR, NHS và Cleveland Clinic."
+        ]
+      ],
+      "Cochrane tổng hợp 24 nghiên cứu với 1.314 trẻ. Với một số khí cụ, độ chắc chắn của bằng chứng vẫn rất thấp.",
+      "Bên trái là trang 3 trong bản tóm tắt của nhóm. Nhóm chưa có kết quả thẩm định lâm sàng độc lập cho các bản tóm tắt.",
+      "Khi hội đồng hỏi tài liệu có đáng tin không, em sẽ mở ví dụ răng chen chúc. Tổng quan Cochrane năm 2021 tổng hợp 24 nghiên cứu với 1.314 trẻ từ 7 đến 16 tuổi. Nhiều can thiệp chỉ có một nghiên cứu nhỏ nên mức độ chắc chắn rất thấp. Vì thế, riêng tài liệu này chưa đủ để chọn khí cụ tốt nhất cho một trẻ. Nhóm giữ nguyên giới hạn đó trong đoạn crowd_evidence. PubMed là nơi tra hồ sơ, không phải cơ quan xác nhận từng lời giải thích của ứng dụng. Các trang dành cho người bệnh giúp diễn giải dễ hiểu. Mỗi bản PDF là bản tóm tắt của nhóm và có liên kết về nguồn để đối chiếu."
+    ],
+    [
+      "BIÊN SOẠN VÀ ĐÓNG GÓI",
+      "Từ tài liệu gốc đến kho tra cứu trên Android",
+      "Nhóm tách tài liệu theo từng ý, viết lại bằng tiếng Anh và tiếng Việt, rồi gắn mã đoạn, chủ đề, từ khóa và liên kết về nguồn gốc.",
+      [
+        "Nhóm đọc tài liệu\nvà chọn từng ý",
+        "Thư viện TypeScript\nlưu 33 đoạn song ngữ",
+        "Vite đóng gói mã truy xuất\nvà dữ liệu cho WebView",
+        "Node.js và Python ReportLab\ntạo 14 bản PDF tóm tắt",
+        "Gradle đưa thư viện và PDF\nvào ứng dụng Android"
+      ],
+      "Mỗi đoạn có một mã riêng và một trang PDF để người dùng đối chiếu ngay trên máy.",
+      "Khi người dùng hỏi, ứng dụng so khớp các từ khóa đã gắn với từng đoạn. Mã đoạn liên kết kết quả tìm kiếm với đúng trang PDF.",
+      "Ví dụ, em đọc đồng thuận Delphi năm 2019 và tách riêng ý về các yếu tố cần xem xét khi can thiệp. Em gắn mã decay_fill với chủ đề sâu răng, từ khóa trám và hàn. Một mã có hai trường nội dung Anh và Việt. Nhóm tự biên soạn thay vì tự động cắt PDF theo số từ. Dữ liệu trong dental-library.ts đi theo hai nhánh. Vite đóng gói mã web, còn Node.js và ReportLab tạo bản đọc. Mỗi lần đổi nội dung phải tạo lại PDF trước khi Gradle dựng APK. Em đã đối chiếu mã nguồn và 33 trang tóm tắt về nội dung song ngữ và đường dẫn. Việc này kiểm tra tính nhất quán của tệp, chưa đánh giá chuyên môn."
+    ],
+    [
+      "LỌC CHỦ ĐỀ",
+      "Khi người dùng hỏi “Vùng 2 là gì?”, máy tìm ở đâu?",
+      "Ứng dụng ưu tiên chủ đề người dùng nêu rõ. Nếu câu hỏi chỉ nhắc số vùng, ứng dụng tra nhãn của khung tương ứng.",
+      [
+        "Câu hỏi có tên\nchủ đề?",
+        "Có → Dùng chủ đề\ntrong câu hỏi",
+        "Không → Kiểm tra\nsố vùng",
+        "Vùng 2 có nhãn\nsâu răng",
+        "Tìm các đoạn\nvề sâu răng"
+      ],
+      "Ví dụ giả định vùng 2 mang nhãn sâu răng. Số 2 là mã vùng trên ảnh.",
+      "Nếu thiếu số vùng, hệ thống xét ngữ cảnh hội thoại và các nhãn trên ảnh. Khi không có chủ đề phù hợp, danh sách có thể rỗng.",
+      "Em minh họa bằng một ảnh có nhiều khung. Nếu người dùng hỏi thẳng về cao răng, câu hỏi được ưu tiên. Nếu họ chỉ hỏi vùng 2, hệ thống tìm detector của vùng 2. Với câu hỏi tổng quát về những răng được đánh dấu, ứng dụng có thể lấy toàn bộ chủ đề trên ảnh. Sau đó mới xét chủ đề trước, mô tả vùng đang chọn và nhãn detector còn lại. Riêng thẻ khẩn cấp có quy tắc ưu tiên độc lập."
+    ],
+    [
+      "TÍNH ĐIỂM TỪ KHÓA",
+      "Vì sao “bao lâu” được 7 điểm còn “lấy” được 4 điểm?",
+      "Với câu “Lấy cao răng bao lâu một lần?”, ứng dụng bỏ dấu, chuyển chữ thường và so khớp từng cụm từ khóa của chủ đề cao răng.",
+      [
+        [
+          "Đoạn kiến thức",
+          "Cụm khớp",
+          "Số từ W",
+          "Phép tính",
+          "Điểm"
+        ],
+        [
+          "Tần suất lấy cao răng",
+          "bao lau",
+          "2",
+          "1 + 3 × 2",
+          "7"
+        ],
+        [
+          "Cách lấy cao răng",
+          "lay",
+          "1",
+          "1 + 3 × 1",
+          "4"
+        ],
+        [
+          "Ba đoạn còn lại",
+          "Không có",
+          "0",
+          "1 + 3 × 0",
+          "1 mỗi đoạn"
+        ]
+      ],
+      "Mỗi thẻ từ khóa chỉ tính một lần. Lặp cùng một từ trong câu không làm tăng điểm.",
+      "Đoạn ngoài chủ đề nhận −1 và bị loại. Thẻ khẩn cấp nhận 100 điểm nếu khớp cụm cảnh báo.",
+      "Với đoạn đúng chủ đề, em cho một điểm nền và cộng ba điểm cho mỗi từ trong các cụm khớp. W là tổng số từ của các thẻ khớp, không phải độ dài cả câu. Từ cao răng xác định chủ đề, còn bao lâu cho biết ý định về tần suất. Đây là trọng số nhóm quy định thủ công. Tra cứu thật cho ra năm đoạn, lần lượt 7, 4, 1, 1, 1 điểm."
+    ],
+    [
+      "TRUY VẤN THỰC TẾ",
+      "“Sâu răng có cần trám?”",
+      "Sau chuẩn hóa, “sau rang” chọn chủ đề sâu răng. Từ “tram” đưa đoạn về trám răng lên đầu danh sách.",
+      [
+        "33 đoạn\ntrong kho",
+        "7 đoạn\nđúng chủ đề",
+        "6 đoạn\nđược chọn",
+        "3 nguồn\nkhác nhau"
+      ],
+      "Đoạn decay_fill đứng đầu với 1 + 3 × 1 = 4 điểm.",
+      "Năm đoạn tiếp theo cùng đạt 1 điểm. Đoạn thứ bảy cũng đạt 1 điểm nhưng đứng sau theo thứ tự trong kho.",
+      "Em chạy hàm retrieve với câu hỏi tiếng Việt, không kèm ảnh hay lịch sử. Ứng dụng quét 33 đoạn và có 7 đoạn hợp lệ. Với nhiều chủ đề, hệ thống ưu tiên thẻ khẩn cấp, giữ đoạn tốt nhất của mỗi chủ đề rồi mới lấy thêm theo điểm đến tối đa sáu. Ở đây chỉ có một chủ đề nên decay_activity bị loại vì hết chỗ. Ảnh minh họa là giao diện tiếng Anh của cùng ví dụ. Đây là kết quả truy xuất, chưa phải câu trả lời của LLM."
+    ],
+    [
+      "ĐỐI CHIẾU NGUỒN",
+      "Thanh 100% trong Evidence có ý nghĩa gì?",
+      "Mỗi tài liệu lấy điểm cao nhất trong các đoạn đã chọn. Ứng dụng chia điểm đó cho điểm của nguồn dẫn đầu.",
+      [
+        [
+          "Tài liệu",
+          "Điểm đoạn",
+          "Điểm nguồn",
+          "Thanh hiển thị"
+        ],
+        [
+          "Delphi 2019",
+          "4",
+          "4",
+          "4 / 4 = 100%"
+        ],
+        [
+          "NIDCR",
+          "1, 1, 1, 1",
+          "1",
+          "1 / 4 = 25%"
+        ],
+        [
+          "ADA",
+          "1",
+          "1",
+          "1 / 4 = 25%"
+        ]
+      ],
+      "100% chỉ cho biết nguồn khớp nhất trong lượt tìm kiếm này.",
+      "Điểm này không đo uy tín của nguồn, xác suất mắc bệnh hay độ chính xác của câu trả lời.",
+      "Nếu cộng điểm, NIDCR sẽ ngang Delphi chỉ vì tài liệu được chia thành nhiều đoạn. Nhóm lấy giá trị lớn nhất để tránh điều đó. Nếu mọi nguồn cùng đạt một điểm thì mọi thanh đều đầy. Người dùng có thể mở bản tóm tắt song ngữ và tài liệu gốc để kiểm tra. Thứ tự nguồn trên bảng điểm có thể khác thứ tự trích dẫn trong câu trả lời."
+    ],
+    [
+      "KIỂM TRA CÂU TRẢ LỜI",
+      "Ứng dụng kiểm tra trích dẫn của LLM như thế nào?",
+      "Sau khi LLM trả lời, ứng dụng đối chiếu mã trích dẫn với các đoạn đã chọn cho chính câu hỏi đó.",
+      [
+        "LLM trả lời\nkèm mã đoạn",
+        "Đối chiếu với\ntập đã truy xuất",
+        "Giữ tối đa 3\ntrích dẫn hợp lệ",
+        "Mở tài liệu gốc"
+      ],
+      "5/5 bài kiểm thử phần mềm đạt. Nhóm chưa đánh giá độ chính xác lâm sàng.",
+      "Ứng dụng chỉ gắn trích dẫn cho câu lấy từ kho. Người đọc cần đối chiếu phần giải thích của LLM với tài liệu gốc.",
+      "Ở lượt đầu có ảnh, LLM nhận ảnh và ngữ cảnh để mô tả vùng quan tâm. Các câu hỏi tiếp theo dùng thông tin đã lưu thay vì gửi lại ảnh gốc. Nhóm kiểm tra mã trích dẫn và giới hạn tối đa ba đoạn hợp lệ. Kết quả năm trên năm là kiểm thử phần mềm về truy xuất, quản lý nguồn và hội thoại. Điều đó chưa xác nhận mọi câu trả lời đều đúng về chuyên môn. Khi demo, em sẽ mở Evidence và đối chiếu một ý với tài liệu gốc."
+    ]
+  ],
+  "formula": [
+    "1 điểm chủ đề",
+    "3 × W",
+    "Điểm của đoạn"
+  ],
+  "definition": "W là tổng số từ trong các cụm từ khóa khớp.",
+  "query": [
+    [
+      "Mã đoạn",
+      "Điểm",
+      "Kết quả"
+    ],
+    [
+      "decay_fill",
+      "4",
+      "Đứng đầu"
+    ],
+    [
+      "5 đoạn tiếp theo",
+      "1 mỗi đoạn",
+      "Giữ lại"
+    ],
+    [
+      "decay_activity",
+      "1",
+      "Hết chỗ"
+    ]
+  ],
+  "privacy": [
+    [
+      "Giai đoạn",
+      "Dữ liệu và cách xử lý"
+    ],
+    [
+      "Lượt đầu có ảnh",
+      "LLM nhận ảnh và ngữ cảnh để mô tả các vùng đã chọn."
+    ],
+    [
+      "Câu hỏi tiếp theo",
+      "Ứng dụng dùng thông tin đã lưu, không gửi lại ảnh gốc."
+    ],
+    [
+      "Lưu hội thoại",
+      "Ứng dụng tách lịch sử theo vai trò và phiên. Android Keystore giữ khóa mã hóa."
+    ]
+  ],
+  "layouts": [
+    59,
+    "coverage",
+    "evidence",
+    "publishing",
+    60,
+    61,
+    62,
+    63,
+    64
+  ],
+  "example": "Ví dụ với đoạn decay_fill\n\nChủ đề    Sâu răng\nTừ khóa   “trám”, “hàn”\nNguồn     Delphi 2019",
+  "references": {
+    "59": [
+      "web-demo/src/evidence-reader.tsx",
+      "clinic-system/android-app/app/src/main/java/org/dentalselfie/mobile/ClinicActivity.kt"
+    ],
+    "61": [
+      "https://pubmed.ncbi.nlm.nih.gov/30590875/",
+      "https://my.clevelandclinic.org/health/diseases/25102-tartar"
+    ],
+    "62": [
+      "https://pubmed.ncbi.nlm.nih.gov/31444695/"
+    ],
+    "63": [
+      "https://pubmed.ncbi.nlm.nih.gov/31444695/",
+      "https://www.nidcr.nih.gov/health-info/tooth-decay",
+      "https://pubmed.ncbi.nlm.nih.gov/30261951/"
+    ],
+    "coverage": [
+      "Sâu răng — https://www.nidcr.nih.gov/health-info/tooth-decay  https://pubmed.ncbi.nlm.nih.gov/30261951/  https://pubmed.ncbi.nlm.nih.gov/31444695/",
+      "Cao răng — https://pubmed.ncbi.nlm.nih.gov/29194797/  https://my.clevelandclinic.org/health/diseases/25102-tartar  https://pubmed.ncbi.nlm.nih.gov/30590875/",
+      "Nướu — https://www.nidcr.nih.gov/health-info/gum-disease  https://pubmed.ncbi.nlm.nih.gov/29926944/",
+      "Chen chúc — https://pubmed.ncbi.nlm.nih.gov/34970995/  https://www.nhs.uk/conditions/orthodontics/",
+      "Khe thưa — https://pubmed.ncbi.nlm.nih.gov/7617490/  https://pubmed.ncbi.nlm.nih.gov/35248905/  https://my.clevelandclinic.org/health/diseases/23477-diastema  https://www.nhs.uk/conditions/orthodontics/",
+      "Cảnh báo — https://www.nhs.uk/conditions/dental-abscess/"
+    ],
+    "evidence": [
+      "Cochrane (2021), Orthodontic treatment for crowded teeth in children",
+      "https://www.cochrane.org/evidence/CD003453_what-best-treatment-children-crowded-teeth",
+      "https://pubmed.ncbi.nlm.nih.gov/34970995/",
+      "web-demo/public/readings/crowded.pdf · trang 3",
+      "https://pubmed.ncbi.nlm.nih.gov/30261951/",
+      "https://pubmed.ncbi.nlm.nih.gov/29926944/"
+    ],
+    "publishing": [
+      "web-demo/scripts/build_readings.py",
+      "clinic-system/android-app/app/build.gradle",
+      "https://pubmed.ncbi.nlm.nih.gov/31444695/"
+    ]
+  }
 }

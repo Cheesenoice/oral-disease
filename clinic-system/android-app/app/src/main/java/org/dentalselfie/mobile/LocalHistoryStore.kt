@@ -24,6 +24,23 @@ internal class LocalHistoryStore(context: Context) {
     private val app = context.applicationContext
     private val prefs = app.getSharedPreferences("dentalselfie_history", Context.MODE_PRIVATE)
     private val folder = File(app.filesDir, "cases").apply { mkdirs() }
+    private val chats = app.getSharedPreferences("scan_chats_v1", Context.MODE_PRIVATE)
+
+    private fun valid(scope: String): Boolean {
+        val id = scope.substringAfter(':')
+        return scope.substringBefore(':') in setOf("patient", "dentist") &&
+            UUID.fromString(id).toString() == id && File(folder, "$id.jpg").isFile
+    }
+
+    fun chat(scope: String): String? = if (valid(scope)) chats.getString(scope, null) else null
+
+    fun writeChat(scope: String, ciphertext: String?): Boolean = synchronized(HistoryIndex) {
+        valid(scope) && chats.edit().putString(scope, ciphertext).commit()
+    }
+
+    private fun forgetChats(id: String) = synchronized(HistoryIndex) {
+        chats.edit().remove("patient:$id").remove("dentist:$id").apply()
+    }
 
     data class Entry(val id: String, val group: String, val createdAt: Long, val image: String, val findings: JSONArray)
 
@@ -52,6 +69,7 @@ internal class LocalHistoryStore(context: Context) {
         for (index in 19 until all.length()) {
             val oldName = all.optJSONObject(index)?.optString("image") ?: continue
             File(folder, oldName).delete()
+            forgetChats(all.getJSONObject(index).getString("id"))
         }
         prefs.edit().putString("entries", next.toString()).apply()
         return read(entry)
@@ -67,6 +85,7 @@ internal class LocalHistoryStore(context: Context) {
         val remaining = HistoryIndex.withoutEntry(prefs.getString("entries", "[]") ?: "[]", entry.id)
         val image = File(folder, entry.image)
         if (image.exists() && !image.delete()) return false
+        forgetChats(entry.id)
         return prefs.edit().putString("entries", remaining).commit()
     }
 

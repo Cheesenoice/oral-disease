@@ -12,7 +12,8 @@ with zipfile.ZipFile(p) as z,zipfile.ZipFile(p.with_suffix('.fixed.pptx'),'w',zi
         if key.endswith('.xlsx'):
             w=openpyxl.load_workbook(io.BytesIO(raw))
             t=w.active
-            if t.max_row>=5: t['A7']='Source: notebooks/00_dataset_atlas.ipynb, cell 13'
+            if t.max_row==6 and t['A6'].value=='Khe thưa': t['A8']='Source: va.vi.json, tai.vi.json, tri.vi.json (validation AP50)'
+            elif t.max_row>=5: t['A7']='Source: notebooks/00_dataset_atlas.ipynb, cell 13'
             else: t['A5']='Source: Spacing_IC2IT.pdf, Table 2, n = 477, saved checkpoints'
             for row in t:
                 for c in row:

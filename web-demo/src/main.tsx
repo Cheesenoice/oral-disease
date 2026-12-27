@@ -11,7 +11,8 @@ import { initialState, update, type Action, type State } from './model';
 import { migrate } from './migration';
 import { Patient } from './patient';
 import { Staff } from './staff';
-import { Brand, Primary } from './ui';
+import { clearFlag } from './threshold-review';
+import { Brand, Primary, ToothFairy } from './ui';
 import './styles.css';
 
 export type Role = 'patient' | 'dentist' | 'reception' | 'manager';
@@ -21,7 +22,15 @@ export type LocalScan = { id: string; group: string; createdAt: number; image: s
 export type LocalCase = { id: string; scanId: string; createdAt: number; question: string; reply: string; repliedAt?: number };
 
 declare global {
-  interface Window { DentalSelfieNative?: { analyzeImage(dataUrl: string, group: string, callback: string): void; listLocalScans(): string; deleteLocalScan(id: string): boolean } }
+  interface Window {
+    DentalSelfieNative?: {
+      analyzeImage(dataUrl: string, group: string, callback: string): void;
+      listLocalScans(): string;
+      deleteLocalScan(id: string): boolean;
+      reviewScan?(id: string, model: string, token: string): void;
+    };
+    onScanReview?: (token: string, result: { boxes?: LocalScan['boxes']; threshold?: number; error?: boolean }) => void;
+  }
 }
 
 const key = 'dentalselfie.web.demo.v1';
@@ -144,10 +153,11 @@ function App() {
           <button type="button" autoFocus className="icon-button" onClick={() => setMenu(false)} aria-label="Close"><X size={20}/></button></div>
         <div className="role-list">{roles.map(({ id, label, icon: Icon }) => <a key={id} href={'#' + id + '/' + (id === 'patient' ? 'home' : 'inbox')}
           className={'role-choice ' + (role === id ? 'selected' : '')} onClick={() => setMenu(false)}><Icon size={20}/>{label}{role === id && <span>Current role</span>}</a>)}</div>
-        {window.DentalChat && <button className="role-choice" type="button" onClick={() => { setMenu(false); window.DentalChat?.settings(); }}>AI chat settings</button>}
+        {window.DentalChat && <button className="role-choice" type="button" onClick={() => { setMenu(false); window.DentalChat?.settings(); }}><ToothFairy/> AI chat settings</button>}
         {reset ? <div className="callout"><p>Clear the patient cases, appointments and saved examples on this device? Manage your API key separately in AI chat settings.</p><Primary onClick={() => {
           try { sessionStorage.removeItem('dentalselfie.current-photo'); } catch { /* In-memory reset still works. */ }
           setState(initialState()); setResetVersion(version => version + 1); location.hash = 'patient/home'; setMenu(false);
+          localScans.forEach(scan => clearFlag(scan.id));
           setLocalCases([]);
         }}>Clear local data</Primary></div>
           : <button type="button" className="text-link" onClick={() => setReset(true)}>Clear local data</button>}

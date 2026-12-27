@@ -86,12 +86,19 @@ const {mobile}=await import('./mobile.mjs')
 mobile(p,lang,folder,img)
 const {rag}=await import('./rag.mjs')
 rag(p,lang,folder,img)
-if(p.slides.items.length!==64)throw Error('Unexpected slide count')
+const {closing}=await import('./closing.mjs')
+closing(p,lang,folder,img)
+if(p.slides.items.length!==76)throw Error('Unexpected slide count')
 const {addSections}=await import('./sections.mjs')
-const page=addSections(p,lang)
+const numbered=addSections(p,lang)
+// Keep the demo and its presenter notes together immediately before the research divider.
+const demoPage=numbered(74)
+const insertAt=numbered(14)-1
+p.slides.items[demoPage-1].moveTo(insertAt-1)
+const page=n=>n===74?insertAt:numbered(n)+Number(n>=14&&n<74)
 const candidatePath=stage+'draft.pptx';await(await PresentationFile.exportPptx(p)).save(candidatePath);
 (await import('node:child_process')).execFileSync(d+'/python/python.exe',[folder+'code/paper_workbook.py',candidatePath]);
 const {finalizePresentation}=await import(pathToFileURL(sk+'/container_tools/artifact_tool_utils.mjs').href)
-await finalizePresentation({workspaceDir:folder,candidatePath:stage+'draft.fixed.pptx',finalPath:stage+'final/E11_Intro_IC2IT_2027.pptx',pythonExecutable:d+'/python/python.exe',integrityValidatorPath:sk+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:sk+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:[...[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57,61,62,63,64].map(page).flatMap(x=>['--require-native-table-slide',String(x)]),'--expected-slide-size-emu','12192000,6858000'],fontPolicy:{basis:'design',families:['Calibri']},requiredNativeTableOwnerSlides:[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57,61,62,63,64].map(page),requiredNativeChartOwnerSlides:[15,22].map(page),verifyArtifactToolImport:true,receiptPath:stage+'validation.json'})
+await finalizePresentation({workspaceDir:folder,candidatePath:stage+'draft.fixed.pptx',finalPath:stage+'final/E11_Intro_IC2IT_2027.pptx',pythonExecutable:d+'/python/python.exe',integrityValidatorPath:sk+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:sk+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:[...[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57,60,61,64,65,66,67,71,72,75].map(page).flatMap(x=>['--require-native-table-slide',String(x)]),'--expected-slide-size-emu','12192000,6858000'],fontPolicy:{basis:'design',families:['Calibri']},requiredNativeTableOwnerSlides:[15,16,17,18,19,20,21,23,29,30,33,34,36,37,39,43,44,47,49,52,53,55,56,57,60,61,64,65,66,67,71,72,75].map(page),requiredNativeChartOwnerSlides:[15,22,70].map(page),verifyArtifactToolImport:true,receiptPath:stage+'validation.json'})
 
 

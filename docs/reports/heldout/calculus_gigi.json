@@ -1,0 +1,32 @@
+{
+  "task": "calculus",
+  "source": "calculus_gigi",
+  "weights": "data/runs/calculus_extra-coco-26_v1/runs/calculus_dual_yolo26s/weights/best.pt",
+  "sha256": "fe444c5929aa9b03f2076c043bebfcf4c61aae87af434a08695e04a6295e7387",
+  "protocol": {
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 0,
+    "device": "cpu",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "augment": false,
+    "split": "test",
+    "plots": false,
+    "verbose": false
+  },
+  "torch": "2.11.0+cpu",
+  "ultralytics": "8.4.183",
+  "images": 37,
+  "positive": 37,
+  "boxes": 144,
+  "metrics": {
+    "metrics/precision(B)": 0.16808078089708792,
+    "metrics/recall(B)": 0.4027777777777778,
+    "metrics/mAP50(B)": 0.12659765236247905,
+    "metrics/mAP50-95(B)": 0.03705146569742733,
+    "fitness": 0.03705146569742733
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task": "gingiva",
+  "source": "gingiva",
+  "weights": "data/runs/gum_weak_balanced_v1/runs/gum_weak_balanced/weights/best.pt",
+  "sha256": "abca7e9d28aebc9f95de3b006ac5f5be1f36a8f931086ed3899e74baa7d461df",
+  "protocol": {
+    "imgsz": 640,
+    "batch": 16,
+    "workers": 0,
+    "device": "cpu",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "augment": false,
+    "split": "test",
+    "plots": false,
+    "verbose": false
+  },
+  "torch": "2.11.0+cpu",
+  "ultralytics": "8.4.183",
+  "images": 160,
+  "positive": 160,
+  "boxes": 1877,
+  "metrics": {
+    "metrics/precision(B)": 0.9327767274346954,
+    "metrics/recall(B)": 0.9536378751293384,
+    "metrics/mAP50(B)": 0.9615695547950369,
+    "metrics/mAP50-95(B)": 0.5473852030380456,
+    "fitness": 0.5473852030380456
+  }
+}

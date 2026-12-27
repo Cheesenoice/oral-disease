@@ -1,0 +1,32 @@
+{
+  "task": "crowding",
+  "source": "crowding_fipdz_screen",
+  "weights": "data/runs/crowding_multiscale_v1/crowding_multiscale/multi_scale/weights/best.pt",
+  "sha256": "25cc982833dadb7550ffa43199eec77e2315ab846ab59460a2dc77337a65fe51",
+  "protocol": {
+    "imgsz": 576,
+    "batch": 32,
+    "workers": 0,
+    "device": "cpu",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "half": false,
+    "augment": false,
+    "split": "test",
+    "plots": false,
+    "verbose": false
+  },
+  "torch": "2.11.0+cpu",
+  "ultralytics": "8.4.183",
+  "images": 20,
+  "positive": 20,
+  "boxes": 31,
+  "metrics": {
+    "metrics/precision(B)": 0.8158603801306152,
+    "metrics/recall(B)": 0.6451612903225806,
+    "metrics/mAP50(B)": 0.7398051572798003,
+    "metrics/mAP50-95(B)": 0.41190366824603275,
+    "fitness": 0.41190366824603275
+  }
+}

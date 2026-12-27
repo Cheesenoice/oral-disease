@@ -2,9 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { photoRegionExplanations } from './photo-assistant';
 import { ArrowRight, Bookmark, CalendarDays, Camera, Check, ClipboardList, Clock3, Cross, Image, LockKeyhole, MapPin, MessageCircle, ScanLine, Stethoscope, SwitchCamera, Trash2 } from 'lucide-react';
 import { eventLabels, serviceInfo, scenarios, services, slots, statusOf, type Case, type Scenario, type State } from './model';
-import { Empty, Intro, media, Photo, Primary, Row, Secondary, Section, TextLink } from './ui';
+import { Empty, Intro, media, Photo, Primary, Row, Secondary, Section, TextLink, ToothFairy } from './ui';
 import { findingsFor, patientAreas, retakeGuides, type Area, type Finding } from './findings';
 import { PhotoChat, ScanChat } from './photo-chat';
+import { clearFlag } from './threshold-review';
 import type { Go, LocalCase, LocalScan, Perform } from './main';
 
 const caseRoute = (id: string) => 'case-' + id;
@@ -17,7 +18,7 @@ const contactOptions = ['Afternoons', 'After 18:00', 'Weekends'];
 
 type Capture = { scenario: Scenario; point?: string; shareArea?: string; attempt: string };
 type NativeScan = { ok: boolean; id?: string; error?: string; message?: string; boxes?: { model: string; label: string; score: number; x: number; y: number; w: number; h: number }[] };
-declare global { interface Window { DentalSelfieNative?: { analyzeImage(dataUrl: string, group: string, callback: string): void; listLocalScans(): string; deleteLocalScan(id: string): boolean }; __dentalResult?: (id: number, json: string) => void } }
+declare global { interface Window { __dentalResult?: (id: number, json: string) => void } }
 function restoreCapture(): Capture {
   try {
     const saved = JSON.parse(sessionStorage.getItem('dentalselfie.current-photo') ?? 'null');
@@ -233,6 +234,7 @@ export function Patient({ state, screen, go, perform, localScans, localCases, su
   }
   if (currentLocalScan) return <LocalScanDetail scan={currentLocalScan} go={go} canShare={!localCases.some(item => item.scanId === currentLocalScan.id)} onShare={() => go('share-local-' + currentLocalScan.id)} onDelete={() => {
     if (window.DentalSelfieNative?.deleteLocalScan(currentLocalScan.id)) {
+      clearFlag(currentLocalScan.id);
       window.dispatchEvent(new Event('dental-scan-updated'));
       go('cases');
     }
@@ -252,7 +254,7 @@ export function Patient({ state, screen, go, perform, localScans, localCases, su
       <Section title="Contact the clinic"><div className="list patient-contact">
         <Row icon={<Stethoscope size={21}/>} title="Ask a dentist" subtitle="Send a question. Find the reply in My cases." onClick={startQuestion}/>
         <Row icon={<CalendarDays size={21}/>} title="Book a visit" subtitle="Request an appointment at the clinic." onClick={() => go('book')}/>
-        <Row icon={<Clock3 size={20}/>} title="Clinic guide" subtitle="Opening hours, fees and visit preparation." onClick={() => go('assistant')}/>
+        <Row icon={<ToothFairy wave/>} title="Clinic guide" subtitle="Opening hours, fees and visit preparation." onClick={() => go('assistant')}/>
       </div></Section>
     </>;
   }
@@ -326,7 +328,7 @@ export function Patient({ state, screen, go, perform, localScans, localCases, su
       {!nativeScan?.result.ok && details.problem && <div className="callout"><p>{details.problem}</p>
         <Primary onClick={startScan}>{scenario === 'failed' ? 'Try again' : 'Retake photo'}</Primary></div>}
       <Section title={nativeScan?.result.ok ? 'Next step' : 'Who would you like to ask?'}><div className="help-options">
-        {nativeScan?.result.ok ? <ScanChat photo={nativeScan.dataUrl} key={attempt} boxes={findings} selected={area ? findings.indexOf(area) : undefined} onAskDentist={askDentist}/>
+        {nativeScan?.result.ok ? <ScanChat scanId={nativeScan.result.id} photo={nativeScan.dataUrl} key={attempt} boxes={findings} selected={area ? findings.indexOf(area) : undefined} onAskDentist={askDentist}/>
           : <PhotoChat key={attempt + point} scenario={scenario} selected={point} onAskDentist={askDentist}/>}
         <button type="button" className="help-option dentist-option" onClick={() => askDentist('')}>
           <span className="help-symbol"><Stethoscope size={21}/></span><span><strong>{nativeScan?.result.ok ? 'Share with dentist' : 'Ask a dentist'}</strong><small>{nativeScan?.result.ok ? 'Choose to share this photo and ask a question.' : `Share ${area ? 'Area ' + area.number : 'your photo'} for a personal reply`}</small></span>
@@ -405,7 +407,7 @@ export function Patient({ state, screen, go, perform, localScans, localCases, su
     <Section title="Clinic services"><div className="list">{services.map(service =>
       <Row key={service.title} icon={<Cross size={18}/>} title={service.title} subtitle={service.duration + ' · From ' + service.fee}
         onClick={() => { setBookingService(service.id); go('book'); }}/>)}</div></Section>
-    <div className="actions"><Secondary onClick={() => go('assistant')}><MessageCircle size={18}/> Clinic guide</Secondary></div>
+    <div className="actions"><Secondary onClick={() => go('assistant')}><ToothFairy/> Clinic guide</Secondary></div>
   </>;
   return <Empty title="This screen is unavailable"><TextLink onClick={() => go('home')}>Return home</TextLink></Empty>;
 }
@@ -493,7 +495,7 @@ function CaseDetail({ entry, perform }: { entry: Case; perform: Perform }) {
         const field = event.currentTarget;
         const text = String(new FormData(field).get('message')).trim();
         if (text && perform({ type: 'message', id: entry.id, text, areaId: point })) { field.reset(); setQuestion(false); }
-      }}><label>Question<textarea autoFocus name="message" required maxLength={500}/></label><Primary>Send question</Primary></form>
+      }}><label>Question<textarea autoFocus name="message" placeholder="What would you like to ask your dentist?" required maxLength={500}/></label><Primary>Send question</Primary></form>
         : <Secondary onClick={() => setQuestion(true)}><MessageCircle size={18}/> Message your dentist</Secondary>}
     </Section>
     <Section title="History"><ol className="timeline">{entry.events.slice().reverse().map((item, i) => <li key={i}><strong>{eventLabels[item.kind]}</strong>
@@ -502,7 +504,10 @@ function CaseDetail({ entry, perform }: { entry: Case; perform: Perform }) {
 }
 
 function ClinicGuide({ go, askDentist }: { go: Go; askDentist: () => void }) {
-  return <><Intro title="Clinic guide">Plan your visit to DentalSelfie.</Intro>
+  return <><div className="fairy-guide">
+    <Intro title="Clinic guide">Plan your visit to DentalSelfie.</Intro>
+    <ToothFairy wave/>
+  </div>
     <div className="guide-faq">{[
       ['When is the clinic open?', 'Monday to Saturday, 08:00 to 19:00 in Ho Chi Minh City.'],
       ['How much does a visit cost?', services.map(item => item.title + ' from ' + item.fee).join('. ') + '.'],
@@ -560,7 +565,7 @@ function LocalScanDetail({ scan, go, onDelete, onShare, canDelete, canShare }: {
       Saved on this device · {new Date(scan.createdAt).toLocaleString()}
     </Intro>
     <LocalPhotoWithBoxes scan={scan} alt="Your dental photo analyzed on this device"/>
-    <ScanChat key={scan.id} photo={scan.image} boxes={scan.boxes}/>
+    <ScanChat key={scan.id} scanId={scan.id} photo={scan.image} boxes={scan.boxes}/>
     <Section title="Model suggestions">
       {scan.boxes.length ? <ul>{scan.boxes.map((box, index) => <li key={index}>{box.label} · {Math.round(box.score*100)}% model score</li>)}</ul>
         : <p>No regions were marked in this photo.</p>}

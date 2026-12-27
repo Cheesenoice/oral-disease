@@ -10,7 +10,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt
 
 
-SOURCE = Path(__file__).resolve().parents[1] / 'report_vi.md'
+SOURCE = Path(__file__).resolve().parents[1] / 'vie/report_vi.md'
 DETAIL = SOURCE.with_name('report_vi_technical.md')
 
 

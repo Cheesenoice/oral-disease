@@ -145,8 +145,13 @@ def test_code_package_allowlist_excludes_secrets_and_raw(tmp_path):
 def test_notebooks_valid_and_syntactically_valid():
     import nbformat
     root = Path(__file__).resolve().parents[2]
-    notebooks = sorted((root / "notebooks").glob("*.ipynb"))
-    assert len(notebooks) == 5
+    notebooks = sorted(p for p in (root / "notebooks").rglob("*.ipynb")
+                       if ".ipynb_checkpoints" not in p.parts)
+    required = {"01_data_audit.ipynb", "02_prepare_splits.ipynb", "02b_upload_kaggle.ipynb",
+                "03_yolov8n_baseline.ipynb", "04_yolo26n_comparison.ipynb",
+                "14_47_calculus_extra_coco_yolo26s.ipynb", "15_12_gum_weak_balanced.ipynb",
+                "16_54_crowding_multiscale.ipynb", "16_64_spacing_ciou_nwd_ablation.ipynb"}
+    assert required <= {p.name for p in notebooks}
     for path in notebooks:
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)
@@ -155,7 +160,10 @@ def test_notebooks_valid_and_syntactically_valid():
                 assert not any(output.output_type == "error" for output in cell.outputs)
                 if path.name.startswith(("03_", "04_")):
                     assert not cell.outputs and cell.execution_count is None
-                compile(cell.source, str(path), "exec")
+                # IPython commands are dispatched by the kernel, not Python's parser.
+                source = "\n".join("pass" if line.startswith(("%pip ", "!nvidia-smi")) else line
+                                   for line in cell.source.splitlines())
+                compile(source, str(path), "exec")
 
 
 def test_pair_failure_stops_other_worker_and_preserves_logs(tmp_path, monkeypatch):

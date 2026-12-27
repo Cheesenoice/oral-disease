@@ -1,12 +1,17 @@
 import { useState, type ReactNode } from 'react';
 import { findingsFor, patientAreas, type Area } from './findings';
-import { ArrowDownRight, ArrowUpRight, ChevronRight, ScanLine } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ChevronRight } from 'lucide-react';
 import { scenarios, type Scenario } from './model';
 
 export const media = (name: string) => import.meta.env.BASE_URL + 'media/' + name + '.webp';
 
+export function ToothFairy({ wave = false }: { wave?: boolean }) {
+  return <img className={wave ? 'fairy-wave' : 'fairy-avatar'} alt="" draggable={false}
+    src={import.meta.env.BASE_URL + (wave ? 'tooth-fairy-wave.png' : 'dentalselfie.png')}/>;
+}
+
 export function Brand() {
-  return <div className="brand"><span className="brand-icon"><ScanLine size={23} /></span>
+  return <div className="brand"><img className="brand-icon" src={import.meta.env.BASE_URL + 'dentalselfie.png'} alt="" />
     <span>Dental<span className="brand-accent">Selfie</span><small>Dental clinic</small></span></div>;
 }
 
