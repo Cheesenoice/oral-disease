@@ -1,8 +1,8 @@
 # Kaggle directory by dataset and task
 
-[All 22 public datasets](PUBLIC_DATASETS.md) · [Start with the five selected checkpoints](MODELS.md) · [Original data](DATASETS.md) · [Machine-readable directory](kaggle.json)
+[All 23 datasets and access levels](PUBLIC_DATASETS.md) · [Start with the five selected checkpoints](MODELS.md) · [Original data](DATASETS.md) · [Machine-readable directory](kaggle.json)
 
-The original CLI inventory covered 21 research datasets and 97 listed notebooks across both owners. The public E11 handoff is the 22nd dataset. Dataset access was verified separately from kernel visibility. The table also retains 37 staged references absent from that listing. **Listed** means visible to the authenticated reader. **Staged** means only a local launch record was found. Neither guarantees public access, training success, or availability of a historical output. Versions refer to the saved input configuration. Check the selected run before reuse.
+The original CLI inventory covered 21 research datasets and 97 listed notebooks across both owners. The [public E11 handoff](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2) brings the public total to 22. The [private backup](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-research-handoff) is a separate owner recovery copy. All 23 belong to trihuynhviprovcl. Dataset access was verified separately from kernel visibility. The table also retains 37 staged references absent from that listing. **Listed** means visible to the authenticated reader. **Staged** means only a local launch record was found. Neither guarantees public access, training success, or availability of a historical output. Versions refer to the saved input configuration. Check the selected run before reuse.
 
 The four public datasets previously hosted by hngphc73 moved to trihuynhviprovcl. For a replay, replace the retired dataset inputs with the links below. Keep the original kernel owners and upstream output versions. Historical run records refer to their original input paths.
 

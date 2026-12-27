@@ -1,6 +1,6 @@
 # From a training notebook to a deployed weight
 
-[Handoff](README.md) · [Raw and prepared data](DATASETS.md) · [Kaggle directory](KAGGLE.md) · [Held-out results and commands](../reports/heldout/README.md)
+[Handoff](README.md) · [Public models and private backup](PUBLIC_DATASETS.md) · [Raw and prepared data](DATASETS.md) · [Kaggle directory](KAGGLE.md) · [Held-out results and commands](../reports/heldout/README.md)
 
 Use the [Android manifest](../../clinic-system/android-app/models/manifest.json) to identify a file. It records the original archive path, the renamed app source, SHA-256 and size. The [export receipt](../../clinic-system/android-app/models/exports.json) ties those bytes to the deployed FP32 ONNX graphs. The app runs three dental-health detectors or two alignment detectors. Each detector has one target class.
 

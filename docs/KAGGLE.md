@@ -1,4 +1,4 @@
-> Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
+> [Current access register · 22 public datasets and 1 private backup](handoff/PUBLIC_DATASETS.md). Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
 
 # Current recovery collection update - 22 October 2026
 

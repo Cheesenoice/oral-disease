@@ -1,6 +1,6 @@
 # Source archives and versioned Kaggle inputs
 
-[Public Kaggle downloads](PUBLIC_DATASETS.md) · [Handoff](README.md) · [Checkpoint selection](MODELS.md) · [All project datasets and notebooks](KAGGLE.md)
+[Public inputs and private backup](PUBLIC_DATASETS.md) · [Handoff](README.md) · [Checkpoint selection](MODELS.md) · [All project datasets and notebooks](KAGGLE.md)
 
 For a training replay use the prepared links. For a data audit obtain the original releases, store them under the exact [original archive paths](originals.json) and check the digests. The 17 local archives include exploratory datasets. Only the inputs listed for a given track are required. IOP was read on Kaggle and is separate from the 17 archives. The project does not grant permission to redistribute third-party images.
 
