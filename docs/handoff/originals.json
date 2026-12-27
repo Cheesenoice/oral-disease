@@ -1,0 +1,70 @@
+{
+  "data/raw/alignment/Dental.v1-dataset-version-2.yolov8.zip": {
+    "bytes": 753366884,
+    "sha256": "5ba4fc0888d5ef007e3ae826ca7bbd12c254e77ddf7cf66babe48d1d4597e2b6"
+  },
+  "data/raw/alignment_external/crowded_teeth_fipdz_v1/original.zip": {
+    "bytes": 48349946,
+    "sha256": "81506f74f33086e680cc37b45d9bd726be0de27f569f5ae1aa6bdc5cb23213df"
+  },
+  "data/raw/alignment_external/dental_app_v8/original.zip": {
+    "bytes": 60849478,
+    "sha256": "d820a29cf7802ba8bc9c34b6270f3dcacb9625c3c945b7f4002210821302e42f"
+  },
+  "data/raw/alignment_external/dentalmate_v3/original.zip": {
+    "bytes": 133254530,
+    "sha256": "f43277174a60be6b8bc578c6c5d31a09fe4860997f62b529f6cd7bc2063f8344"
+  },
+  "data/raw/alignment_external/ghqwdo_glvhdvh_v2/original.zip": {
+    "bytes": 59130549,
+    "sha256": "5f4d9a6c974b6a43521119b1edd6f3c17cf67c24aa62e1eebb6c5b0b9b95521a"
+  },
+  "data/raw/alignment_external/gigikita_discloration_v1/original.zip": {
+    "bytes": 253833668,
+    "sha256": "3cfa9499e0fe563b487a4db6a357668da75068ea3726e1f384fc6dedf74049d3"
+  },
+  "data/raw/alignment_external/teeth_gap_v1/original.zip": {
+    "bytes": 8519089,
+    "sha256": "091923e87bbcd4aa5cd1eb93aa6ab0ee72ff3b522eb451c603ebb04d95abba98"
+  },
+  "data/raw/alignment_omni/OMNI_COCO.zip": {
+    "bytes": 91200313,
+    "sha256": "3ea84e0b7f28526f80b000dfd9bfdf4677f54d66e24d5a60eedfc93afe87f525"
+  },
+  "data/raw/alignment_roboflow/OCCLSAL_ORTHO_AI_v3.coco.zip": {
+    "bytes": 37322626,
+    "sha256": "f318b7336bab8a73dcda93ad99bb7f13d70f79a30f71eca03f87f9200d17fec4"
+  },
+  "data/raw/calculus_pknu_2023/calculus.zip": {
+    "bytes": 10490139,
+    "sha256": "84cb776280e7830c0ef88f669f27a7728cbce71d41eccb0cf8d90693dd80d100"
+  },
+  "data/raw/calculus_pknu_2023/normal.zip": {
+    "bytes": 7202906,
+    "sha256": "b9f7bd8c4ad67b4b4ecf5f672496d1ece43bec669bd6146a54ca4630f04bb5e7"
+  },
+  "data/raw/calculus_singh868/multi-class-oral-disease-detection-dataset.zip": {
+    "bytes": 292869544,
+    "sha256": "a85da694d304d3f53c85421b201fad49a3cb6661b639ad05374d341d41f460ca"
+  },
+  "data/raw/caries/Dataset.zip": {
+    "bytes": 1576115314,
+    "sha256": "4ea6f6be818702041d07409aa982ee1fb84e096bf53621475dba98e56551fc4c"
+  },
+  "data/raw/gingivitis_mio/GINGIVITIS.zip": {
+    "bytes": 461756296,
+    "sha256": "e10df4a04226ae7d6e9415c628f015f4d9939d04f72ae8fd087408a14dad76a6"
+  },
+  "data/raw/gingivitis_mio/SANO.zip": {
+    "bytes": 433825820,
+    "sha256": "12629aacd1c270932b0e34da7d6916c4c0b6cbd129b134be84d0b734a37e1b83"
+  },
+  "data/raw/gum/Dataset.rar": {
+    "bytes": 6552111937,
+    "sha256": "16669f74665ff0deca6ddd25feb0d233e52fdc2313265465bf91731af1e8956b"
+  },
+  "data/raw/oralhygienedetection2_v1/original.zip": {
+    "bytes": 27223017,
+    "sha256": "c5a70f07bcced8901335cd0940b4f07bc4a92c6025b376f45f07aef25bd33eae"
+  }
+}

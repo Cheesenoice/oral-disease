@@ -1,0 +1,6 @@
+{
+  "data/runs/gum_binary_v8n_v4/runs/gum_binary_v8n/weights/best.pt": "416d220979011a34aaf2aa227cf806734b749a639e1113c851b5ec0a058bedaa",
+  "data/runs/spacing_iop_transfer_v2/central_tooth_mask_pretrain/weights/best.pt": "e70739ddc2d48163d2aab75bc4116294189253c325e77f960dbe02aad4dd5337",
+  "spacing_nwd/common_anatomy_init.pt": "79cd1f987d0dc53a68bbd7ea68dca69d2f71fe51fb5abd86c657b552a85723be",
+  "spacing_nwd/ciou_nwd_best.pt": "1acdcde12363e3e36a3f9cdb601923e1c0b01c59d04fa47db24095162f419197"
+}
