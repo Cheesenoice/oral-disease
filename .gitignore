@@ -95,3 +95,4 @@ progress_report_01/output/*.docx
 !data/processed/calculus_additional_sources_v1/
 !data/processed/calculus_additional_sources_v1/manifest.json
 !data/manifests/*.normalized.csv
+!docs/handoff/kaggle.json

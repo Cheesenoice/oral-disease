@@ -1,3 +1,5 @@
+> This development snapshot predates final selection. See [selected experiments](../handoff/MODELS.md) and [source tests](heldout/README.md).
+
 # DentalSelfie experiment and reproduction index
 
 Snapshot of verified or explicitly qualified development results, 22 November 2026. Start with the notebook links below. Each row identifies its own evaluation task and cohort.
@@ -35,4 +37,3 @@ Snapshot of verified or explicitly qualified development results, 22 November 20
 2. Re-evaluate the saved `best.pt` on the notebook's locked validation before retraining. Verify its SHA-256 against the versioned run summary. Preserve the inference size, evaluator, confidence settings and checkpoint selection rule.
 3. Reproduce the matched control and candidate on Kaggle and export each `args.yaml`, `results.csv`, checkpoint, summary and validation plots. Consult [Kaggle execution](../KAGGLE.md) and [current status](../STATUS.md) for available outputs and unfinished runs.
 4. Report mAP50 and mAP50–95 with sample counts, label granularity and test-access status. Report image classifier macro-F1 and image flag counts with their own denominators. Reused source validation describes the development benchmark. Independently labeled phone photos are required to estimate phone performance.
-

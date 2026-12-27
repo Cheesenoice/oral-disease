@@ -1,3 +1,5 @@
+> Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
+
 # DentalSelfie - Repository and Research Handoff
 
 This document is the starting point for a new coding or research agent. Treat `docs/STATUS.md` as the source of truth for the latest state, then read the task-specific plan and report linked below. This repository is public; never add credentials, personal phone captures, or private/pilot review images.

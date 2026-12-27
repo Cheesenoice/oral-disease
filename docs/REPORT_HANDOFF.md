@@ -1,3 +1,5 @@
+> Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
+
 # DentalSelfie report handoff
 
 **Repository checked:** 9 December 2026  

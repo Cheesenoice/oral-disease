@@ -1,5 +1,17 @@
 # DentalSelfie defense slides
 
+## Released decks
+
+| Edition | Artifact | Source |
+|---|---|---|
+| Vietnamese, 92 slides | [PPTX](output/E11_Intro_IC2IT_2027.pptx) | [Vietnamese builder](code/intro20/build.ps1) |
+| English, 92 slides | [PPTX](output/E11_Intro_IC2IT_2027_EN.pptx) | [English builder](code/english92/build.py) |
+| Earlier Vietnamese RAG deck, 88 slides | [PPTX](output/DentalSelfie_Defense_VI_E11_RAG.pptx) | [Legacy builder](code/rag88/build.ps1) |
+
+The English builder uses the frozen Vietnamese deck and a SHA-256 guard. Run `python defense_slides/code/english92/build.py` with lxml installed. If you change the base deck, regenerate the translation mapping and review the slides before changing the guard. The older names and counts below describe the builders' history.
+
+## Builder history
+
 Keep both editions. Close only the target presentation before rebuilding. Run either command from the repository root in Windows PowerShell 7.
 
 | Edition | Command | File under defense_slides/output |

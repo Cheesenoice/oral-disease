@@ -1,3 +1,5 @@
+> Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
+
 # DentalSelfie Model Training Playbook
 
 **Purpose:** a reusable, evidence-based guide for preparing data, training, evaluating and promoting models across the project's current dental labels.
@@ -139,4 +141,3 @@ Save at minimum: source/license/version, source and derived hashes, manifest and
 - Collect any already-running output before deciding on more training. Never replace a collected result with an uncollected/latest-version assumption.
 - Preserve fixed validation and test boundaries; check git status before editing or publishing.
 - Update `docs/STATUS.md` only with observed evidence and the next executable action.
-

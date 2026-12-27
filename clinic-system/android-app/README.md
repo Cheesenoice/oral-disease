@@ -7,11 +7,11 @@ Installable arm64 debug prototype. The patient sees two choices only: **Bệnh r
 | Bệnh răng | Caries, calculus, gingival appearance |
 | Thẩm mỹ răng | Crowding, spacing |
 
-Inference runs locally with ONNX Runtime. The new React interface is the Android launcher. Its **Take or choose a photo** control opens Android's file/camera picker; the chosen image is passed to the ONNX bridge without sending it to a server. Patients can reopen and delete analyzed images from **My cases → Photo history**. The current clinic roles and appointment records are an on-device prototype; the React clinic case flow is not yet connected to the companion API.
+Inference runs locally with ONNX Runtime. The new React interface is the Android launcher. The **Start photo check** screen opens the camera preview and offers a gallery picker; the chosen image is passed to the ONNX bridge without sending it to a server. Patients can reopen and delete analyzed images from **My cases → Photo history**. The current clinic roles and appointment records are an on-device prototype; the React clinic case flow is not yet connected to the companion API.
 
 ## Clinic interface
 
-The launcher opens the English patient and clinic interface from `../web-demo` in Android WebView. Gradle bundles its scripts, styles, fonts and images in the APK. The four roles share local case and calendar state on this device. In **Start photo check**, the user can switch between the rear and front camera, capture a frame, or choose a gallery image; all models for the selected group run locally through the ONNX bridge. Camera access is requested by Android only when the user opens the preview. The legacy native scanner Activity and its image-share route have been removed from the APK; Kotlin provides the model runtime, file chooser, camera permission bridge and local scan store.
+The launcher opens the English patient and clinic interface from `../../web-demo` in Android WebView. Gradle bundles its scripts, styles, fonts and images in the APK. The four roles share local case and calendar state on this device. In **Start photo check**, the user can switch between the rear and front camera, capture a frame, or choose a gallery image; all models for the selected group run locally through the ONNX bridge. Camera access is requested by Android only when the user opens the preview. The legacy native scanner Activity and its image-share route have been removed from the APK; Kotlin provides the model runtime, file chooser, camera permission bridge and local scan store.
 
 ## Build and install
 
@@ -77,4 +77,3 @@ Ask for a reply in a specific language to set the preference for that conversati
 The native dialog encrypts the API key with AES-GCM using Android Keystore. Another Keystore key protects chat contents with the role and scan ID as authenticated data. The APK contains no API key. The desktop development environment is separate. No proxy or running PC is required. Device owners and compromised runtimes can still use the credential. For a shared service credential use server-side authorization.
 
 See [Gemini API keys](https://ai.google.dev/gemini-api/docs/api-key) and [generateContent](https://ai.google.dev/api/generate-content).
-

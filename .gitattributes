@@ -20,3 +20,5 @@ data/manifests/*.csv -text
 data/manifests/*.lock.json -text
 data/processed/**/manifest.csv -text
 data/processed/**/manifest.json -text
+src/configs/label_mappings.json text eol=lf
+docs/reports/data_preparation/audit_records.jsonl text eol=lf

@@ -1,4 +1,57 @@
-# Project Status - 29 November 2026
+# Project status · E11 handoff
+
+[English handoff](handoff/README.md) · [Dataset versions](handoff/DATASETS.md) · [Kaggle notebooks](handoff/KAGGLE.md) · [Final models](handoff/MODELS.md) · [Held-out comparison](reports/heldout/README.md)
+
+The five Android specialists, training evidence, held-out evaluation, clinic prototype, bilingual thesis and both 92-slide defense editions are archived. The source tests have been used. No new training or model selection is active. Earlier plans and pending actions below are a dated work log.
+
+- Recovered the exact 16.62 segmentation teacher from Kaggle. A fresh GitHub checkout restored the app source weights and built the ARM64 debug APK and web UI. The Python suite passed 50 checks. The web suite passed 11.
+- Restored 2,175 D1 and 1,067 D2 images from extracted original inputs using the committed split assignments. Image, label and manifest checks passed. Versioned manifests alone no longer cause missing image directories to be treated as ready.
+- The Kaggle directory distinguishes 97 listed kernels from 37 local staging records. The [private recovery dataset](https://www.kaggle.com/datasets/hngphc73/dentalselfie-e11-research-handoff) contains no training images. Its 48 contents were downloaded individually and verified against the digest file. The original jobs were preserved.
+- Next action on a new machine is to follow the [restore checklist](handoff/README.md) and run `python src/scripts/verify_handoff.py --weights`. Retain the original archive backup and private working material separately.
+
+---
+
+## Earlier project log · 29 November 2026
+
+## Application feature guide
+
+The [Vietnamese feature guide](../report/08_TINH_NANG_DENTALSELFIE_VI.md) maps the four roles, offline scans, online chat, evidence and scheduling to the current interface. It distinguishes local photo reviews from clinic records and sample-only controls. Next run its three walkthroughs on the ARM64 demo phone using approved demonstration photos.
+
+## Dentist threshold review
+
+Open Dentist, choose a locally stored scan, then choose **AI review**. The Android app runs one specialist on the saved JPEG and caches the preview in the open case. The slider filters candidates from a verified in-memory ONNX copy with a 0.05 score gate. **Saved** retains the original boxes and chat. Scores can differ after JPEG encoding. After replacing any ONNX asset, run `python clinic-system/android-app/build_review_manifest.py` with ONNX installed and verify the five graphs before rebuilding. A hash mismatch disables the affected preview.
+
+Same-mode counts describe other saved photos only. The second-opinion flag stays local. Neither feature estimates disease frequency. The browser without native inference can only filter existing boxes.
+
+Both debug ABIs built. Android 15 emulator checks covered all five specialists, including empty alignment results. One caries example showed one area at 25% and two at 5% (extra score 11.8%). The stored results were unchanged. TypeScript, 11 web tests and 320/390 px browser checks passed. Next verify latency, contrast and touch targets on an ARM64 phone.
+
+## RAG technical report
+
+The [Vietnamese RAG report](../report/07_RAG_DENTALSELFIE_VI.md) documents the current retriever, worked examples, Android storage and limitations. Five retrieval scenarios were run locally and all five chat tests passed. Next collect independently labeled queries before reporting retrieval quality.
+
+## Clinic forms
+
+Dentist notes and patient replies now have separate editors with save feedback. Shared form controls and the Android key field were restyled. The ARM64 debug build passed. Browser tests at 320 and 390 CSS pixels verified reopening saved notes and replies. Next inspect keyboard behavior and the native settings dialog on a phone.
+
+## Dentist scan details
+
+Open **Switch role → Dentist → Shared for review** or **On-device scans**. Tap a row to open the saved image, area confidence bars and pixel coordinates. The review uses recorded detections without rerunning the models. **Other cases** defaults to all stages. Android 15 emulator checks opened both local routes, selected Area 2 and zoomed. Browser checks at 320 and 390 CSS pixels also covered replies, note persistence, scans without detections and the existing sample workflow. Next verify long lists and portrait photos on the ARM64 demo device.
+
+## Tooth Fairy assistant
+
+The [waving mascot](../clinic-system/android-app/branding/tooth-fairy-wave.png) appears on Ask AI and the clinic guide. Chat headers, replies and AI settings use the original avatar. The ARM64 debug APK contains both images. TypeScript, 11 Node tests and browser checks of the bundled UI at 320, 390 and 478 CSS pixels passed. Citation navigation and PDF reading still worked in the browser. Next check the updated chat with the keyboard open on the demo phone.
+
+## Evidence ranking and PDF reader
+
+The [Evidence tab](../clinic-system/android-app/README.md#local-evidence-and-location-answers) stores per-question retrieval scores and distinguishes cited documents from other matches. All 33 bilingual pages in 14 offline PDF summaries were checked against the card text in the APK. Eleven Node tests passed. Browser checks covered mobile ranking, citation navigation, filters, page changes and zoom. Android 15 emulator checks covered the library, local rendering, page changes and hardware Back. Next verify a fresh online conversation on an ARM64 phone and compare its saved trace after restart. No new patient image was uploaded for these checks.
+
+## Tooth Fairy app icon
+
+The [Tooth Fairy artwork](../clinic-system/android-app/branding/dentalselfie.png) is used for the Android launcher, clinic header and web favicon. ARM64 debug assembly passed. APK inspection confirmed the adaptive launcher, five legacy densities and the bundled header image. Next check the launcher mask on the demo phone.
+
+## Android scan chat and local retrieval
+
+The [Android chat guide](../clinic-system/android-app/README.md#local-evidence-and-location-answers) covers the 33 bilingual cards, 14 sources, citation validation, encrypted per-scan memory and display-relative box map. ARM64 debug assembly succeeded. APK inspection confirmed the cards and five ONNX assets. TypeScript and ten Node tests passed. A direct two-turn API smoke check used a synthetic diagram and recovered Area 1 on a text-only follow-up. No patient image was sent. Next verify touch tooltips, role separation and restart recovery on an Android device.
 
 ## E11 five research stories
 
@@ -511,7 +564,7 @@ Last YOLO training update: 2026-10-21T04:01:26.976072+00:00. Both method ablatio
 
 ## Five-label product plan - 12 November 2026
 
-See [five-label MVP plan](FIVE_LABEL_MVP_PLAN.md). Next action: audit calculus and frontal orthodontic boxes and permissions. Existing caries weights are the proposed first Android detector. Planning only.
+See [five-label MVP plan](archive/plans/FIVE_LABEL_MVP_PLAN.md). Next action: audit calculus and frontal orthodontic boxes and permissions. Existing caries weights are the proposed first Android detector. Planning only.
 
 ## Calculus source audit started - 16 November 2026
 
@@ -547,7 +600,7 @@ SciSpace reviewed intraoral calculus and small-lesion methods. Source geometry r
 
 ## Five-label literature expansion - 17 November 2026
 
-Completed three SciSpace searches, eight shortlisted studies, targeted reproducibility extraction and primary-source checks. See docs/FIVE_LABEL_RESEARCH_ROADMAP.md and saved search evidence. AlphaDent author repo provides dataset mirrors, code and large YOLO segmentation weights; no new dataset downloaded here. HFSA-DETR PubMed abstract reports external 93.2% mAP50, but exact external dataset/labels and usable code/weights unresolved. Alignment still lacks verified ready-to-train exact-label frontal boxes. Next independent work: collect 14.4 calculus, prepare D2 binary detection conversion, audit frontal alignment sources. New proposed advanced methods and reserved notebook numbers are plans, not executed results.
+Completed three SciSpace searches, eight shortlisted studies, targeted reproducibility extraction and primary-source checks. See docs/archive/plans/FIVE_LABEL_RESEARCH_ROADMAP.md and saved search evidence. AlphaDent author repo provides dataset mirrors, code and large YOLO segmentation weights; no new dataset downloaded here. HFSA-DETR PubMed abstract reports external 93.2% mAP50, but exact external dataset/labels and usable code/weights unresolved. Alignment still lacks verified ready-to-train exact-label frontal boxes. Next independent work: collect 14.4 calculus, prepare D2 binary detection conversion, audit frontal alignment sources. New proposed advanced methods and reserved notebook numbers are plans, not executed results.
 
 ## Calculus 960 v1 results - 17 November 2026
 
@@ -579,7 +632,7 @@ Both v1 runs completed 60 epochs. Latest v8s v2 CANCEL_ACKNOWLEDGED has no outpu
 
 ## Binary gingival stage prepared - 17 November 2026
 
-User requested transition to the next label and later return to calculus. Executed notebooks/gingivitis/15_1_binary_gingival_data.ipynb. Verified locked manifest and all 907 train/validation image and label checksums. Derived data/processed/gum_binary_v1 contains 747 train images /8759 positive boxes and 160 validation images /1871 positive boxes. Zero completely annotation-negative images in both splits; negatives remain a coverage gap. Mild and marked source regions merged, grade0 regions omitted as target background. Inspected six seeded box overlays. Original test unopened. Prepared 15.2n and 15.2s training notebooks, schema and syntax checked; not executed or uploaded. Research and execution plan in docs/GINGIVITIS_NEXT_STAGE.md. HFSA-DETR abstract checked, full method/code still unresolved. Next package audited binary data with manifest and attach fixed Kaggle version, then launch matched baselines. Alignment exact-label data still pending.
+User requested transition to the next label and later return to calculus. Executed notebooks/gingivitis/15_1_binary_gingival_data.ipynb. Verified locked manifest and all 907 train/validation image and label checksums. Derived data/processed/gum_binary_v1 contains 747 train images /8759 positive boxes and 160 validation images /1871 positive boxes. Zero completely annotation-negative images in both splits; negatives remain a coverage gap. Mild and marked source regions merged, grade0 regions omitted as target background. Inspected six seeded box overlays. Original test unopened. Prepared 15.2n and 15.2s training notebooks, schema and syntax checked; not executed or uploaded. Research and execution plan in docs/archive/plans/GINGIVITIS_NEXT_STAGE.md. HFSA-DETR abstract checked, full method/code still unresolved. Next package audited binary data with manifest and attach fixed Kaggle version, then launch matched baselines. Alignment exact-label data still pending.
 
 ## Binary gingival Kaggle submission - 17 November 2026
 
@@ -605,7 +658,7 @@ Inspected all 23 source panels and representative model overlays. Both detectors
 
 ## Gingival filter feasibility planning - 18 November 2026
 
-Counted 210 grade-0 source regions in 87 D2 train images, 49 in 23 validation images and zero entire-image negatives. Historical R1 ROI predictions on annotation crops correctly retained 18/49 grade-0 labels and 1826/1871 positive rows after grade collapse. These counts precede binary box deduplication and do not evaluate predicted crops. Next execute 15.5 with saved YOLOv8n and R1 weights on predicted crops, compare grade-0 overlaps and positive recall at the fixed 15.3 operating point, and separately prepare an independently reviewed negative/mixed evaluation cohort. See docs/GINGIVITIS_NEXT_STAGE.md.
+Counted 210 grade-0 source regions in 87 D2 train images, 49 in 23 validation images and zero entire-image negatives. Historical R1 ROI predictions on annotation crops correctly retained 18/49 grade-0 labels and 1826/1871 positive rows after grade collapse. These counts precede binary box deduplication and do not evaluate predicted crops. Next execute 15.5 with saved YOLOv8n and R1 weights on predicted crops, compare grade-0 overlaps and positive recall at the fixed 15.3 operating point, and separately prepare an independently reviewed negative/mixed evaluation cohort. See docs/archive/plans/GINGIVITIS_NEXT_STAGE.md.
 
 ## Gingival region filter feasibility completed - 18 November 2026
 
@@ -622,7 +675,7 @@ Alignment search continuation: identified Rocky midline-shift-segementation-ns2c
 Alignment notebook-only public Kaggle artifact created at trihuynhviprovcl/dentalselfie-alignment-notebook. Uploaded 16_2_frontal_yolo11_baseline.ipynb SHA256 1aa7a303bdd6f7b219103f7b9096da8c40b0ec52da974c91169ce268de23df35. This artifact contains code only, no data, and no model run. Preparing a verified frontal data source remains outstanding.
 Occlusal source exploratory benchmark submitted 18 November 2026. User requested Kaggle data and training. Prepared COCO target-positive images with conservative train exclusion for dHash cross-split candidate pairs, 624 train images /705 boxes and 38 validation images /42 boxes. This source is occlusal with some posterior crowding and is not a frontal-phone benchmark. Data published as trihuynhviprovcl/dentalselfie-alignment-occlusal-source; notebook 16.3 YOLO11n public kernel trihuynhviprovcl/dentalselfie-alignment-occlusal-20261118 v1 RUNNING. Requested Tesla T4, actual GPU and input checks pending logs. Source test unopened. Frontal two-label data preparation remains pending; do not interpret this auxiliary experiment as the requested frontal model.
 Alignment occlusal YOLO11n v1 completed and collected 18 November. 60 epochs, best 12, final mAP50 70.01%, mAP50-95 32.89%, P54.63%, R78.74%. Per class AP50 midline diastema 83.0% (6 boxes), source crowding 57.0% (36 boxes). Checkpoint hash and epoch metrics verified. Tesla T4 observed. Data is source occlusal and contains posterior examples; source-positive-only and repeated-looking validation scenes limit interpretation. See docs/reports/alignment/OCCLUSAL_BASELINE_RESULTS.md. Frontal target data remains outstanding.
-Alignment improvement implementation started. Created and visually inspected 12 original Roboflow cross-split candidate pairs; several show same scenes, including train 114 / validation 27. The suspected train images were excluded from 16.3. Wrote docs/ALIGNMENT_EXPERIMENT_ROADMAP.md with paper-backed annotation protocol, matched YOLO11n/YOLO11s/occlusal-initialization arms, error-driven ablations and independent phone evaluation. OMNI target annotation and eligible publication remain pending; no new GPU run or test access.
+Alignment improvement implementation started. Created and visually inspected 12 original Roboflow cross-split candidate pairs; several show same scenes, including train 114 / validation 27. The suspected train images were excluded from 16.3. Wrote docs/archive/plans/ALIGNMENT_EXPERIMENT_ROADMAP.md with paper-backed annotation protocol, matched YOLO11n/YOLO11s/occlusal-initialization arms, error-driven ablations and independent phone evaluation. OMNI target annotation and eligible publication remain pending; no new GPU run or test access.
 Extracted 36 OMNI priority-1 candidate photos to data/processed/alignment_omni_pilot after verifying source SHA256 (26 train, 10 validation). Pilot provenance and pending annotation protocol saved; no synthetic labels created. Exact frontal status and target boxes remain unreviewed.
 Alignment frontal stage: executed 16.4 local pilot audit verifying 36 candidate image hashes and saved visual outputs. Prepared 16.2b YOLO11s and 16.2c YOLO11n occlusal-initialization comparison notebooks, validating notebook structure, syntax and matching epochs/imgsz/batch/seed with 16.2. Transfer notebook checks 16.3 checkpoint SHA256. These are unexecuted; no frontal target boxes or reviewed target-negative statuses exist yet, and OMNI redistribution terms remain unresolved. No GPU job or data upload started.
 User requested two frontal Kaggle training runs. Checked local alignment data: no reviewed two-target frontal manifest, boxes or confirmed negative status; 36 OMNI pilot images remain pending review. Published notebook-only artifact update including 16.2b and 16.2c to trihuynhviprovcl/dentalselfie-alignment-notebook. No new kernels pushed, because both would fail the missing-manifest assertion. Initial code-only publication retry accidentally republished baseline alone before the corrected update. Next obtain target annotations and confirmed image usage terms, publish dataset and submit two GPU kernels.
@@ -851,3 +904,66 @@ The paper/output Word and PDF contain the revised six-page IEEE-format superviso
 ## Dataset atlas
 
 [00_dataset_atlas](../notebooks/00_dataset_atlas.ipynb) executed and validated with eight embedded figures. No shared recorded train/validation group IDs in D1, D2, GigiKita or filtered spacing. Patient independence remains unverified. For rehearsal, compare the two calculus domains in section 03 before showing detector results.
+
+## RAG defense update
+
+[88-slide Vietnamese edition](../defense_slides/output/DentalSelfie_Defense_VI_E11_RAG.pptx) rendered in PowerPoint. Rehearse the offline versus online distinction on 29 and the worked retrieval example on 85–88. Chat checks are software tests only.
+
+## Single-slide introduction
+
+Captured DentalSelfie_API35 home and a saved example in defense_slides/assets/intro-{home,result}.png for the new one-slide presentation. Keep the historical result distinct from fresh inference. Await the next requested slide.
+
+## Revised introduction for the defense
+
+The 13-slide opening in the E11 presentation uses new Android API 35 screenshots and the current shared web UI for the retrieval example. Source captures are under defense_slides/assets/overview. Offline scans returned a caries box and a spacing box on two examples. AI review showed one candidate at 25 percent and two at 7 percent. No live Gemini request was made. For rehearsal, distinguish local photo review from a separate appointment request.
+
+## Dataset introduction
+
+Slides 14–18 of the live E11 presentation use notebook 00 outputs. The calculus slide reconciles notebook 14.47 retained groups with box counts, 287 train images and 1,344 boxes before replication. Rehearse the distinction between repeated scenes and broad spacing labels.
+
+Local E11_Intro_PTIT.pptx restores the PTIT logo on the 18-slide introduction. Spaces access unavailable. Next discussion covers caries and calculus.
+E11_Intro_Classic.pptx retains the 18 slides and restores the original white cover with the app icon beside the title. Use this local edition for rehearsal.
+E11_Intro_IC2IT_2027.pptx adds slide 19, a 20-second manuscript highlight based on Table 2 (477 validation images). Rehearse using its speaker notes. No acceptance claim.
+
+## E11 defense presentation
+
+The [Vietnamese deck](../defense_slides/output/E11_Intro_IC2IT_2027.pptx) now has 20 slides. Slides 14 and 15 cover the spacing manuscript and the matched development comparison before the five datasets. PowerPoint rendered all slides without text overflow and retained table edits on a disposable copy. The [build guide](../defense_slides/README.md) describes the shared layout and language files. Next rehearse the speaker notes on slides 14 and 15, including the recall tradeoff and handoff to slide 16.
+The prior 19-slide edition (retired) was rebuilt from the retained source. Keep it separate from the active presentation.
+The [full Vietnamese RAG defense](../defense_slides/output/DentalSelfie_Defense_VI_E11_RAG.pptx) was rebuilt separately from local sources. Preserve both editions. Review the full deck before the defense.
+The separated defense_slides/code/rag88 and intro20 packages rebuilt from a clean Git snapshot. Text, notes and chart values matched both reference presentations. Next use the edition-specific build commands in defense_slides/README.md.
+Intro slides 14–15 now distinguish training-only NWD from mobile inference. PowerPoint rendered all 20 slides. Next rehearse the checkpoint comparison at separate F1 operating points.
+The intro20 source now builds 23 slides. Slides 21–23 compare image counts, target presence and label structure against notebook 00. PowerPoint rendered all 23. Next rehearse the distinction between missing annotations and negative cases.
+Slide 21 now names each dataset alongside its counts. Next review the source breakdown during rehearsal.
+Slides 24–33 cover the caries and calculus experiments by Nguyen Viet Anh. Rendered 33 slides and verified speaker notes for all ten additions. Next rehearse the tradeoffs at fixed confidence and across calculus validation views.
+The current introduction includes 43 slides with the gingival section on 34–43. PowerPoint rendered all pages. Next rehearse the handoff to the alignment experiments, keeping D2 region detection and MIO image alerts separate.
+The current 37-slide talk condenses the gum section to four slides. Next rehearse the shift from grading to localization.
+The current deck includes six alignment slides on pages 38–43. PowerPoint rendered all 43 slides and the six new speaker notes were verified. Next rehearse why the 576 px crowding model and the 60.68% spacing model were retained.
+Five one-image detector probes added to the 48-slide defense. PowerPoint rendered all slides without overflow. Next rehearse the distinction between activation magnitude and causal evidence.
+The introduction now has 53 slides. Weight initialization diagrams are on pages 27, 35, 40, 45 and 50. Next rehearse the distinction between transferring weights and generating pseudo-labels.
+The five initialization diagrams now use branching connectors. All 53 slides rendered. Next rehearse the parallel model paths.
+Mobile slides 54–58 now distinguish CPU timing from Android emulator screenshots. Next benchmark the same inputs on ARM64 hardware.
+The current deck has 58 original slides plus 12 title-only section dividers. PowerPoint rendered 70 pages. Next rehearse speaker transitions.
+
+The 77-slide edition includes the RAG section on slides 71–77. Verified two local retrieval traces and five chat tests. Next, rehearse the Evidence walkthrough.
+The 80-slide edition covers RAG on slides 71–80. All 33 English/Vietnamese page texts and URLs matched the TypeScript library across 14 PDF briefs. Next, rehearse the distinction between retrieval relevance and clinical evidence on slides 74 and 79.
+The Vietnamese defense now has 90 slides. PowerPoint rendered the closing section (81–90). Slide 86 reports an Android 15 emulator example only. Next, rehearse the on-device demo from slide 88 with an approved image.
+The 90-slide edition now places the live demo on slide 17 between the last clinic screenshot and the research section. Next, rehearse the transition from the demo into the spacing study.
+Added defense_slides/HUYNH_HUU_TRI_HOC_BAO_VE.md for the 90-slide Vietnamese defense. Checked the slide order and all 21 links and image references. Next, rehearse slide 17 and explain the matched versus selected-checkpoint comparisons on slides 58 and 64.
+Restored the full 90-slide Vietnamese defense and original build path. The demo with notes remains at slide 17. Next, rehearse using the matching 90-slide study guide.
+Rendered IOP 909 tooth contours and Dental v1 validation box in report/figure/IOP_Dental_compare.png. Next, use the comparison to explain slide 60.
+Slide 60 and the study guide now show IOP vs Dental v1. Verified the 90-slide file in PowerPoint after replacing only slide 60 and its notes. Check chart validator compatibility before rebuilding the entire deck.
+
+Slide 57 now covers five possible crowding cues in Vietnamese and English. Verified the PowerPoint rendering. Next, rehearse the distinction between visual cues and annotation classes.
+
+## Frozen source tests opened for five detectors
+
+User-authorized local inference completed for nine source cohorts plus nine sensitivity checks. See [results and reproduction](reports/heldout/README.md). No retraining. These test views have now been read and must not guide tuning. Next obtain independent, labeled full-mouth calculus photos with documented patient separation.
+The 92-slide Vietnamese defense now includes the five-model test comparison and screening sensitivity on slides 66–67. Verified in PowerPoint. Next rehearse the handoff to mobile optimization on slide 68.
+Slide 67 now summarizes screening qualitatively. Full metrics remain in docs/reports/heldout/comparison.csv. Next verify patient-separated data.
+Slides 72–73 clarify desktop model medians and single-run emulator timings. No connected ADB device. Next benchmark repeated scans on ARM64 hardware.
+English PTIT Form 11 summary exported to final_thesis_report/en/summary in DOCX and PDF. Word rendered 15 A4 pages. Next print three PDF copies for the committee after checking the class entry against the roster.
+Form 11 uses black headings and monochrome table styling. RAG appears on page 13. Print the 15-page PDF for review.
+Created a separate 92-slide English PowerPoint and English notes in defense_slides/output/E11_Intro_IC2IT_2027_EN.pptx. English build and QA scripts live in defense_slides/code/english92. The Vietnamese source remains unchanged. Next rehearse with the original bilingual app screenshots.
+E11 defense reference index added in defense_slides/E11_PHAN_BIEN.md and .html. All local targets exist. Next check access to external Kaggle and Roboflow sources before presenting.
+
+- Defense quick reference, section 6 (HTML and Markdown): verified WHO Vietnam figures and the US ADA survey. Next validate the proposed photo review workflow with local dentists.

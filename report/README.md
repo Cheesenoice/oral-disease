@@ -1,5 +1,11 @@
 # DentalSelfie | Supervisor research report
 
+**Current release** · [Engineering handoff](../docs/handoff/README.md) · [Selected model weights](../docs/handoff/MODELS.md) · [Source tests and screening](../docs/reports/heldout/README.md)
+
+**English editions** · [07 · RAG, scoring and citations](07_RAG_EN.md) · [08 · Roles and walkthroughs](08_FEATURES_EN.md)
+
+The November narrative below predates the held-out evaluation. Use the linked test record for the final comparison.
+
 [08 · DentalSelfie feature guide by role and demo walkthroughs (Vietnamese)](08_TINH_NANG_DENTALSELFIE_VI.md)
 
 [07 · DentalSelfie RAG methodology, scoring and storage (Vietnamese)](07_RAG_DENTALSELFIE_VI.md)

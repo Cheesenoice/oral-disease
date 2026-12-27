@@ -1,5 +1,7 @@
 # DentalSelfie Final Thesis Acceptance Report
 
+**Submitted editions** · [English PDF](en/DentalSelfie_PTIT_Report_EN.pdf) · [Vietnamese PDF](vie/DentalSelfie_PTIT_Report_VI.pdf) · [English files](en/) · [Vietnamese files](vie/) · [Research handoff](../docs/handoff/README.md). Earlier output paths below belong to the build history.
+
 ## PTIT undergraduate graduation project editions
 
 The two current editions identify DentalSelfie as an undergraduate graduation project. The cover uses the title, topic, student and supervisor order shown in the [PTIT graduation project example](https://tel.ptit.edu.vn/wp-content/uploads/sites/24/2025/10/Mau-huong-dan-quyen-DA-TN.-doc.pdf) and the faculty and campus labels appropriate to this report. The PTIT example is published by Faculty of Telecommunications 1. The prior local Word template supplies the frame and Word layout. The report keeps the seven-chapter research progression of the BRCA example and the requested separate assignment sheet.

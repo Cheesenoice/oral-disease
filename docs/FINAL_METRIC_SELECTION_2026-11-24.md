@@ -1,3 +1,5 @@
+> Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
+
 # Final Metric Selection Across DentalSelfie Labels
 
 **Evidence cutoff:** 24 November 2026. This document selects the strongest already-collected result per task while preserving the dataset, view, evaluator and validation limitations. A score is never detached from its evaluation cohort.
@@ -195,4 +197,3 @@ publisher/source archive + license/version/checksum
 ```
 
 The class map, original annotations and overlays are reviewed in the label-specific audit notebooks/reports; the prepared data and upload receipts are indexed in `docs/reports/data_preparation/`. Missing labels are not negatives. Never infer a negative class from absent annotation unless that source's annotation policy confirms complete labeling for that class.
-

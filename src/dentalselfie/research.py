@@ -430,12 +430,18 @@ def prepare_task(root: Path, task: str, selected: pd.DataFrame, audit_path: Path
     lock_path = manifest_dir / f"{task}.lock.json"
     split_path = manifest_dir / f"{task}.splits.csv"
     destination = root / "data/processed" / task
+    frozen = None
     if lock_path.is_file():
         lock = json.loads(lock_path.read_text())
-        if lock["settings"] != settings or lock["splits_sha256"] != digest(split_path):
+        if (lock["settings"] != settings or lock["splits_sha256"] != digest(split_path)
+                or lock["manifest_sha256"] != digest(manifest_dir / f"{task}.normalized.csv")):
             raise ValueError("Locked dataset differs from this request; create a new protocol version explicitly")
-        print(f"{task}: reusing the identical locked dataset", flush=True)
-        return pd.read_csv(split_path, keep_default_na=False)
+        frozen = pd.read_csv(split_path, keep_default_na=False, dtype={"sample_id": str})
+        if destination.exists():
+            if not (destination / "dataset/data.yaml").is_file():
+                raise FileExistsError(f"Incomplete prepared dataset: {destination}")
+            print(f"{task}: reusing the identical locked dataset", flush=True)
+            return frozen
     stage = destination if destination.exists() else root / ".venv/work/data_preparation" / task
     if destination.exists() and not (destination / "preparation_settings.json").is_file():
         raise FileExistsError(f"Unrecognized prepared destination without a lock: {destination}")
@@ -447,7 +453,14 @@ def prepare_task(root: Path, task: str, selected: pd.DataFrame, audit_path: Path
     selected = selected[selected.task == task].sort_values("sample_id")
     if len(selected) == 0:
         raise ValueError(f"{task}: no eligible images")
-    assignment = assign_splits(selected.to_dict("records"), seed=seed)
+    if frozen is None:
+        assignment = assign_splits(selected.to_dict("records"), seed=seed)
+    else:
+        # A clone carries the membership receipts, but not the source images.
+        membership = dict(zip(frozen.sample_id, frozen.split))
+        if len(membership) != len(frozen) or sorted(membership) != selected.sample_id.tolist():
+            raise ValueError("Eligible images differ from the locked membership")
+        assignment = [dict(row, split=membership[row["sample_id"]]) for row in selected.to_dict("records")]
 
     def normalize(row):
         source = root / row["image_path"]
@@ -507,6 +520,10 @@ def prepare_task(root: Path, task: str, selected: pd.DataFrame, audit_path: Path
                                              encoding="utf-8")
     destination.parent.mkdir(parents=True, exist_ok=True)
     result = pd.DataFrame(rows).sort_values("sample_id").reset_index(drop=True)
+    if frozen is not None:
+        columns = ["sample_id", "split", "source_sha256", "source_label_sha256", "sha256", "label_sha256"]
+        if not result[columns].equals(frozen[columns].sort_values("sample_id").reset_index(drop=True)):
+            raise ValueError("Restored image or label differs from the locked manifest")
     result.to_csv(stage / "preparation_manifest.csv", index=False)
     if stage != destination:
         if not stage.resolve().is_relative_to(root) or not destination.resolve().is_relative_to(root):
@@ -520,6 +537,8 @@ def prepare_task(root: Path, task: str, selected: pd.DataFrame, audit_path: Path
                 if attempt == 5:
                     raise
                 time.sleep(2 ** attempt)
+    if frozen is not None:
+        return frozen
     normalized_path = manifest_dir / f"{task}.normalized.csv"
     result.drop(columns="split").to_csv(normalized_path, index=False)
     result.to_csv(split_path, index=False)

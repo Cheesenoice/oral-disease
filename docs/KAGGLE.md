@@ -1,3 +1,5 @@
+> Historical record. For the final release use the [English handoff](handoff/README.md), [Kaggle index](handoff/KAGGLE.md), [checkpoint map](handoff/MODELS.md) and [source tests](reports/heldout/README.md).
+
 # Current recovery collection update - 22 October 2026
 
 09.1 v1 and 09.2 v1 are collected. Valid 09.3 is v3 COMPLETE: frozen ResNet18 macro-F1 50.08%, DINOv3 47.83%. Latest v4 CANCEL_ACKNOWLEDGED has no output; earlier v2 had training disabled. Exact v3 output was retrieved through SDK version_label='v3', since CLI numeric version suffixes are ignored. Do not relaunch the missing branch: it has now been collected. See `docs/reports/training/ROI_09_COMBINED_FINDINGS_2026-10-22.md` and `roi_recovery_publication.json`. Historical handoff instructions below retain their original context.
