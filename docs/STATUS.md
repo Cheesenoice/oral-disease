@@ -1,5 +1,7 @@
 # Project status · E11 handoff
 
+Original archive recovery is documented in [Restore the originals](handoff/RESTORE_ORIGINALS.md). OMNI and both PKNU downloads matched the SHA-256 ledger. D1, D2 and both MIO files matched the publisher checksums and sampled byte ranges. Keep the nine Roboflow exports until replacements pass a content check. For a new audit, restore only the required archives and verify them against the ledger before extraction.
+
 [English handoff](handoff/README.md) · [Dataset versions](handoff/DATASETS.md) · [Kaggle notebooks](handoff/KAGGLE.md) · [Final models](handoff/MODELS.md) · [Held-out comparison](reports/heldout/README.md)
 
 The five Android specialists, training evidence, held-out evaluation, clinic prototype, bilingual thesis and both 92-slide defense editions are archived. The source tests have been used. No new training or model selection is active. Earlier plans and pending actions below are a dated work log.
