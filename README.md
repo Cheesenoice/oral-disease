@@ -2,7 +2,7 @@
 
 DentalSelfie is a graduation project on local dental image analysis and clinic workflows. The Android app runs five specialist detectors on the device. A patient chooses **Dental health** or **Smile alignment**. The app displays localized findings for review. Optional online chat uses a local evidence library. Clinic roles and a separate LAN prototype demonstrate the follow-up workflow.
 
-**[Five public models and notebooks](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2)** · **[Kaggle access · 22 public datasets and 1 private backup](docs/handoff/PUBLIC_DATASETS.md)**
+**[Five public models and notebooks](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2)** · **[Kaggle access · 23 public datasets](docs/handoff/PUBLIC_DATASETS.md)**
 
 **[Start with the English handoff](docs/handoff/README.md)** · [Five selected weights and scores](docs/handoff/MODELS.md) · [Original & prepared datasets](docs/handoff/DATASETS.md) · [Kaggle directory](docs/handoff/KAGGLE.md) · [Held-out results](docs/reports/heldout/README.md)
 

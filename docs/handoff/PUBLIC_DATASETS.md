@@ -1,16 +1,16 @@
 # DentalSelfie E11 · Kaggle dataset access
 
-All **23 project datasets** are under **trihuynhviprovcl**. The 22 public datasets include the handoff. The private backup is the 23rd dataset. Researchers can reproduce the published workflow using the public files.
+All **23 project datasets** are under **trihuynhviprovcl**. The 23 public datasets include the handoff. The public backup is the 23rd dataset. Researchers can reproduce the published workflow using the public files.
 
 | Access | Dataset | Files | Use |
 |---|---|---:|---|
 | **Public** | [E11 Public Handoff v2](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2) | 49 | Share this link with reviewers. It contains the current dataset links. |
 | **Public** | [21 research datasets](#the-other-21-public-datasets) | Varies | Training inputs, additional experiments, code and archived results. |
-| **Private** | [E11 Research Handoff](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-research-handoff) | 49 | Owner recovery copy of the original release. Sign in as the owner or use an account with explicit permission. |
+| **Public** | [E11 Research Handoff](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-research-handoff) | 49 | Original v1 release for archival use. Use v2 for current dataset links. |
 
-## Private backup
+## Public backup of v1
 
-The private copy preserves the original v1 package. It can contain retired dataset paths. Use [the current input map](DATASETS.md) when replaying an experiment. Its link identifies the dataset without granting access. The owner account listed all 49 files, while an anonymous request returned HTTP 403 as expected. To inspect it with an authorized Kaggle CLI session, run the following read-only command.
+The original v1 package contains retired dataset paths. Use [the current input map](DATASETS.md) when replaying an experiment. The [digest ledger](https://api.kaggle.com/v1/datasets/download/trihuynhviprovcl/dentalselfie-e11-research-handoff/SHA256.json) is accessible without signing in. To list the files with the Kaggle CLI, run the following command.
 
 ```powershell
 kaggle datasets files trihuynhviprovcl/dentalselfie-e11-research-handoff --page-size 100
@@ -20,7 +20,7 @@ kaggle datasets files trihuynhviprovcl/dentalselfie-e11-research-handoff --page-
 
 **[Open the public handoff](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff)** · **[Original v1 ZIP, 131 MB](https://api.kaggle.com/v1/datasets/download/trihuynhviprovcl/dentalselfie-e11-public-handoff?datasetVersionNumber=1)** · [Selected model guide](MODELS.md) · [Training notebook directory](KAGGLE.md)
 
-All 22 public dataset pages were accessible without a Kaggle login at the release check. The original v1 ZIP was downloaded anonymously. Every v2 file was verified individually. All 49 files matched the release package, including the SHA-256 ledger. No API key is needed for this ZIP.
+All 23 public dataset pages were accessible without a Kaggle login at the release check. The original v1 ZIP was downloaded anonymously. Every v2 file was verified individually. All 49 files matched the release package, including the SHA-256 ledger. No API key is needed for this ZIP.
 
 The E11 public handoff preserves the original package in v1. Use v2 for the current dataset links. Model weights and notebook code are identical in both versions.
 

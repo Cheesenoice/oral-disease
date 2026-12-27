@@ -1,6 +1,6 @@
 # DentalSelfie E11 · Engineering handoff
 
-**[Kaggle access · 22 public and 1 private](PUBLIC_DATASETS.md)** · [E11 handoff v2](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2)
+**[Kaggle access · 23 public datasets](PUBLIC_DATASETS.md)** · [E11 handoff v2](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2)
 
 Start with the outcome you need. A new maintainer can build the app without downloading a training image or opening Kaggle.
 
@@ -43,7 +43,7 @@ git lfs pull --include="$archives"
 py -3.11 src/scripts/verify_handoff.py --weights --archive
 ```
 
-The [public E11 recovery dataset](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff) contains five subject folders, output-free notebooks, input descriptions, the five selected PyTorch weights, four upstream or reference weights, an index and SHA256.json. Anyone can download the public copy. The [private E11 backup](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-research-handoff) holds the original v1 files. Use [public v2](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2) for current links. Public access does not require permission to view the backup. No training images or personal photos are in this bundle. The numbered folders organize copies without changing the original training jobs. Local-only preparation notebooks stay outside this Kaggle bundle.
+The [public E11 recovery dataset](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff) contains five subject folders, output-free notebooks, input descriptions, the five selected PyTorch weights, four upstream or reference weights, an index and SHA256.json. Anyone can download the public copy. The [public E11 backup](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-research-handoff) holds the original v1 files. Use [public v2](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff/versions/2) for current links. Public access does not require permission to view the backup. No training images or personal photos are in this bundle. The numbered folders organize copies without changing the original training jobs. Local-only preparation notebooks stay outside this Kaggle bundle.
 
 To retrieve a single file with Kaggle CLI 2.2.3, sign in with your own account and run these commands. For an anonymous v2 download run `python src/scripts/download_public_handoff.py` with requests installed. See [the download options](PUBLIC_DATASETS.md).
 

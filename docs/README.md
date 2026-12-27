@@ -3,7 +3,7 @@
 | Read in order | Purpose |
 |---|---|
 | [Engineering handoff](handoff/README.md) | Clone, verify, build, restore and preserve the release |
-| [Kaggle access and downloads](handoff/PUBLIC_DATASETS.md) | 22 public datasets, one private backup, versioned downloads and verification |
+| [Kaggle access and downloads](handoff/PUBLIC_DATASETS.md) | 23 public datasets including the original backup, versioned downloads and verification |
 | [Dataset lineage](handoff/DATASETS.md) | Original publisher links, prepared Kaggle versions, label processing and counts |
 | [Kaggle directory](handoff/KAGGLE.md) | Find a dataset's consuming notebooks, their inputs and prior output versions |
 | [Model selection](handoff/MODELS.md) | Match a score to the training run, checkpoint and evaluation view |
