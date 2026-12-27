@@ -158,7 +158,7 @@ The 22-image external validation is positive-only and is not a full detection be
         "enable_gpu": True,
         "enable_internet": True,
         "machine_shape": "NvidiaTeslaT4",
-        "dataset_sources": ["trihuynhviprovcl/dentalselfie-visible-alignment-v2/1", "hngphc73/teeth-gap-train-addon-v1/2"],
+        "dataset_sources": ["trihuynhviprovcl/dentalselfie-visible-alignment-v2/1", "trihuynhviprovcl/teeth-gap-train-addon-v1/2"],
         "competition_sources": [],
         "kernel_sources": ["hngphc73/ds-spacing-iop-anatomy-transfer/2"],
     }

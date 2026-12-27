@@ -1,8 +1,20 @@
 # DentalSelfie E11 · Public Kaggle downloads
 
-**[Open the public handoff](https://www.kaggle.com/datasets/hngphc73/dentalselfie-e11-research-handoff)** · **[Download v1 as ZIP, 131 MB](https://api.kaggle.com/v1/datasets/download/hngphc73/dentalselfie-e11-research-handoff?datasetVersionNumber=1)** · [Selected model guide](MODELS.md) · [Training notebook directory](KAGGLE.md)
+**[Open the public handoff](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-e11-public-handoff)** · **[Original v1 ZIP, 131 MB](https://api.kaggle.com/v1/datasets/download/trihuynhviprovcl/dentalselfie-e11-public-handoff?datasetVersionNumber=1)** · [Selected model guide](MODELS.md) · [Training notebook directory](KAGGLE.md)
 
-All 22 team datasets below returned public metadata and file listings without a Kaggle login at the release check. The handoff ZIP was downloaded anonymously. All 49 files matched the release package, including the SHA-256 ledger. No API key is needed for this ZIP.
+All 22 team datasets below returned public metadata and file listings without a Kaggle login at the release check. The original v1 ZIP was downloaded anonymously. Every v2 file was verified individually. All 49 files matched the release package, including the SHA-256 ledger. No API key is needed for this ZIP.
+
+All 22 public datasets are hosted by **trihuynhviprovcl**. The E11 public handoff preserves the original package in v1. Use v2 for the current dataset links. Model weights and notebook code are identical in both versions.
+
+## Download v2 without a Kaggle account
+
+Kaggle returned HTTP 404 for the combined v2 ZIP during migration. The [downloader](../../src/scripts/download_public_handoff.py) retrieves each file using its versioned public URL. From the Git checkout with Python 3.11 and requests installed, run the following command.
+
+```powershell
+python src/scripts/download_public_handoff.py
+```
+
+It checks the ledger against the Git digest and verifies all files in `.venv/work/e11-public`. Rerun to resume. The v1 ZIP above contains the original input links, so consult [the current directory](KAGGLE.md) when replaying from v1.
 
 ## Start here
 
@@ -74,9 +86,9 @@ Each link opens the original Kaggle dataset. Versions in these tables reflect th
 | Purpose | Kaggle dataset | Latest at check |
 |---|---|---:|
 | Visible alignment training and validation | [trihuynhviprovcl/dentalselfie-visible-alignment-v2](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-visible-alignment-v2) | v2 |
-| GHQWDO training positives | [hngphc73/ghqwdo-v2-diastema-train-only](https://www.kaggle.com/datasets/hngphc73/ghqwdo-v2-diastema-train-only) | v1 |
-| Screened 93-image add-on | [hngphc73/spacing-addon-screened-93-v1](https://www.kaggle.com/datasets/hngphc73/spacing-addon-screened-93-v1) | v1 |
-| Teeth Gap training add-on | [hngphc73/teeth-gap-train-addon-v1](https://www.kaggle.com/datasets/hngphc73/teeth-gap-train-addon-v1) | v2 |
+| GHQWDO training positives | [trihuynhviprovcl/ghqwdo-v2-diastema-train-only](https://www.kaggle.com/datasets/trihuynhviprovcl/ghqwdo-v2-diastema-train-only) | v1 |
+| Screened 93-image add-on | [trihuynhviprovcl/spacing-addon-screened-93-v1](https://www.kaggle.com/datasets/trihuynhviprovcl/spacing-addon-screened-93-v1) | v1 |
+| Teeth Gap training add-on | [trihuynhviprovcl/teeth-gap-train-addon-v1](https://www.kaggle.com/datasets/trihuynhviprovcl/teeth-gap-train-addon-v1/versions/2) | v2 |
 | Teeth Gap study | [trihuynhviprovcl/dentalselfie-teeth-gap-20261119](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-teeth-gap-20261119) | v1 |
 | Alignment notebook archive | [trihuynhviprovcl/dentalselfie-alignment-notebook](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-alignment-notebook) | v3 |
 | Occlusal alignment source | [trihuynhviprovcl/dentalselfie-alignment-occlusal-source](https://www.kaggle.com/datasets/trihuynhviprovcl/dentalselfie-alignment-occlusal-source) | v1 |

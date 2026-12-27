@@ -467,7 +467,7 @@ Interpret the result as a paired development ablation on a reused project valida
         "machine_shape": "NvidiaTeslaT4",
         "dataset_sources": [
             "trihuynhviprovcl/dentalselfie-visible-alignment-v2/1",
-            "hngphc73/ghqwdo-v2-diastema-train-only/1",
+            "trihuynhviprovcl/ghqwdo-v2-diastema-train-only/1",
         ],
         "competition_sources": [],
         "kernel_sources": ["hngphc73/ds-spacing-iop-anatomy-transfer/2"],

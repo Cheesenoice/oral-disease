@@ -81,7 +81,7 @@ Source: https://universe.roboflow.com/random-dznie/teeth_gap/dataset/1
     assert source_sha == EXPECTED_SOURCE_SHA
     metadata = {
         "title": "DentalSelfie Teeth Gap Train Add-on 20261123",
-        "id": "hngphc73/teeth-gap-train-addon-v1",
+        "id": "trihuynhviprovcl/teeth-gap-train-addon-v1",
         "licenses": [{"name": "CC-BY-4.0"}],
         "subtitle": "Train-only external gap examples plus a separate positive-only diagnostic split",
         "description": (
